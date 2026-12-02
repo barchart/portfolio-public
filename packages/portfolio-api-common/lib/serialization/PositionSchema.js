@@ -3,7 +3,7 @@ const Currency = require('@barchart/common-js/lang/Currency'),
 	Enum = require('@barchart/common-js/lang/Enum'),
 	SchemaBuilder = require('@barchart/common-js/serialization/json/builders/SchemaBuilder');
 
-const UnitCode = require('@barchart/marketdata-api-js/lib/utilities/data/UnitCode');
+const UnitCode = require('@barchart/common-market-js/data/UnitCode');
 
 const InstrumentType = require('./../data/InstrumentType'),
 	OptionSide = require('./../data/OptionSide'),

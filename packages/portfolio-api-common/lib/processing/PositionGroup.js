@@ -9,7 +9,7 @@ const array = require('@barchart/common-js/lang/array'),
 	formatter = require('@barchart/common-js/lang/formatter'),
 	is = require('@barchart/common-js/lang/is');
 
-const fractionFormatter = require('@barchart/marketdata-api-js/lib/utilities/format/fraction');
+const fractionFormatter = require('@barchart/common-market-js/format/fraction');
 
 const InstrumentType = require('./../data/InstrumentType'),
 	FilterMode = require('./../data/FilterMode');

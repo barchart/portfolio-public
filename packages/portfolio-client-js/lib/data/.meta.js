@@ -4,7 +4,7 @@ const AdHoc = require('@barchart/common-js/lang/AdHoc'),
 	Decimal = require('@barchart/common-js/lang/Decimal'),
 	Timezones = require('@barchart/common-js/lang/Timezones');
 
-const UnitCode = require('@barchart/marketdata-api-js/lib/utilities/data/UnitCode');
+const UnitCode = require('@barchart/common-market-js/data/UnitCode');
 
 const InstrumentType = require('@barchart/portfolio-api-common/lib/data/InstrumentType'),
 	PositionDirection = require('@barchart/portfolio-api-common/lib/data/PositionDirection'),

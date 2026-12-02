@@ -41,7 +41,7 @@
     "SDK"
   ],
   "dependencies": {
-    "@barchart/common-js": "^4.73.0",
+    "@barchart/common-js": "^5.7.0",
     "@barchart/portfolio-api-common": "^16.0.1"
   },
   "devDependencies": {

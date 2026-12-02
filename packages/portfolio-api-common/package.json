@@ -28,9 +28,9 @@
     "directory": "packages/portfolio-api-common"
   },
   "dependencies": {
-    "@barchart/common-js": "^4.76.0",
-    "@barchart/marketdata-api-js": "^6.2.1",
-    "uuid": "^9.0.1"
+    "@barchart/common-js": "^5.7.0",
+    "@barchart/common-market-js": "^5.7.0",
+    "uuid": "^14.0.0"
   },
   "devDependencies": {
     "jasmine": "^2.99.0"

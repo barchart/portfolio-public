@@ -6,7 +6,7 @@ const assert = require('@barchart/common-js/lang/assert'),
 	is = require('@barchart/common-js/lang/is'),
 	formatter = require('@barchart/common-js/lang/formatter');
 
-formatter.numberToFraction = require('@barchart/marketdata-api-js/lib/utilities/format/fraction');
+const formatFraction = require('@barchart/common-market-js/format/fraction');
 
 const InstrumentType = require('./../data/InstrumentType'),
 	TransactionType = require('./../data/TransactionType');
@@ -71,7 +71,7 @@ module.exports = (() => {
 							if (fractions && code && code.supportsFractions && (instrument.type === InstrumentType.FUTURE || instrument.type === InstrumentType.FUTURE_OPTION) && keys.fractions.some(k => k === key)) {
 								const rounded = code.roundToNearestTick(value.toFloat(), instrument.future ? instrument.future.tick : instrument.option.tick, true);
 
-								formatted[key] = formatter.numberToFraction(rounded, code.fractionFactor, code.fractionDigits, '-', true);
+								formatted[key] = formatFraction(rounded, code.fractionFactor, code.fractionDigits, '-', true);
 							} else {
 								const precision = instrument.currency.precision;
 
