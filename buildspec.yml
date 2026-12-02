@@ -7,7 +7,7 @@ env:
 phases:
   install:
     runtime-versions:
-      nodejs: 22.x
+      nodejs: 24.x
 
   pre_build:
     commands:
