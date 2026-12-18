@@ -7,12 +7,12 @@ env:
 phases:
   install:
     runtime-versions:
-      nodejs: 22.x
+      nodejs: 24.x
 
   pre_build:
     commands:
       - echo -e $'\n'//registry.npmjs.org/:_authToken=$NPM_READONLY_TOKEN >> .npmrc
-      - yarn install
+      - yarn install --frozen-lockfile
 
   build:
     commands:

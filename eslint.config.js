@@ -16,9 +16,9 @@ export default [
 		ignores: ['**/test/specs/**'],
 		languageOptions: {
 			ecmaVersion: 'latest',
-			sourceType: 'commonjs',
+			sourceType: 'module',
 			globals: {
-				...globals.node,
+				...globals.nodeBuiltin,
 				...globals.browser
 			}
 		},
@@ -33,9 +33,9 @@ export default [
 		files: ['packages/*/test/specs/**/*.js'],
 		languageOptions: {
 			ecmaVersion: 'latest',
-			sourceType: 'commonjs',
+			sourceType: 'module',
 			globals: {
-				...globals.node,
+				...globals.nodeBuiltin,
 				...globals.jasmine
 			}
 		},

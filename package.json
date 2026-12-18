@@ -18,6 +18,9 @@
   "workspaces": [
     "packages/*"
   ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "clean": "lerna clean --yes && rm -rf node_modules",
     "lint": "eslint eslint.config.js packages",
@@ -28,10 +31,10 @@
     "release": "lerna version -m 'Release. Bump version number %v' --tag-version-prefix='' --force-publish --sign-git-tag --sign-git-commit"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "esbuild": "^0.25.0",
-    "eslint": "^9.39.1",
-    "globals": "^14.0.0",
-    "lerna": "^9.0.7"
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "lerna": "^10.1.3"
   }
 }
