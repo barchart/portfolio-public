@@ -8,7 +8,7 @@ As a consumer of the Barchart Portfolio Service, you have two options:
 **If you choose to use the SDK**, you can install it from NPM (Node Package Manager), as follows:
 
 ```shell
-npm install @barchart/portfolio-client-js -S
+yarn add @barchart/portfolio-client-js
 ```
 
 **If you'd prefer to use the REST API directly**, please finish reviewing this page, then refer to the [API Reference](/content/api_reference) section.
@@ -55,18 +55,12 @@ Regardless of environment, the token payload must include two claims:
 Before you can do anything meaningful with the SDK, you must obtain an instance of the [```PortfolioGateway```](/content/sdk/lib-gateway?id=portfoliogateway) class. Here is an example:
 
 ```js
-const PortfolioGateway = require('@barchart/portfolio-client-js/lib/gateway/PortfolioGateway'),
-	JwtProvider = require('@barchart/portfolio-client-js/lib/security/JwtProvider');
+import { JwtProvider, PortfolioGateway } from '@barchart/portfolio-client-js';
 
 const myUserId = 'me';
 const myContextId = 'barchart';
 
-let portfolioGateway;
-
-PortfolioGateway.forTest(JwtProvider.forTest(myUserId, myContextId))
-	.then((pg) => {
-		portfolioGateway = pg;
-	});
+const portfolioGateway = await PortfolioGateway.forTest(JwtProvider.forTest(myUserId, myContextId));
 ```
 
 > Try it out by executing the [```example1.js```](https://github.com/barchart/portfolio-public/blob/master/packages/portfolio-client-js/example/node/example1.js) script. See the [Examples: Sample Code](/content/appendices/sample_code) appendix for detailed instructions.
@@ -109,8 +103,8 @@ The first step in working with the Barchart Portfolio service is to create a new
 Create a JavaScript object, which conforms to the [```PortfolioCreate```](/content/sdk/lib-data?id=schemaportfoliocreate) schema and pass it to the [```PortfolioGateway.createPortfolio```](/content/sdk/lib-gateway?id=portfoliogatewaycreateportfolio) function, as follows:
 
 ```js
-const Currency = require('@barchart/common-js/lang/Currency'),
-	Timezones = require('@barchart/common-js/lang/Timezones');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Timezones from '@barchart/common-js/lang/Timezones.js';
 
 const data = {
 	name: 'My First Portfolio', 
@@ -122,10 +116,9 @@ const data = {
 	}
 };
 
-portfolioGateway.createPortfolio(data)
-	.then((portfolio) => {
-		console.info(`Example: Successfully created portfolio with identifier [ ${portfolio.portfolio} ].`);
-	});
+const portfolio = await portfolioGateway.createPortfolio(data);
+
+console.info(`Example: Successfully created portfolio with identifier [ ${portfolio.portfolio} ].`);
 ```
 
 The result will be [```Portfolio```](/content/sdk/lib-data?id=schemaportfolio) object. Notice the ```portfolio``` and ```user``` identifiers have been assigned.
@@ -179,11 +172,11 @@ Create a JavaScript object, which conforms to the [```TransactionCreate```](/con
 In the following transaction, we'll open a new position by buying 100 shares of Apple common stock on January 3, 2022 for $182.56 per share.
 
 ```javascript
-const Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal'),
-	Currency = require('@barchart/common-js/lang/Currency');
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
+import Currency from '@barchart/common-js/lang/Currency.js';
 
-const TransactionType = require('@barchart/portfolio-api-common/lib/data/TransactionType');
+import TransactionType from '@barchart/portfolio-api-common/data/TransactionType.js';
 
 const data = {
 	portfolio: '0004e3e3-b001-42b5-90f7-8bb06ea5b337',
@@ -201,10 +194,9 @@ const data = {
 	fee: Decimal.ZERO
 };
 
-portfolioGateway.createTransaction(data)
-	.then((result) => {
-		console.info(`Example: Successfully created transaction.`);
-	});
+const result = await portfolioGateway.createTransaction(data);
+
+console.info(`Example: Successfully created transaction.`);
 ```
 
 After the transaction has been processed, you'll receive a [```TransactionMutateResult```](/content/sdk/lib-data?id=schematransactionmutateresult) object. This object includes the positions that were affected. More on this later.
@@ -255,10 +247,9 @@ Once you've created a portfolio, it can be queried.
 Query all portfolios for the active user by invoking the [```PortfolioGateway.readPortfolios```](/content/sdk/lib-gateway?id=portfoliogatewayreadportfolios) function.
 
 ```javascript
-portfolioGateway.readPortfolios()
-	.then((portfolios) => {
-		console.info(`Example: Successfully queried [ ${portfolios.length} ] portfolio(s) for the current user.`);
-	});
+const portfolios = await portfolioGateway.readPortfolios();
+
+console.info(`Example: Successfully queried [ ${portfolios.length} ] portfolio(s) for the current user.`);
 ```
 
 > Try it out by executing the [```example4.js```](https://github.com/barchart/portfolio-public/blob/master/packages/portfolio-client-js/example/node/example4.js) script.
@@ -283,12 +274,10 @@ Positions can be queried by (a) user or (b) user and portfolio. In the following
 Execute the [```PortfolioGateway.readPositions```](/content/sdk/lib-gateway?id=portfoliogatewayreadpositions) function, which returns [```Position```](/content/sdk/lib-data?id=schemaposition) objects, as follows:
 
 ```javascript
-portfolioGateway.readPositions()
-	.then((positions) => {
-		const portfolios = positions.reduce((a, p) => a.add(p.portfolio), new Set());
-		
-		console.info(`Example: The current user has [ ${positions.length} ] position(s) across [ ${portfolios.size} ] portfolio(s).`);
-	});
+const positions = await portfolioGateway.readPositions();
+const portfolios = positions.reduce((a, p) => a.add(p.portfolio), new Set());
+
+console.info(`Example: The current user has [ ${positions.length} ] position(s) across [ ${portfolios.size} ] portfolio(s).`);
 ```
 
 > Try it out by executing the [```example5.js```](https://github.com/barchart/portfolio-public/blob/master/packages/portfolio-client-js/example/node/example5.js) script.
@@ -325,10 +314,9 @@ const query = { };
 query.portfolio = '0004e3e3-b001-42b5-90f7-8bb06ea5b337';
 query.position = 'da570562-46cb-4dd5-88ff-c9c566f886ba';
 
-portfolioGateway.readTransactions(query)
-	.then((transactions) => {
-		console.info(`Example: Postition [ ${query.position} ] in portfolio [ ${query.portfolio} ] has [ ${transactions.length} ] transactions(s).`);
-	});
+const transactions = await portfolioGateway.readTransactions(query.portfolio, query.position);
+
+console.info(`Example: Position [ ${query.position} ] in portfolio [ ${query.portfolio} ] has [ ${transactions.length} ] transaction(s).`);
 ```
 
 > Try it out by executing the [```example6.js```](https://github.com/barchart/portfolio-public/blob/master/packages/portfolio-client-js/example/node/example6.js) script.

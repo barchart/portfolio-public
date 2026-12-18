@@ -98,7 +98,7 @@ Token signing should be done such that:
 Here is an example written for Node.js using the [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken#readme) library.
 
 ```js
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const claims = {
 	userId: 'me',
@@ -116,20 +116,17 @@ const token = jwt.sign(claims, secret, { algorithm: 'HS256', expiresIn: '2 days'
 First, write a function that signs and returns a token. The function must conform to the [```Schema.JwtTokenGenerator```](/content/sdk/lib-security?id=callbacksjwttokengenerator) contract — which accepts no arguments and returns a ```String``` (synchronously or asynchronously). For example:
 
 ```js
-function getJwtToken() {
-	return Promise.resolve()
-		.then(() => {
-			let token;
-			
-			// Generate a signed token and return it. You'll probably want to delegate
-			// the actual work to a remote service. This helps to ensure your JWT signing
-			// secret cannot be compromised.
-			
-			// Never include your signing secret in code that runs in a web browser.
-			// See the "Best Practices" section (below).
-			
-			return token;
-		});
+async function getJwtToken() {
+	// Generate a signed token and return it. You'll probably want to delegate
+	// the actual work to a remote service. This helps to ensure your JWT signing
+	// secret cannot be compromised.
+
+	// Never include your signing secret in code that runs in a web browser.
+	// See the "Best Practices" section (below).
+
+	let token;
+
+	return token;
 }
 ```
 
@@ -142,15 +139,7 @@ For example:
 
 ```js
 const jwtProvider = new JwtProvider(getJwtToken);
-
-let portfolioGateway;
-
-PortfolioGateway.forProduction(jwtProvider)
-	.then((pg) => {
-		// Your PortfolioGateway instance is ready to use...
-
-		portfolioGateway = pg;
-	});
+const portfolioGateway = await PortfolioGateway.forProduction(jwtProvider);
 ```
 
 ### Using the API

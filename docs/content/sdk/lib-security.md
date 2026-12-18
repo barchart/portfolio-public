@@ -13,7 +13,7 @@
 
 **Kind**: global class  
 **Access**: public  
-**Import**: @barchart/portfolio-client-js/lib/security/JwtProvider  
+**Import**: @barchart/portfolio-client-js/security/JwtProvider\
 **File**: /lib/security/JwtProvider.js  
 
 * [JwtProvider](#JwtProvider)
@@ -45,7 +45,7 @@
 **Kind**: static method of [<code>JwtProvider</code>](#JwtProvider)  
 **Returns**: [<code>JwtProvider</code>](#JwtProvider)  
 **Access**: public  
-**Import**: @barchart/portfolio-client-js/lib/security/JwtProvider  
+**Import**: @barchart/portfolio-client-js/security/JwtProvider\
 **File**: /lib/security/JwtProvider.js  
 
 | Param | Type | Description |

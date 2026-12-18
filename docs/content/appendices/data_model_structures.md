@@ -21,7 +21,7 @@ The SDK expects to receive ```Day``` instances as input (usually as attribute va
 So, as you use the SDK, you'll need to create ```Day``` instances (e.g. when building a [```TransactionCreate```](/content/sdk/lib-data?id=schematransactioncreate) object).
 
 ```javascript
-const Day = require('@barchart/common-js/lang/Day');
+import Day from '@barchart/common-js/lang/Day.js';
 
 const txCreate = { };
 
@@ -62,7 +62,7 @@ Consequently, the Portfolio Service uses a custom data structure to ensure the a
 #### Using the SDK
 
 ```javascript
-const Decimal = require('@barchart/common-js/lang/Decimal');
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
 const txCreate = { };
 
@@ -89,7 +89,7 @@ To make up for this shortcoming, the [```@barchart/common-js/lang/Enum```](https
 Here is a fictitious implementation:
 
 ```javascript
-const Enum = require('@barchart/common-js/lang/Enum');
+import Enum from '@barchart/common-js/lang/Enum.js';
 
 class PrimaryColor extends Enum {
 	constructor(code, hex) {
@@ -127,7 +127,7 @@ Portfolio-specific implementations, like ```TransactionType``` are described in 
 For the purposes of the SDK, restricted attributes will use enumeration items. In the following example, the ```TransactionType``` class is used to construct part of a [```TransactionCreate```](/content/sdk/lib-data?id=schematransactioncreate) object:
 
 ```javascript
-const TransactionType = require('@barchart/portfolio-api-common/lib/data/TransactionType');
+import TransactionType from '@barchart/portfolio-api-common/data/TransactionType.js';
 
 const txCreate = { };
 
@@ -143,7 +143,6 @@ For JSON serialization, ```Enum``` instances are converted to ```string``` value
   "type": "B"
 }
 ```
-
 
 
 

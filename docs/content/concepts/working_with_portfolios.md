@@ -30,8 +30,8 @@ Creating a new portfolio is simple. The portfolio will be owned by the active us
 First, create a JavaScript object that conforms to the [```PortfolioCreate```](/content/sdk/lib-data?id=schemaportfoliocreate) schema.
 
 ```JavaScript
-const Currency = require('@barchart/common-js/lang/Currency'),
-	Timezones = require('@barchart/common-js/lang/Timezones');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Timezones from '@barchart/common-js/lang/Timezones.js';
 
 const portfolioCreate = {
 	name: 'My First Portfolio',
@@ -44,13 +44,12 @@ const portfolioCreate = {
 };
 ```
 
-Assuming you've [built a PortfolioGateway instance](/content/concepts/connecting_to_barchart?id=using-the-sdk), pass the JavaScript object to the [PortfolioGateway.createPortfolio](/content/sdk/lib-gateway?id=portfoliogatewaycreateportfolio) function. 
+Assuming you've [built a PortfolioGateway instance](/content/concepts/connecting_to_barchart?id=using-the-sdk), pass the JavaScript object to the [PortfolioGateway.createPortfolio](/content/sdk/lib-gateway?id=portfoliogatewaycreateportfolio) function.
 
 ```javascript
-portfolioGateway.createPortfolio(portfolioCreate)
-	.then((portfolio) => {
-		console.info(`Example: Successfully created portfolio with identifier [ ${portfolio.portfolio} ].`);
-	});
+const portfolio = await portfolioGateway.createPortfolio(portfolioCreate);
+
+console.info(`Example: Successfully created portfolio with identifier [ ${portfolio.portfolio} ].`);
 ```
 
 Notice the resulting [```Portfolio```](/content/sdk/lib-data?id=schemaportfolio) object has unique identifier — a [```UUID```](https://en.wikipedia.org/wiki/Universally_unique_identifier) — assigned to the `portfolio` property. You'll need this later (e.g. when [querying positions](/content/concepts/working_with_positions?id=position-queries) or [executing transactions](/content/concepts/working_with_transactions?id=executing-a-transaction)).
@@ -106,7 +105,7 @@ Since each `portfolio` identifier is unique, in the following examples, we'll as
 const portfolioupdate = {
 	portfolio: '0004e3e3-b001-42b5-90f7-8bb06ea5b337',
 	name: 'An Improved Portfolio Name',
-	timezone: Timezones.Chicago,
+	timezone: Timezones.AMERICA_CHICAGO,
 	defaults: {
 		cash: true,
 		currency: Currency.CAD,
@@ -118,10 +117,9 @@ const portfolioupdate = {
 Once you've constructed the JavaScript object, pass it to the [PortfolioGateway.updatePortfolio](/content/sdk/lib-gateway?id=portfoliogatewayupdateportfolio) function.
 
 ```javascript
-portfolioGateway.updatePortfolio(portfolioCreate)
-	.then((portfolio) => {
-		console.info(`Example: Successfully updated portfolio [ ${portfolio.portfolio} ], new name is [ ${portfolio.name} ].`);
-	});
+const portfolio = await portfolioGateway.updatePortfolio(portfolioupdate);
+
+console.info(`Example: Successfully updated portfolio [ ${portfolio.portfolio} ], new name is [ ${portfolio.name} ].`);
 ```
 
 #### Using the API
@@ -169,10 +167,9 @@ Pass the ```portfolio``` identifier to the [```PortfolioGateway.deletePortfolio`
 ```javascript
 const portfolio = '0004e3e3-b001-42b5-90f7-8bb06ea5b337';
 
-portfolioGateway.deletePortfolios(portfolio)
-	.then((portfolio) => {
-		console.info(`Example: Successfully deleted portfolio [ ${portfolio} ].`);
-	});
+await portfolioGateway.deletePortfolio(portfolio);
+
+console.info(`Example: Successfully deleted portfolio [ ${portfolio} ].`);
 ```
 
 #### Using the API
@@ -199,10 +196,9 @@ There are two distinct ways to query the active user's portfolios:
 The [```PortfolioGateway.readPortfolios```](/content/sdk/lib-gateway?id=portfoliogatewayreadportfolios) function retrieves the active user's [Portfolio](/content/sdk/lib-data?id=schemaportfolio) objects:
 
 ```javascript
-portfolioGateway.readPortfolios()
-	.then((results) => {
-		console.info(`Example: The active user has [ ${results.length} ] portfolio(s).`);
-	});
+const results = await portfolioGateway.readPortfolios();
+
+console.info(`Example: The active user has [ ${results.length} ] portfolio(s).`);
 ```
 
 Pass an optional string parameter to restrict the results to a single portfolio:
@@ -210,10 +206,9 @@ Pass an optional string parameter to restrict the results to a single portfolio:
 ```javascript
 const portfolio = '0004e3e3-b001-42b5-90f7-8bb06ea5b337';
 
-portfolioGateway.readPortfolios(portfolio)
-	.then((results) => {
-		console.info(`Example: The user ${results.length === 1 ? 'does' : 'does not'} own a portfolio with identifier [ ${portfolio} ].`);
-	});
+const results = await portfolioGateway.readPortfolios(portfolio);
+
+console.info(`Example: The user ${results.length === 1 ? 'does' : 'does not'} own a portfolio with identifier [ ${portfolio} ].`);
 ```
 
 #### Using the API

@@ -4,8 +4,8 @@ Sample  in the GitHub repository for this SDK. Assuming you have [git](https://g
 
 ```shell
 git clone git@github.com:barchart/portfolio-public.git
-cd portfolio-public/packages/portfolio-client-js
-npm install
-cd example/node
+cd portfolio-public
+yarn install
+cd packages/portfolio-client-js/example/node
 node example1.js me barchart
 ```

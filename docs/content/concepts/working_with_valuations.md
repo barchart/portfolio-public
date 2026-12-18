@@ -60,10 +60,9 @@ Execute the [```PortfolioGateway.readValuations```](/content/sdk/lib-gateway?id=
 const portfolio = '0004e3e3-b001-42b5-90f7-8bb06ea5b337';
 const position = 'da570562-46cb-4dd5-88ff-c9c566f886ba';
 
-portfolioGateway.readValuations(portfolio, position)
-	.then((data) => {
-		console.info(`Example: Valuation query for [ ${portfolio} ] [ ${position} ] completed, [ ${data.valuations.length} ] daily valuation(s) exist.`);
-	});
+const data = await portfolioGateway.readValuations(portfolio, position);
+
+console.info(`Example: Valuation query for [ ${portfolio} ] [ ${position} ] completed, [ ${data.valuations.length} ] daily valuation(s) exist.`);
 ```
 
 The function returns a [ValuationContainer](/content/sdk/lib-data?id=schemavaluationcontainer) object.
@@ -94,10 +93,9 @@ Simply omit the `position` parameter, when calling the [```PortfolioGateway.read
 ```javascript
 const portfolio = '0004e3e3-b001-42b5-90f7-8bb06ea5b337';
 
-portfolioGateway.readValuations(portfolio)
-	.then((data) => {
-		console.info(`Example: Valuation query for [ ${portfolio} ] completed, [ ${data.valuations.length} ] daily valuation(s) exist.`);
-	});
+const data = await portfolioGateway.readValuations(portfolio);
+
+console.info(`Example: Valuation query for [ ${portfolio} ] completed, [ ${data.valuations.length} ] daily valuation(s) exist.`);
 ```
 
 #### Using the API
