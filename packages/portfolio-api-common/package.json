@@ -1,6 +1,18 @@
 {
   "name": "@barchart/portfolio-api-common",
   "version": "16.0.1",
+  "type": "module",
+  "exports": {
+    "./*": {
+      "default": "./lib/*.js"
+    },
+    "./*.js": {
+      "default": "./lib/*.js"
+    }
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "description": "Common JavaScript code used by Barchart's Portfolio Service",
   "author": {
     "name": "Bryan Ingle",
@@ -18,7 +30,7 @@
     "build:test-bundle": "node ../../tools/build-test-bundle.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "publish:npm": "npm publish",
+    "publish:npm": "yarn publish --non-interactive --no-git-tag-version --registry https://registry.npmjs.org",
     "test": "yarn build:test-bundle && jasmine --config=jasmine.json",
     "version": "yarn build:test-bundle && git add test/SpecRunner.js"
   },
@@ -28,12 +40,12 @@
     "directory": "packages/portfolio-api-common"
   },
   "dependencies": {
-    "@barchart/common-js": "^4.76.0",
-    "@barchart/marketdata-api-js": "^6.2.1",
-    "uuid": "^9.0.1"
+    "@barchart/common-js": "^6.0.0",
+    "@barchart/marketdata-api-js": "^6.3.3",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "jasmine": "^2.99.0"
+    "jasmine": "^7.1.0"
   },
   "license": "MIT"
 }

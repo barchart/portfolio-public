@@ -29,5 +29,5 @@ For reporting and display purposes, positions can be grouped together (by asset 
 This library has been published as a *public* module to NPM as [@barchart/portfolio-api-common](https://www.npmjs.com/package/@barchart/portfolio-api-common).
 
 ```shell
-npm install @barchart/portfolio-api-common -S
+yarn add @barchart/portfolio-api-common
 ```

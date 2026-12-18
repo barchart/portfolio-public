@@ -18,7 +18,7 @@ Complete documentation for this SDK can be accessed here:
 This library has been published as a _public_ package to NPM as [@barchart/portfolio-client-js](https://www.npmjs.com/package/@barchart/portfolio-client-js).
 
 ```shell
-npm install @barchart/portfolio-client-js -S
+yarn add @barchart/portfolio-client-js
 ```
 
 #### Build
