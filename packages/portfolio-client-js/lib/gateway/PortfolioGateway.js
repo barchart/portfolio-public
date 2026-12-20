@@ -988,6 +988,7 @@ export default class PortfolioGateway extends Disposable {
 					let positions;
 
 					try {
+						positions = await Gateway.invoke(this.#readPositionsEndpoint, { portfolio: portfolio, position: position });
 					} catch (e) {
 						scheduleCheck(delay + 5000);
 
@@ -1026,7 +1027,7 @@ export default class PortfolioGateway extends Disposable {
 	 * @param {String=} position
 	 * @param {Array<PositionSummaryFrame>=|Array<String>=} frames
 	 * @param {Number=} periods
-	 * @param {Day=|String=} start
+	 * @param {Day=} start
 	 * @returns {Promise<Schema.Position[]>}
 	 */
 	async readPositionSummaries(portfolio, position, frames, periods, start) {
@@ -1034,53 +1035,28 @@ export default class PortfolioGateway extends Disposable {
 
 		assert.argumentIsOptional(portfolio, 'portfolio', String);
 		assert.argumentIsOptional(position, 'position', String);
-
-		if (is.array(frames)) {
-			if (frames.length > 0 && is.string(frames[ 0 ])) {
-				assert.argumentIsArray(frames, 'frames', String);
-			} else {
-				assert.argumentIsArray(frames, 'frames', PositionSummaryFrame, 'PositionSummaryFrame');
-			}
-		} else {
-			if (is.string(frames)) {
-				assert.argumentIsOptional(frames, 'frames', String);
-			} else {
-				assert.argumentIsOptional(frames, 'frames', PositionSummaryFrame, 'PositionSummaryFrame');
-			}
-		}
-
+		assert.argumentIsOptional(frames, 'frames', Array);
 		assert.argumentIsOptional(periods, 'periods', Number);
-		assert.argumentIsOptional(start, 'start', Day);
+		assert.argumentIsOptional(start, 'start', Day, 'Day');
 
 		const payload = {
 			portfolio: portfolio || '*',
 			position: position || '*'
 		};
 
-		if (frames) {
-			payload.frames = frames.map((frame) => {
-				if (is.string(frame)) {
-					return Enum.fromCode(PositionSummaryFrame, frame);
-				} else {
-					return frame;
-				}
-			});
+		if (frames?.length) {
+			payload.frames = frames.map(frame => is.string(frame) ? Enum.fromCode(PositionSummaryFrame, frame) : frame);
+			assert.argumentIsValid(payload.frames, 'frames', values => values.every(frame => frame instanceof PositionSummaryFrame), 'contains only valid position summary frames');
 		}
 
 		if (periods) {
+			assert.argumentIsValid(periods, 'periods', value => Number.isSafeInteger(value) && value > 0, 'is a positive integer');
+			assert.argumentIsValid(payload.frames, 'frames', values => values?.length > 0, 'must include at least one frame when periods is specified');
 			payload.periods = periods;
 		}
 
 		if (start) {
-			let s;
-
-			if (is.string(start)) {
-				s = Day.parse(start);
-			} else {
-				s = start;
-			}
-
-			payload.start = s;
+			payload.start = start;
 		}
 
 		return Gateway.invoke(this.#readPositionSummariesEndpoint, payload);
