@@ -64,12 +64,13 @@ export default class InstrumentProvider {
 	}
 
 	/**
-	 * Returns a promise for metadata for multiple instruments.
+	 * Returns metadata for multiple instruments. Each requested symbol has a result,
+	 * with a null instrument when the symbol is not found.
 	 *
 	 * @public
 	 * @async
 	 * @param {String[]} symbols
-	 * @returns {Promise<Object>}
+	 * @returns {Promise<Array<{symbol: String, instrument: Object|null}>>}
 	 */
 	async getInstruments(symbols) {
 		assert.argumentIsArray(symbols, 'symbols', String);
@@ -88,13 +89,11 @@ export default class InstrumentProvider {
 			throw `Instrument lookup for [ ${symbolList} ] failed due to ${reason}`;
 		}
 
-		if (result.instruments === null) {
+		if (!is.array(result)) {
 			throw `Instrument lookup for [ ${symbolList} ] failed, no instruments were returned`;
 		}
 
-		if (is.array(result.instruments)) {
-			result.instruments.forEach(normalizeInstrument);
-		}
+		result.forEach(row => normalizeInstrument(row.instrument));
 
 		return result;
 	}
