@@ -16,7 +16,7 @@
         * [.readPortfolios([portfolio])](#PortfolioGatewayreadPortfolios) ⇒ [<code>Promise.&lt;Array.&lt;Schema.Portfolio&gt;&gt;</code>](/content/sdk/lib-data?id=schemaportfolio)
         * [.updatePosition(position)](#PortfolioGatewayupdatePosition) ⇒ [<code>Promise.&lt;Schema.Position&gt;</code>](/content/sdk/lib-data?id=schemaposition)
         * [.deletePosition(portfolio, position)](#PortfolioGatewaydeletePosition) ⇒ [<code>Promise.&lt;Array.&lt;Schema.Position&gt;&gt;</code>](/content/sdk/lib-data?id=schemaposition)
-        * [.readPositions([portfolio], [position], [includePreviousPrice])](#PortfolioGatewayreadPositions) ⇒ [<code>Promise.&lt;Array.&lt;Schema.Position&gt;&gt;</code>](/content/sdk/lib-data?id=schemaposition)
+        * [.readPositions([portfolio], [position])](#PortfolioGatewayreadPositions) ⇒ [<code>Promise.&lt;Array.&lt;Schema.Position&gt;&gt;</code>](/content/sdk/lib-data?id=schemaposition)
         * [.createTransaction(transaction, [options])](#PortfolioGatewaycreateTransaction) ⇒ [<code>Promise.&lt;Schema.TransactionMutateResult&gt;</code>](/content/sdk/lib-data?id=schematransactionmutateresult)
         * [.editTransaction(transaction)](#PortfolioGatewayeditTransaction) ⇒ [<code>Promise.&lt;Schema.TransactionMutateResult&gt;</code>](/content/sdk/lib-data?id=schematransactionmutateresult)
         * [.deleteTransaction(portfolio, position, sequence, [force], [echoStart], [echoEnd])](#PortfolioGatewaydeleteTransaction) ⇒ [<code>Promise.&lt;Schema.TransactionMutateResult&gt;</code>](/content/sdk/lib-data?id=schematransactionmutateresult)
@@ -148,7 +148,7 @@
 
 * * *
 
-### portfolioGateway.readPositions([portfolio], [position], [includePreviousPrice]) :id=portfoliogatewayreadpositions
+### portfolioGateway.readPositions([portfolio], [position]) :id=portfoliogatewayreadpositions
 > Retrieves all positions for a user, a user's portfolio, or a single position.
 
 **Kind**: instance method of [<code>PortfolioGateway</code>](#PortfolioGateway)  
@@ -159,7 +159,6 @@
 | --- | --- | --- |
 | [portfolio] | <code>String</code> | <p>The identifier of the portfolio containing the desired positions. If omitted, all positions for the current user, regardless of portfolio, will be returned.</p> |
 | [position] | <code>String</code> | <p>The identifier of the specific position to read. If included, the &quot;portfolio&quot; parameter must be specified.</p> |
-| [includePreviousPrice] | <code>Boolean</code> |  |
 
 
 * * *

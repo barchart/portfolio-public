@@ -1605,13 +1605,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/portfolio-or-wildcard'
         - $ref: '#/components/parameters/position-or-wildcard'
-        - name: open
-          in: query
-          required: false
-          description: If true, only open positions are returned.
-          schema:
-            type: boolean
-            example: true
         - name: symbol
           in: query
           required: false
@@ -1619,13 +1612,6 @@ paths:
           schema:
             type: string
             example: AAPL
-        - name: includePreviousPrice
-          in: query
-          required: false
-          description: If true, includes the previous price in returned position data.
-          schema:
-            type: boolean
-            example: false
       responses:
         '200':
           description: An array of positions (with zero, one, or many items).
