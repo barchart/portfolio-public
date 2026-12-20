@@ -1,15 +1,15 @@
-const AdHoc = require('@barchart/common-js/lang/AdHoc'),
-	Currency = require('@barchart/common-js/lang/Currency'),
-	Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal'),
-	Timezones = require('@barchart/common-js/lang/Timezones');
+import AdHoc from '@barchart/common-js/lang/AdHoc.js';
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
+import Timezones from '@barchart/common-js/lang/Timezones.js';
 
-const UnitCode = require('@barchart/marketdata-api-js/lib/utilities/data/UnitCode');
+import UnitCode from '@barchart/common-market-js/data/UnitCode.js';
 
-const InstrumentType = require('@barchart/portfolio-api-common/lib/data/InstrumentType'),
-	PositionDirection = require('@barchart/portfolio-api-common/lib/data/PositionDirection'),
-	TransactionType = require('@barchart/portfolio-api-common/lib/data/TransactionType'),
-	ValuationType = require('@barchart/portfolio-api-common/lib/data/ValuationType');
+import InstrumentType from '@barchart/portfolio-api-common/data/InstrumentType.js';
+import PositionDirection from '@barchart/portfolio-api-common/data/PositionDirection.js';
+import TransactionType from '@barchart/portfolio-api-common/data/TransactionType.js';
+import ValuationType from '@barchart/portfolio-api-common/data/ValuationType.js';
 
 /**
  * A meta namespace containing structural contracts of anonymous objects.

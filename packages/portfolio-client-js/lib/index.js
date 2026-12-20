@@ -1,12 +1,6 @@
-const JwtProvider = require('./security/JwtProvider'),
-	PortfolioGateway = require('./gateway/PortfolioGateway');
+import JwtProvider from './security/JwtProvider.js';
+import PortfolioGateway from './gateway/PortfolioGateway.js';
 
-module.exports = (() => {
-	'use strict';
+const version = '16.0.1';
 
-	return {
-		JwtProvider: JwtProvider,
-		PortfolioGateway: PortfolioGateway,
-		version: '16.0.1'
-	};
-})();
+export { JwtProvider, PortfolioGateway, version };
