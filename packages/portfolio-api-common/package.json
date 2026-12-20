@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@barchart/common-js": "^6.0.0",
-    "@barchart/marketdata-api-js": "^6.3.3",
+    "@barchart/common-market-js": "^6.0.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
