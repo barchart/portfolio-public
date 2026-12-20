@@ -53,20 +53,30 @@ describe('After the InstrumentProvider utility is initialized', () => {
 		beforeEach(async () => {
 			provider = new InstrumentProvider();
 
-			spyOn(Gateway, 'invoke').and.resolveTo({
-				instruments: [
-					{
+			spyOn(Gateway, 'invoke').and.resolveTo([
+				{
+					symbol: '^BTCUSD',
+					instrument: {
 						name: 'Bitcoin - USD',
-						symbolType: 18
-					},
-					{
-						name: 'Tesla Inc.',
-						symbolType: 1
+						symbolType: 18,
+						currency: null
 					}
-				]
-			});
+				},
+				{
+					symbol: 'TSLA',
+					instrument: {
+						name: 'Tesla Inc',
+						symbolType: 1,
+						currency: 'USD'
+					}
+				},
+				{
+					symbol: 'MISSING',
+					instrument: null
+				}
+			]);
 
-			result = await provider.getInstruments([ 'XDTE', 'TSLA', 'OIY00' ]);
+			result = await provider.getInstruments([ '^BTCUSD', 'TSLA', 'MISSING' ]);
 		});
 
 		it('should call the instruments endpoint with a comma-separated symbols query parameter', () => {
@@ -80,19 +90,31 @@ describe('After the InstrumentProvider utility is initialized', () => {
 			}).toEqual({
 				pathKeys: [ 'instruments' ],
 				queryKeys: [ 'symbols' ],
-				symbols: 'XDTE,TSLA,OIY00'
+				symbols: '^BTCUSD,TSLA,MISSING'
 			});
 		});
 
 		it('should normalize crypto instrument metadata in batch responses', () => {
-			expect(result.instruments).toEqual([
+			expect(result).toEqual([
 				{
-					currency: 'USD',
-					name: 'Bitcoin',
-					symbolType: 999
-				}, {
-					name: 'Tesla Inc.',
-					symbolType: 1
+					symbol: '^BTCUSD',
+					instrument: {
+						currency: 'USD',
+						name: 'Bitcoin',
+						symbolType: 999
+					}
+				},
+				{
+					symbol: 'TSLA',
+					instrument: {
+						name: 'Tesla Inc',
+						symbolType: 1,
+						currency: 'USD'
+					}
+				},
+				{
+					symbol: 'MISSING',
+					instrument: null
 				}
 			]);
 		});
@@ -104,10 +126,10 @@ describe('After the InstrumentProvider utility is initialized', () => {
 		await expectAsync(new InstrumentProvider().getInstrument('MISSING')).toBeRejectedWith('Instrument lookup for [ MISSING ] failed, the instrument does not exist');
 	});
 
-	it('rejects with the original message when a batch response has no instruments', async () => {
-		spyOn(Gateway, 'invoke').and.resolveTo({ instruments: null });
+	it('rejects when the batch endpoint returns an error object', async () => {
+		spyOn(Gateway, 'invoke').and.resolveTo({ error: 'No symbols specified' });
 
-		await expectAsync(new InstrumentProvider().getInstruments([ 'AAPL', 'TSLA' ])).toBeRejectedWith('Instrument lookup for [ AAPL,TSLA ] failed, no instruments were returned');
+		await expectAsync(new InstrumentProvider().getInstruments([ '' ])).toBeRejectedWith('Instrument lookup for [  ] failed, no instruments were returned');
 	});
 
 	it('maps a timeout rejection to the existing timeout message', async () => {

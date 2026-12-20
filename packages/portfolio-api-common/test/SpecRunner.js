@@ -1,1803 +1,9 @@
 (() => {
-  var __create = Object.create;
   var __defProp = Object.defineProperty;
-  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __getProtoOf = Object.getPrototypeOf;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __commonJS = (cb, mod) => function __require() {
-    try {
-      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-    } catch (e) {
-      throw mod = 0, e;
-    }
-  };
   var __export = (target, all4) => {
     for (var name in all4)
       __defProp(target, name, { get: all4[name], enumerable: true });
   };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
-    return to;
-  };
-  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-    // If the importer is in node compatibility mode or this is not an ESM
-    // file that has been converted to a CommonJS file using a Babel-
-    // compatible transform (i.e. "__esModule" has not been set), then set
-    // "default" to the CommonJS "module.exports" for node compatibility.
-    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-    mod
-  ));
-
-  // ../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/is.js
-  var require_is = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/is.js"(exports, module) {
-      module.exports = (() => {
-        "use strict";
-        return {
-          /**
-           * Returns true if the argument is a number. NaN will return false.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          number(candidate) {
-            return typeof candidate === "number" && !isNaN(candidate);
-          },
-          /**
-           * Returns true if the argument is NaN.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          nan(candidate) {
-            return typeof candidate === "number" && isNaN(candidate);
-          },
-          /**
-           * Returns true if the argument is a valid 32-bit integer.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          integer(candidate) {
-            return typeof candidate === "number" && !isNaN(candidate) && (candidate | 0) === candidate;
-          },
-          /**
-           * Returns true if the argument is a valid integer (which can exceed 32 bits); however,
-           * the check can fail above the value of Number.MAX_SAFE_INTEGER.
-           *
-           * @static
-           * @public
-           * @param {*) candidate
-           * @returns {boolean}
-           */
-          large(candidate) {
-            return typeof candidate === "number" && !isNaN(candidate) && isFinite(candidate) && Math.floor(candidate) === candidate;
-          },
-          /**
-           * Returns true if the argument is a number that is positive.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          positive(candidate) {
-            return this.number(candidate) && candidate > 0;
-          },
-          /**
-           * Returns true if the argument is a number that is negative.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          negative(candidate) {
-            return this.number(candidate) && candidate < 0;
-          },
-          /**
-           * Returns true if the argument is iterable.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          iterable(candidate) {
-            return !this.null(candidate) && !this.undefined(candidate) && this.fn(candidate[Symbol.iterator]);
-          },
-          /**
-           * Returns true if the argument is a string.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          string(candidate) {
-            return typeof candidate === "string";
-          },
-          /**
-           * Returns true if the argument is a JavaScript Date instance.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          date(candidate) {
-            return candidate instanceof Date;
-          },
-          /**
-           * Returns true if the argument is a function.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          fn(candidate) {
-            return typeof candidate === "function";
-          },
-          /**
-           * Returns true if the argument is an array.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          array(candidate) {
-            return Array.isArray(candidate);
-          },
-          /**
-           * Returns true if the argument is a Boolean value.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          boolean(candidate) {
-            return typeof candidate === "boolean";
-          },
-          /**
-           * Returns true if the argument is an object.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          object(candidate) {
-            return typeof candidate === "object" && candidate !== null;
-          },
-          /**
-           * Returns true if the argument is a null value.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          null(candidate) {
-            return candidate === null;
-          },
-          /**
-           * Returns true if the argument is an undefined value.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          undefined(candidate) {
-            return candidate === void 0;
-          },
-          /**
-           * Returns true if the argument is a zero-length string.
-           *
-           * @static
-           * @public
-           * @param {*} candidate
-           * @returns {boolean}
-           */
-          zeroLengthString(candidate) {
-            return this.string(candidate) && candidate.length === 0;
-          },
-          /**
-           * Given two classes, determines if the "child" class extends
-           * the "parent" class (without instantiation).
-           *
-           * @param {Function} parent
-           * @param {Function} child
-           * @returns {Boolean}
-           */
-          extension(parent, child) {
-            return this.fn(parent) && this.fn(child) && child.prototype instanceof parent;
-          }
-        };
-      })();
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/lib/utilities/format/fraction.js
-  var require_fraction = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/lib/utilities/format/fraction.js"(exports, module) {
-      var is = require_is();
-      module.exports = (() => {
-        "use strict";
-        function getIntegerPart(value, fractionSeparator) {
-          const floor = Math.floor(value);
-          if (floor === 0 && fractionSeparator === "") {
-            return "";
-          } else {
-            return floor;
-          }
-        }
-        function getDecimalPart(absoluteValue) {
-          return absoluteValue - Math.floor(absoluteValue);
-        }
-        function frontPad(value, digits) {
-          return ["000", Math.floor(value)].join("").substr(-1 * digits);
-        }
-        function formatFraction2(value, fractionFactor, fractionDigits, fractionSeparator, useParenthesis) {
-          if (!is.number(value)) {
-            return "";
-          }
-          if (!is.number(fractionFactor)) {
-            return "";
-          }
-          if (!is.number(fractionDigits)) {
-            return "";
-          }
-          if (!is.string(fractionSeparator) || fractionSeparator.length > 1) {
-            fractionSeparator = ".";
-          }
-          const absoluteValue = Math.abs(value);
-          const integerPart = getIntegerPart(absoluteValue, fractionSeparator);
-          const decimalPart = getDecimalPart(absoluteValue);
-          const denominator = fractionFactor;
-          const numerator = decimalPart * denominator;
-          const roundedNumerator = Math.floor(parseFloat(numerator.toFixed(1)));
-          const formattedNumerator = frontPad(roundedNumerator, fractionDigits);
-          let prefix;
-          let suffix;
-          if (value < 0) {
-            useParenthesis = is.boolean(useParenthesis) && useParenthesis;
-            if (useParenthesis) {
-              prefix = "(";
-              suffix = ")";
-            } else {
-              prefix = "-";
-              suffix = "";
-            }
-          } else {
-            prefix = "";
-            suffix = "";
-          }
-          return [prefix, integerPart, fractionSeparator, formattedNumerator, suffix].join("");
-        }
-        return formatFraction2;
-      })();
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/assert.js
-  var require_assert = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/assert.js"(exports, module) {
-      var is = require_is();
-      module.exports = (() => {
-        "use strict";
-        function checkArgumentType2(variable, variableName, type, typeDescription, index) {
-          if (type === String) {
-            if (!is.string(variable)) {
-              throwInvalidTypeError2(variableName, "string", index);
-            }
-          } else if (type === Number) {
-            if (!is.number(variable)) {
-              throwInvalidTypeError2(variableName, "number", index);
-            }
-          } else if (type === Function) {
-            if (!is.fn(variable)) {
-              throwInvalidTypeError2(variableName, "function", index);
-            }
-          } else if (type === Boolean) {
-            if (!is.boolean(variable)) {
-              throwInvalidTypeError2(variableName, "boolean", index);
-            }
-          } else if (type === Date) {
-            if (!is.date(variable)) {
-              throwInvalidTypeError2(variableName, "date", index);
-            }
-          } else if (type === Array) {
-            if (!is.array(variable)) {
-              throwInvalidTypeError2(variableName, "array", index);
-            }
-          } else if (!(variable instanceof (type || Object))) {
-            throwInvalidTypeError2(variableName, typeDescription, index);
-          }
-        }
-        function throwInvalidTypeError2(variableName, typeDescription, index) {
-          let message;
-          if (typeof index === "number") {
-            message = `The argument [ ${variableName || "unspecified"} ], at index [ ${index.toString()} ] must be a [ ${typeDescription || "unknown"} ]`;
-          } else {
-            message = `The argument [ ${variableName || "unspecified"} ] must be a [ ${typeDescription || "Object"} ]`;
-          }
-          throw new Error(message);
-        }
-        function throwCustomValidationError2(variableName, predicateDescription) {
-          throw new Error(`The argument [ ${variableName || "unspecified"} ] failed a validation check [ ${predicateDescription || "No description available"} ]`);
-        }
-        return {
-          /**
-           * Throws an error if an argument doesn't conform to the desired specification (as
-           * determined by a type check).
-           *
-           * @static
-           * @param {*} variable - The value to check.
-           * @param {String=} variableName - The name of the value (used for formatting an error message).
-           * @param {*=} type - The expected type of the argument.
-           * @param {String=} typeDescription - The description of the expected type (used for formatting an error message).
-           */
-          argumentIsRequired(variable, variableName, type, typeDescription) {
-            checkArgumentType2(variable, variableName, type, typeDescription);
-          },
-          /**
-           * A relaxed version of the "argumentIsRequired" function that will not throw if
-           * the value is undefined or null.
-           *
-           * @static
-           * @param {*} variable - The value to check.
-           * @param {String=} variableName - The name of the value (used for formatting an error message).
-           * @param {*=} type - The expected type of the argument.
-           * @param {String=} typeDescription - The description of the expected type (used for formatting an error message).
-           */
-          argumentIsOptional(variable, variableName, type, typeDescription, predicate, predicateDescription) {
-            if (variable === null || variable === void 0) {
-              return;
-            }
-            checkArgumentType2(variable, variableName, type, typeDescription);
-            if (is.fn(predicate) && !predicate(variable)) {
-              throwCustomValidationError2(variableName, predicateDescription);
-            }
-          },
-          argumentIsArray(variable, variableName, itemConstraint, itemConstraintDescription) {
-            this.argumentIsRequired(variable, variableName, Array);
-            if (itemConstraint) {
-              let itemValidator;
-              if (typeof itemConstraint === "function" && itemConstraint !== Function) {
-                itemValidator = (value, index) => itemConstraint.prototype !== void 0 && value instanceof itemConstraint || itemConstraint(value, `${variableName}[${index}]`);
-              } else {
-                itemValidator = (value, index) => checkArgumentType2(value, variableName, itemConstraint, itemConstraintDescription, index);
-              }
-              variable.forEach((v, i) => {
-                itemValidator(v, i);
-              });
-            }
-          },
-          /**
-           * Throws an error if an argument doesn't conform to the desired specification
-           * (as determined by a predicate).
-           *
-           * @static
-           * @param {*} variable - The value to check.
-           * @param {String=} variableName - The name of the value (used for formatting an error message).
-           * @param {Function=} predicate - A function used to validate the item (beyond type checking).
-           * @param {String=} predicateDescription - A description of the assertion made by the predicate (e.g. "is an integer") that is used for formatting an error message.
-           */
-          argumentIsValid(variable, variableName, predicate, predicateDescription) {
-            if (!predicate(variable)) {
-              throwCustomValidationError2(variableName, predicateDescription);
-            }
-          },
-          areEqual(a, b, descriptionA, descriptionB) {
-            if (a !== b) {
-              throw new Error(`The objects must be equal [${descriptionA || a.toString()}] and [${descriptionB || b.toString()}]`);
-            }
-          },
-          areNotEqual(a, b, descriptionA, descriptionB) {
-            if (a === b) {
-              throw new Error(`The objects cannot be equal [${descriptionA || a.toString()}] and [${descriptionB || b.toString()}]`);
-            }
-          }
-        };
-      })();
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/Enum.js
-  var require_Enum = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/Enum.js"(exports, module) {
-      var assert = require_assert();
-      var is = require_is();
-      module.exports = (() => {
-        "use strict";
-        const types2 = /* @__PURE__ */ new Map();
-        class Enum2 {
-          constructor(code, description, mapping) {
-            assert.argumentIsRequired(code, "code", String);
-            assert.argumentIsRequired(description, "description", String);
-            assert.argumentIsOptional(mapping, "mapping", Number);
-            if (is.number(mapping)) {
-              assert.argumentIsValid(mapping, "mapping", is.integer, "must be an integer");
-            }
-            this._code = code;
-            this._description = description;
-            if (is.number(mapping)) {
-              this._mapping = mapping;
-            } else {
-              this._mapping = null;
-            }
-            const c = this.constructor;
-            if (!types2.has(c)) {
-              types2.set(c, []);
-            }
-            const valid = Enum2.fromCode(c, this._code) === null && (this._mapping === null || Enum2.fromMapping(c, this._mapping) === null);
-            if (valid) {
-              types2.get(c).push(this);
-            }
-          }
-          /**
-           * The unique code.
-           *
-           * @public
-           * @returns {String}
-           */
-          get code() {
-            return this._code;
-          }
-          /**
-           * The description.
-           *
-           * @public
-           * @returns {String}
-           */
-          get description() {
-            return this._description;
-          }
-          /**
-           * An alternate key value (used when external systems identify enumeration items
-           * using numeric values). This value will not be present for all enumerations.
-           *
-           * @public
-           * @returns {Number|null}
-           */
-          get mapping() {
-            return this._mapping;
-          }
-          /**
-           * Returns true if the provided {@link Enum} argument is equal
-           * to the instance.
-           *
-           * @public
-           * @param {Enum} other
-           * @returns {boolean}
-           */
-          equals(other3) {
-            return other3 === this || other3 instanceof Enum2 && other3.constructor === this.constructor && other3.code === this.code;
-          }
-          /**
-           * Returns the JSON representation.
-           *
-           * @public
-           * @returns {String}
-           */
-          toJSON() {
-            return this.code;
-          }
-          /**
-           * Looks up a enumeration item; given the enumeration type and the enumeration
-           * item's value. If no matching item can be found, a null value is returned.
-           *
-           * @public
-           * @static
-           * @param {Function} type - The enumeration type.
-           * @param {String} code - The enumeration item's code.
-           * @returns {Enum|null}
-           */
-          static fromCode(type, code) {
-            return Enum2.getItems(type).find((x) => x.code === code) || null;
-          }
-          /**
-           * Looks up a enumeration item; given the enumeration type and the enumeration
-           * item's value. If no matching item can be found, a null value is returned.
-           *
-           * @public
-           * @static
-           * @param {Function} type - The enumeration type.
-           * @param {String} mapping - The enumeration item's mapping value.
-           * @returns {Enum|null}
-           */
-          static fromMapping(type, mapping) {
-            if (mapping === null) {
-              return null;
-            }
-            return Enum2.getItems(type).find((x) => x.mapping === mapping) || null;
-          }
-          /**
-           * Returns the enumeration's items (given an enumeration type).
-           *
-           * @public
-           * @static
-           * @param {Function} type - The enumeration to list.
-           * @returns {Array}
-           */
-          static getItems(type) {
-            return types2.get(type) || [];
-          }
-          toString() {
-            return "[Enum]";
-          }
-        }
-        return Enum2;
-      })();
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/node_modules/big.js/big.js
-  var require_big = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/node_modules/big.js/big.js"(exports, module) {
-      (function(GLOBAL) {
-        "use strict";
-        var Big2, DP2 = 20, RM2 = 1, MAX_DP2 = 1e6, MAX_POWER2 = 1e6, NE2 = -7, PE2 = 21, STRICT2 = false, NAME2 = "[big.js] ", INVALID2 = NAME2 + "Invalid ", INVALID_DP2 = INVALID2 + "decimal places", INVALID_RM2 = INVALID2 + "rounding mode", DIV_BY_ZERO2 = NAME2 + "Division by zero", P2 = {}, UNDEFINED2 = void 0, NUMERIC2 = /^-?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
-        function _Big_2() {
-          function Big3(n) {
-            var x = this;
-            if (!(x instanceof Big3)) return n === UNDEFINED2 ? _Big_2() : new Big3(n);
-            if (n instanceof Big3) {
-              x.s = n.s;
-              x.e = n.e;
-              x.c = n.c.slice();
-            } else {
-              if (typeof n !== "string") {
-                if (Big3.strict === true && typeof n !== "bigint") {
-                  throw TypeError(INVALID2 + "value");
-                }
-                n = n === 0 && 1 / n < 0 ? "-0" : String(n);
-              }
-              parse2(x, n);
-            }
-            x.constructor = Big3;
-          }
-          Big3.prototype = P2;
-          Big3.DP = DP2;
-          Big3.RM = RM2;
-          Big3.NE = NE2;
-          Big3.PE = PE2;
-          Big3.strict = STRICT2;
-          Big3.roundDown = 0;
-          Big3.roundHalfUp = 1;
-          Big3.roundHalfEven = 2;
-          Big3.roundUp = 3;
-          return Big3;
-        }
-        function parse2(x, n) {
-          var e, i, nl;
-          if (!NUMERIC2.test(n)) {
-            throw Error(INVALID2 + "number");
-          }
-          x.s = n.charAt(0) == "-" ? (n = n.slice(1), -1) : 1;
-          if ((e = n.indexOf(".")) > -1) n = n.replace(".", "");
-          if ((i = n.search(/e/i)) > 0) {
-            if (e < 0) e = i;
-            e += +n.slice(i + 1);
-            n = n.substring(0, i);
-          } else if (e < 0) {
-            e = n.length;
-          }
-          nl = n.length;
-          for (i = 0; i < nl && n.charAt(i) == "0"; ) ++i;
-          if (i == nl) {
-            x.c = [x.e = 0];
-          } else {
-            for (; nl > 0 && n.charAt(--nl) == "0"; ) ;
-            x.e = e - i - 1;
-            x.c = [];
-            for (e = 0; i <= nl; ) x.c[e++] = +n.charAt(i++);
-          }
-          return x;
-        }
-        function round2(x, sd, rm, more) {
-          var xc = x.c;
-          if (rm === UNDEFINED2) rm = x.constructor.RM;
-          if (rm !== 0 && rm !== 1 && rm !== 2 && rm !== 3) {
-            throw Error(INVALID_RM2);
-          }
-          if (sd < 1) {
-            more = rm === 3 && (more || !!xc[0]) || sd === 0 && (rm === 1 && xc[0] >= 5 || rm === 2 && (xc[0] > 5 || xc[0] === 5 && (more || xc[1] !== UNDEFINED2)));
-            xc.length = 1;
-            if (more) {
-              x.e = x.e - sd + 1;
-              xc[0] = 1;
-            } else {
-              xc[0] = x.e = 0;
-            }
-          } else if (sd < xc.length) {
-            more = rm === 1 && xc[sd] >= 5 || rm === 2 && (xc[sd] > 5 || xc[sd] === 5 && (more || xc[sd + 1] !== UNDEFINED2 || xc[sd - 1] & 1)) || rm === 3 && (more || !!xc[0]);
-            xc.length = sd;
-            if (more) {
-              for (; ++xc[--sd] > 9; ) {
-                xc[sd] = 0;
-                if (sd === 0) {
-                  ++x.e;
-                  xc.unshift(1);
-                  break;
-                }
-              }
-            }
-            for (sd = xc.length; !xc[--sd]; ) xc.pop();
-          }
-          return x;
-        }
-        function stringify2(x, doExponential, isNonzero) {
-          var e = x.e, s = x.c.join(""), n = s.length;
-          if (doExponential) {
-            s = s.charAt(0) + (n > 1 ? "." + s.slice(1) : "") + (e < 0 ? "e" : "e+") + e;
-          } else if (e < 0) {
-            for (; ++e; ) s = "0" + s;
-            s = "0." + s;
-          } else if (e > 0) {
-            if (++e > n) {
-              for (e -= n; e--; ) s += "0";
-            } else if (e < n) {
-              s = s.slice(0, e) + "." + s.slice(e);
-            }
-          } else if (n > 1) {
-            s = s.charAt(0) + "." + s.slice(1);
-          }
-          return x.s < 0 && isNonzero ? "-" + s : s;
-        }
-        P2.abs = function() {
-          var x = new this.constructor(this);
-          x.s = 1;
-          return x;
-        };
-        P2.cmp = function(y) {
-          var isneg, x = this, xc = x.c, yc = (y = new x.constructor(y)).c, i = x.s, j = y.s, k = x.e, l = y.e;
-          if (!xc[0] || !yc[0]) return !xc[0] ? !yc[0] ? 0 : -j : i;
-          if (i != j) return i;
-          isneg = i < 0;
-          if (k != l) return k > l ^ isneg ? 1 : -1;
-          j = (k = xc.length) < (l = yc.length) ? k : l;
-          for (i = -1; ++i < j; ) {
-            if (xc[i] != yc[i]) return xc[i] > yc[i] ^ isneg ? 1 : -1;
-          }
-          return k == l ? 0 : k > l ^ isneg ? 1 : -1;
-        };
-        P2.div = function(y) {
-          var x = this, Big3 = x.constructor, a = x.c, b = (y = new Big3(y)).c, k = x.s == y.s ? 1 : -1, dp = Big3.DP;
-          if (dp !== ~~dp || dp < 0 || dp > MAX_DP2) {
-            throw Error(INVALID_DP2);
-          }
-          if (!b[0]) {
-            throw Error(DIV_BY_ZERO2);
-          }
-          if (!a[0]) {
-            y.s = k;
-            y.c = [y.e = 0];
-            return y;
-          }
-          var bl, bt, n, cmp, ri, bz = b.slice(), ai = bl = b.length, al = a.length, r = a.slice(0, bl), rl = r.length, q = y, qc = q.c = [], qi = 0, p = dp + (q.e = x.e - y.e) + 1;
-          q.s = k;
-          k = p < 0 ? 0 : p;
-          bz.unshift(0);
-          for (; rl++ < bl; ) r.push(0);
-          do {
-            for (n = 0; n < 10; n++) {
-              if (bl != (rl = r.length)) {
-                cmp = bl > rl ? 1 : -1;
-              } else {
-                for (ri = -1, cmp = 0; ++ri < bl; ) {
-                  if (b[ri] != r[ri]) {
-                    cmp = b[ri] > r[ri] ? 1 : -1;
-                    break;
-                  }
-                }
-              }
-              if (cmp < 0) {
-                for (bt = rl == bl ? b : bz; rl; ) {
-                  if (r[--rl] < bt[rl]) {
-                    ri = rl;
-                    for (; ri && !r[--ri]; ) r[ri] = 9;
-                    --r[ri];
-                    r[rl] += 10;
-                  }
-                  r[rl] -= bt[rl];
-                }
-                for (; !r[0]; ) r.shift();
-              } else {
-                break;
-              }
-            }
-            qc[qi++] = cmp ? n : ++n;
-            if (r[0] && cmp) r[rl] = a[ai] || 0;
-            else r = [a[ai]];
-          } while ((ai++ < al || r[0] !== UNDEFINED2) && k--);
-          if (!qc[0] && qi != 1) {
-            qc.shift();
-            q.e--;
-            p--;
-          }
-          if (qi > p) round2(q, p, Big3.RM, r[0] !== UNDEFINED2);
-          return q;
-        };
-        P2.eq = function(y) {
-          return this.cmp(y) === 0;
-        };
-        P2.gt = function(y) {
-          return this.cmp(y) > 0;
-        };
-        P2.gte = function(y) {
-          return this.cmp(y) > -1;
-        };
-        P2.lt = function(y) {
-          return this.cmp(y) < 0;
-        };
-        P2.lte = function(y) {
-          return this.cmp(y) < 1;
-        };
-        P2.minus = P2.sub = function(y) {
-          var i, j, t, xlty, x = this, Big3 = x.constructor, a = x.s, b = (y = new Big3(y)).s;
-          if (a != b) {
-            y.s = -b;
-            return x.plus(y);
-          }
-          var xc = x.c.slice(), xe = x.e, yc = y.c, ye = y.e;
-          if (!xc[0] || !yc[0]) {
-            if (yc[0]) {
-              y.s = -b;
-            } else if (xc[0]) {
-              y = new Big3(x);
-            } else {
-              y.s = 1;
-            }
-            return y;
-          }
-          if (a = xe - ye) {
-            if (xlty = a < 0) {
-              a = -a;
-              t = xc;
-            } else {
-              ye = xe;
-              t = yc;
-            }
-            t.reverse();
-            for (b = a; b--; ) t.push(0);
-            t.reverse();
-          } else {
-            j = ((xlty = xc.length < yc.length) ? xc : yc).length;
-            for (a = b = 0; b < j; b++) {
-              if (xc[b] != yc[b]) {
-                xlty = xc[b] < yc[b];
-                break;
-              }
-            }
-          }
-          if (xlty) {
-            t = xc;
-            xc = yc;
-            yc = t;
-            y.s = -y.s;
-          }
-          if ((b = (j = yc.length) - (i = xc.length)) > 0) for (; b--; ) xc[i++] = 0;
-          for (b = i; j > a; ) {
-            if (xc[--j] < yc[j]) {
-              for (i = j; i && !xc[--i]; ) xc[i] = 9;
-              --xc[i];
-              xc[j] += 10;
-            }
-            xc[j] -= yc[j];
-          }
-          for (; xc[--b] === 0; ) xc.pop();
-          for (; xc[0] === 0; ) {
-            xc.shift();
-            --ye;
-          }
-          if (!xc[0]) {
-            y.s = 1;
-            xc = [ye = 0];
-          }
-          y.c = xc;
-          y.e = ye;
-          return y;
-        };
-        P2.mod = function(y) {
-          var ygtx, x = this, Big3 = x.constructor, a = x.s, b = (y = new Big3(y)).s;
-          if (!y.c[0]) {
-            throw Error(DIV_BY_ZERO2);
-          }
-          x.s = y.s = 1;
-          ygtx = y.cmp(x) == 1;
-          x.s = a;
-          y.s = b;
-          if (ygtx) return new Big3(x);
-          a = Big3.DP;
-          b = Big3.RM;
-          Big3.DP = Big3.RM = 0;
-          x = x.div(y);
-          Big3.DP = a;
-          Big3.RM = b;
-          return this.minus(x.times(y));
-        };
-        P2.neg = function() {
-          var x = new this.constructor(this);
-          x.s = -x.s;
-          return x;
-        };
-        P2.plus = P2.add = function(y) {
-          var e, k, t, x = this, Big3 = x.constructor;
-          y = new Big3(y);
-          if (x.s != y.s) {
-            y.s = -y.s;
-            return x.minus(y);
-          }
-          var xe = x.e, xc = x.c, ye = y.e, yc = y.c;
-          if (!xc[0] || !yc[0]) {
-            if (!yc[0]) {
-              if (xc[0]) {
-                y = new Big3(x);
-              } else {
-                y.s = x.s;
-              }
-            }
-            return y;
-          }
-          xc = xc.slice();
-          if (e = xe - ye) {
-            if (e > 0) {
-              ye = xe;
-              t = yc;
-            } else {
-              e = -e;
-              t = xc;
-            }
-            t.reverse();
-            for (; e--; ) t.push(0);
-            t.reverse();
-          }
-          if (xc.length - yc.length < 0) {
-            t = yc;
-            yc = xc;
-            xc = t;
-          }
-          e = yc.length;
-          for (k = 0; e; xc[e] %= 10) k = (xc[--e] = xc[e] + yc[e] + k) / 10 | 0;
-          if (k) {
-            xc.unshift(k);
-            ++ye;
-          }
-          for (e = xc.length; xc[--e] === 0; ) xc.pop();
-          y.c = xc;
-          y.e = ye;
-          return y;
-        };
-        P2.pow = function(n) {
-          var x = this, one = new x.constructor("1"), y = one, isneg = n < 0;
-          if (n !== ~~n || n < -MAX_POWER2 || n > MAX_POWER2) {
-            throw Error(INVALID2 + "exponent");
-          }
-          if (isneg) n = -n;
-          for (; ; ) {
-            if (n & 1) y = y.times(x);
-            n >>= 1;
-            if (!n) break;
-            x = x.times(x);
-          }
-          return isneg ? one.div(y) : y;
-        };
-        P2.prec = function(sd, rm) {
-          if (sd !== ~~sd || sd < 1 || sd > MAX_DP2) {
-            throw Error(INVALID2 + "precision");
-          }
-          return round2(new this.constructor(this), sd, rm);
-        };
-        P2.round = function(dp, rm) {
-          if (dp === UNDEFINED2) dp = 0;
-          else if (dp !== ~~dp || dp < -MAX_DP2 || dp > MAX_DP2) {
-            throw Error(INVALID_DP2);
-          }
-          return round2(new this.constructor(this), dp + this.e + 1, rm);
-        };
-        P2.sqrt = function() {
-          var r, c, t, x = this, Big3 = x.constructor, s = x.s, e = x.e, half = new Big3("0.5");
-          if (!x.c[0]) return new Big3(x);
-          if (s < 0) {
-            throw Error(NAME2 + "No square root");
-          }
-          s = Math.sqrt(+stringify2(x, true, true));
-          if (s === 0 || s === 1 / 0) {
-            c = x.c.join("");
-            if (!(c.length + e & 1)) c += "0";
-            s = Math.sqrt(c);
-            e = ((e + 1) / 2 | 0) - (e < 0 || e & 1);
-            r = new Big3((s == 1 / 0 ? "5e" : (s = s.toExponential()).slice(0, s.indexOf("e") + 1)) + e);
-          } else {
-            r = new Big3(s + "");
-          }
-          e = r.e + (Big3.DP += 4);
-          do {
-            t = r;
-            r = half.times(t.plus(x.div(t)));
-          } while (t.c.slice(0, e).join("") !== r.c.slice(0, e).join(""));
-          return round2(r, (Big3.DP -= 4) + r.e + 1, Big3.RM);
-        };
-        P2.times = P2.mul = function(y) {
-          var c, x = this, Big3 = x.constructor, xc = x.c, yc = (y = new Big3(y)).c, a = xc.length, b = yc.length, i = x.e, j = y.e;
-          y.s = x.s == y.s ? 1 : -1;
-          if (!xc[0] || !yc[0]) {
-            y.c = [y.e = 0];
-            return y;
-          }
-          y.e = i + j;
-          if (a < b) {
-            c = xc;
-            xc = yc;
-            yc = c;
-            j = a;
-            a = b;
-            b = j;
-          }
-          for (c = new Array(j = a + b); j--; ) c[j] = 0;
-          for (i = b; i--; ) {
-            b = 0;
-            for (j = a + i; j > i; ) {
-              b = c[j] + yc[i] * xc[j - i - 1] + b;
-              c[j--] = b % 10;
-              b = b / 10 | 0;
-            }
-            c[j] = b;
-          }
-          if (b) ++y.e;
-          else c.shift();
-          for (i = c.length; !c[--i]; ) c.pop();
-          y.c = c;
-          return y;
-        };
-        P2.toExponential = function(dp, rm) {
-          var x = this, n = x.c[0];
-          if (dp !== UNDEFINED2) {
-            if (dp !== ~~dp || dp < 0 || dp > MAX_DP2) {
-              throw Error(INVALID_DP2);
-            }
-            x = round2(new x.constructor(x), ++dp, rm);
-            for (; x.c.length < dp; ) x.c.push(0);
-          }
-          return stringify2(x, true, !!n);
-        };
-        P2.toFixed = function(dp, rm) {
-          var x = this, n = x.c[0];
-          if (dp !== UNDEFINED2) {
-            if (dp !== ~~dp || dp < 0 || dp > MAX_DP2) {
-              throw Error(INVALID_DP2);
-            }
-            x = round2(new x.constructor(x), dp + x.e + 1, rm);
-            for (dp = dp + x.e + 1; x.c.length < dp; ) x.c.push(0);
-          }
-          return stringify2(x, false, !!n);
-        };
-        P2.toJSON = P2.toString = function() {
-          var x = this, Big3 = x.constructor;
-          return stringify2(x, x.e <= Big3.NE || x.e >= Big3.PE, !!x.c[0]);
-        };
-        P2.toNumber = function() {
-          var n = +stringify2(this, true, true);
-          if (this.constructor.strict === true && !this.eq(n.toString())) {
-            throw Error(NAME2 + "Imprecise conversion");
-          }
-          return n;
-        };
-        P2.toPrecision = function(sd, rm) {
-          var x = this, Big3 = x.constructor, n = x.c[0];
-          if (sd !== UNDEFINED2) {
-            if (sd !== ~~sd || sd < 1 || sd > MAX_DP2) {
-              throw Error(INVALID2 + "precision");
-            }
-            x = round2(new Big3(x), sd, rm);
-            for (; x.c.length < sd; ) x.c.push(0);
-          }
-          return stringify2(x, sd <= x.e || x.e <= Big3.NE || x.e >= Big3.PE, !!n);
-        };
-        P2.valueOf = function() {
-          var x = this, Big3 = x.constructor;
-          if (Big3.strict === true) {
-            throw Error(NAME2 + "valueOf disallowed");
-          }
-          return stringify2(x, x.e <= Big3.NE || x.e >= Big3.PE, true);
-        };
-        Big2 = _Big_2();
-        Big2["default"] = Big2.Big = Big2;
-        if (typeof define === "function" && define.amd) {
-          define(function() {
-            return Big2;
-          });
-        } else if (typeof module !== "undefined" && module.exports) {
-          module.exports = Big2;
-        } else {
-          GLOBAL.Big = Big2;
-        }
-      })(exports);
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/Decimal.js
-  var require_Decimal = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/node_modules/@barchart/common-js/lang/Decimal.js"(exports, module) {
-      var assert = require_assert();
-      var Enum2 = require_Enum();
-      var is = require_is();
-      var Big2 = require_big();
-      module.exports = (() => {
-        "use strict";
-        class Decimal2 {
-          constructor(value) {
-            this._big = getBig(value);
-          }
-          /**
-           * Returns a new {@link Decimal} instance that is the sum of the
-           * current instance's value and the value supplied.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to add.
-           * @returns {Decimal}
-           */
-          add(other3) {
-            return new Decimal2(this._big.plus(getBig(other3)));
-          }
-          /**
-           * Returns a new {@link Decimal} instance with a value that results
-           * from the subtraction of the value supplied from the current instance's
-           * value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to subtract.
-           * @returns {Decimal}
-           */
-          subtract(other3) {
-            return new Decimal2(this._big.minus(getBig(other3)));
-          }
-          /**
-           * Returns a new {@link Decimal} instance that is the product of the
-           * current instance's value and the value supplied.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to multiply the current instance by.
-           * @returns {Decimal}
-           */
-          multiply(other3) {
-            return new Decimal2(this._big.times(getBig(other3)));
-          }
-          /**
-           * Returns a new {@link Decimal} instance with a value that results
-           * from the division of the current instance's value by the value
-           * supplied.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to divide the current instance by.
-           * @returns {Decimal}
-           */
-          divide(other3) {
-            return new Decimal2(this._big.div(getBig(other3)));
-          }
-          /**
-           * Returns a new {@link Decimal} instance with a value that results
-           * from raising the current instance to the power of the exponent
-           * provided.
-           *
-           * @public
-           * @param {Number} exponent
-           * @returns {Decimal}
-           */
-          raise(exponent) {
-            assert.argumentIsRequired(exponent, "exponent", Number);
-            return new Decimal2(this._big.pow(exponent));
-          }
-          /**
-           * Returns a new {@link Decimal} with a value resulting from a rounding
-           * operation on the current value.
-           *
-           * @public
-           * @param {Number} places - The number of decimal places to retain.
-           * @param {RoundingMode=} mode - The strategy to use for rounding.
-           * @returns {Decimal}
-           */
-          round(places, mode) {
-            assert.argumentIsRequired(places, "places", Number);
-            assert.argumentIsOptional(mode, "mode", RoundingMode2, "RoundingMode");
-            const modeToUse = mode || RoundingMode2.NORMAL;
-            return new Decimal2(this._big.round(places, modeToUse.value));
-          }
-          /**
-           * Returns a new {@link Decimal} instance with of the remainder when
-           * dividing the current instance by the value supplied.
-           *
-           * @public
-           * @param {Decimal|Number|String} other
-           * @returns {Decimal}
-           */
-          mod(other3) {
-            return new Decimal2(this._big.mod(getBig(other3)));
-          }
-          /**
-           * Returns a new {@link Decimal} instance having the absolute value of
-           * the current instance's value.
-           *
-           * @public
-           * @returns {Decimal}
-           */
-          absolute() {
-            return new Decimal2(this._big.abs());
-          }
-          /**
-           * Returns a new {@link Decimal} instance the opposite sign as the
-           * current instance's value.
-           *
-           * @public
-           * @returns {Decimal}
-           */
-          opposite() {
-            return this.multiply(-1);
-          }
-          /**
-           * Returns a Boolean value, indicating if the current instance's value is
-           * equal to zero (or approximately equal to zero).
-           *
-           * @public
-           * @param {Boolean=} approximate
-           * @param {Number=} places
-           * @returns {Boolean}
-           */
-          getIsZero(approximate, places) {
-            assert.argumentIsOptional(approximate, "approximate", Boolean);
-            assert.argumentIsOptional(places, "places", Number);
-            return this._big.eq(zero2) || is.boolean(approximate) && approximate && this.round(places || Big2.DP, RoundingMode2.NORMAL).getIsZero();
-          }
-          /**
-           * Returns true if the current instance is positive; otherwise false.
-           *
-           * @public
-           * @returns {Boolean}
-           */
-          getIsPositive() {
-            return this._big.gt(zero2);
-          }
-          /**
-           * Returns true if the current instance is negative; otherwise false.
-           *
-           * @public
-           * @returns {Boolean}
-           */
-          getIsNegative() {
-            return this._big.lt(zero2);
-          }
-          /**
-           * Returns true if the current instance is greater than the value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @returns {Boolean}
-           */
-          getIsGreaterThan(other3) {
-            return this._big.gt(getBig(other3));
-          }
-          /**
-           * Returns true if the current instance is greater than or equal to the value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @returns {Boolean}
-           */
-          getIsGreaterThanOrEqual(other3) {
-            return this._big.gte(getBig(other3));
-          }
-          /**
-           * Returns true if the current instance is less than the value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @returns {Boolean}
-           */
-          getIsLessThan(other3) {
-            return this._big.lt(getBig(other3));
-          }
-          /**
-           * Returns true if the current instance is less than or equal to the value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @returns {Boolean}
-           */
-          getIsLessThanOrEqual(other3) {
-            return this._big.lte(getBig(other3));
-          }
-          /**
-           * Returns true if the current instance between two other values. The
-           * test is inclusive, by default.
-           *
-           * @public
-           * @param {Decimal|Number|String} minimum - The minimum value.
-           * @param {Decimal|Number|String} minimum - The maximum value.
-           * @param {Boolean=} exclusive - If true, the value cannot equal the minimum or maximum value and still be considered "between" the other values.
-           * @returns {Boolean}
-           */
-          getIsBetween(minimum, maximum, exclusive) {
-            assert.argumentIsOptional(exclusive, "exclusive", Boolean);
-            if (is.boolean(exclusive) && exclusive) {
-              return this.getIsGreaterThan(minimum) && this.getIsLessThan(maximum);
-            } else {
-              return this.getIsGreaterThanOrEqual(minimum) && this.getIsLessThanOrEqual(maximum);
-            }
-          }
-          /**
-           * Returns true if the current instance is equal to the value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @returns {Boolean}
-           */
-          getIsEqual(other3) {
-            return this._big.eq(getBig(other3));
-          }
-          /**
-           * Returns true is close to another value.
-           *
-           * @public
-           * @param {Decimal|Number|String} other - The value to compare.
-           * @param {Number} places - The significant digits.
-           * @returns {Boolean}
-           */
-          getIsApproximate(other3, places) {
-            if (places === 0) {
-              return this.getIsEqual(other3);
-            }
-            const difference2 = this.subtract(other3).absolute();
-            const tolerance = Decimal2.ONE.divide(new Decimal2(10).raise(places));
-            return difference2.getIsLessThan(tolerance);
-          }
-          /**
-           * Returns true if the current instance is an integer (i.e. has no decimal
-           * component).
-           *
-           * @public
-           * @return {Boolean}
-           */
-          getIsInteger() {
-            return this.getIsEqual(this.round(0));
-          }
-          /**
-           * Returns the number of decimal places used.
-           *
-           * @public
-           * @returns {Number}
-           */
-          getDecimalPlaces() {
-            const matches = this.toFixed().match(/-?\d*\.(\d*)/);
-            let returnVal;
-            if (matches === null) {
-              returnVal = 0;
-            } else {
-              returnVal = matches[1].length;
-            }
-            return returnVal;
-          }
-          /**
-           * Emits a floating point value that approximates the value of the current
-           * instance.
-           *
-           * @public
-           * @param {Number=} places
-           * @returns {Number}
-           */
-          toFloat(places) {
-            assert.argumentIsOptional(places, "places", Number);
-            return parseFloat(this._big.toFixed(places || 16));
-          }
-          /**
-           * Returns a string-based representation of the instance's value.
-           *
-           * @public
-           * @returns {String}
-           */
-          toFixed() {
-            return this._big.toFixed();
-          }
-          /**
-           * Returns a {@link Number} that is approximately equal to the value of
-           * this {@link Decimal} instance.
-           *
-           * @public
-           * @returns {Number}
-           */
-          toNumber() {
-            return this._big.toNumber();
-          }
-          /**
-           * Returns the JSON representation.
-           *
-           * @public
-           * @returns {String}
-           */
-          toJSON() {
-            return this.toFixed();
-          }
-          /**
-           * Clones a {@link Decimal} instance.
-           *
-           * @public
-           * @static
-           * @param {Decimal} value
-           * @returns {Decimal}
-           */
-          static clone(value) {
-            assert.argumentIsRequired(value, "value", Decimal2, "Decimal");
-            return new Decimal2(value._big);
-          }
-          /**
-           * An alias for the constructor. Creates a new instance. Suitable for
-           * use with the value emitted by {@link Decimal#toJSON}.
-           *
-           * @public
-           * @static
-           * @param {Decimal|Number|String} value
-           * @returns {Decimal}
-           */
-          static parse(value) {
-            return new Decimal2(value);
-          }
-          /**
-           * Returns an instance with the value of zero.
-           *
-           * @public
-           * @static
-           * @returns {Decimal}
-           */
-          static get ZERO() {
-            return decimalZero2;
-          }
-          /**
-           * Returns an instance with the value of one.
-           *
-           * @public
-           * @static
-           * @returns {Decimal}
-           */
-          static get ONE() {
-            return decimalOne2;
-          }
-          /**
-           * Returns an instance with the value of one.
-           *
-           * @public
-           * @static
-           * @returns {Decimal}
-           */
-          static get NEGATIVE_ONE() {
-            return decimalNegativeOne2;
-          }
-          /**
-           * Return the {@link RoundingMode} enumeration.
-           *
-           * @public
-           * @static
-           * @returns {RoundingMode}
-           */
-          static get ROUNDING_MODE() {
-            return RoundingMode2;
-          }
-          /**
-           * Runs {@link Decimal#getIsZero} and returns the result.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsZero(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return instance.getIsZero();
-          }
-          /**
-           * Runs {@link Decimal#getIsZero} and returns the inverse.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsNotZero(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return !instance.getIsZero();
-          }
-          /**
-           * Runs {@link Decimal#getIsPositive} and returns the result.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsPositive(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return instance.getIsPositive();
-          }
-          /**
-           * Checks an instance to see if its negative or zero.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsNotPositive(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return instance.getIsNegative() || instance.getIsZero();
-          }
-          /**
-           * Runs {@link Decimal#getIsNegative} and returns the result.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsNegative(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return instance.getIsNegative();
-          }
-          /**
-           * Checks an instance to see if its positive or zero.
-           *
-           * @public
-           * @static
-           * @param {Decimal} instance
-           * @returns {Boolean}
-           */
-          static getIsNotNegative(instance) {
-            assert.argumentIsRequired(instance, "instance", Decimal2, "Decimal");
-            return instance.getIsPositive() || instance.getIsZero();
-          }
-          /**
-           * A comparator function for {@link Decimal} instances.
-           *
-           * @public
-           * @static
-           * @param {Decimal} a
-           * @param {Decimal} b
-           * @returns {Number}
-           */
-          static compareDecimals(a, b) {
-            assert.argumentIsRequired(a, "a", Decimal2, "Decimal");
-            assert.argumentIsRequired(b, "b", Decimal2, "Decimal");
-            if (a._big.gt(b._big)) {
-              return 1;
-            } else if (a._big.lt(b._big)) {
-              return -1;
-            } else {
-              return 0;
-            }
-          }
-          toString() {
-            return "[Decimal]";
-          }
-        }
-        const zero2 = new Big2(0);
-        const positiveOne2 = new Big2(1);
-        const negativeOne2 = new Big2(-1);
-        const decimalZero2 = new Decimal2(zero2);
-        const decimalOne2 = new Decimal2(positiveOne2);
-        const decimalNegativeOne2 = new Decimal2(negativeOne2);
-        function getBig(value) {
-          if (value instanceof Big2) {
-            return value;
-          } else if (value instanceof Decimal2) {
-            return value._big;
-          } else {
-            return new Big2(value);
-          }
-        }
-        class RoundingMode2 extends Enum2 {
-          constructor(value, description) {
-            super(value.toString(), description);
-            this._value = value;
-          }
-          /**
-           * The code used by the Big.js library.
-           *
-           * @ignore
-           * @returns {Number}
-           */
-          get value() {
-            return this._value;
-          }
-          /**
-           * Rounds away from zero.
-           *
-           * @public
-           * @static
-           * @returns {RoundingMode}
-           */
-          static get UP() {
-            return up2;
-          }
-          /**
-           * Rounds towards zero.
-           *
-           * @public
-           * @static
-           * @returns {RoundingMode}
-           */
-          static get DOWN() {
-            return down2;
-          }
-          /**
-           * Rounds towards nearest neighbor. If equidistant, rounds away from zero.
-           *
-           * @public
-           * @static
-           * @returns {RoundingMode}
-           */
-          static get NORMAL() {
-            return normal2;
-          }
-          toString() {
-            return "[RoundingMode]";
-          }
-        }
-        const up2 = new RoundingMode2(3, "up");
-        const down2 = new RoundingMode2(0, "down");
-        const normal2 = new RoundingMode2(1, "normal");
-        return Decimal2;
-      })();
-    }
-  });
-
-  // ../../node_modules/@barchart/marketdata-api-js/lib/utilities/data/UnitCode.js
-  var require_UnitCode = __commonJS({
-    "../../node_modules/@barchart/marketdata-api-js/lib/utilities/data/UnitCode.js"(exports, module) {
-      var assert = require_assert();
-      var Decimal2 = require_Decimal();
-      var is = require_is();
-      var Enum2 = require_Enum();
-      module.exports = (() => {
-        "use strict";
-        class UnitCode3 extends Enum2 {
-          constructor(code, baseCode, decimalDigits, supportsFractions, fractionFactor, fractionDigits, fractionFactorSpecial, fractionDigitsSpecial) {
-            super(code, code);
-            this._baseCode = baseCode;
-            this._decimalDigits = decimalDigits;
-            this._supportsFractions = supportsFractions;
-            if (supportsFractions) {
-              this._fractionFactor = fractionFactor;
-              this._fractionDigits = fractionDigits;
-              this._fractionFactorSpecial = fractionFactorSpecial || fractionFactor;
-              this._fractionDigitsSpecial = fractionDigitsSpecial || fractionDigits;
-            } else {
-              this._fractionFactor = void 0;
-              this._fractionDigits = void 0;
-              this._fractionFactorSpecial = void 0;
-              this._fractionDigitsSpecial = void 0;
-            }
-          }
-          /**
-           * The numeric counterpart of a "unit" code.
-           *
-           * @public
-           * @returns {Number}
-           */
-          get baseCode() {
-            return this._baseCode;
-          }
-          /**
-           * The single character "unit" code.
-           *
-           * @public
-           * @returns {String}
-           */
-          get unitCode() {
-            return this._code;
-          }
-          /**
-           * When formatting in decimal mode, the number of digits to show after the
-           * decimal point.
-           *
-           * @public
-           * @returns {Number}
-           */
-          get decimalDigits() {
-            return this._decimalDigits;
-          }
-          /**
-           * Indicates if formatting can use the alternative to decimal notation -- that
-           * is, fractional notation.
-           *
-           * @public
-           * @returns {Boolean}
-           */
-          get supportsFractions() {
-            return this._supportsFractions;
-          }
-          /**
-           * The count of discrete prices which a unit can be divided into (e.g. a US dollar can be divided
-           * into 100 cents). By default, this is also the implied denominator in fractional notation (e.g. 3.6875
-           * equals 3 and 22/32 — which is represented in fractional notation as "3-22", where the denominator of 32
-           * is implied).
-           *
-           * @public
-           * @returns {Number|undefined}
-           */
-          get fractionFactor() {
-            return this._fractionFactor;
-          }
-          /**
-           * The number of digits of the fraction's numerator to display (e.g. using two digits, the fraction 22/32 is
-           * shown as "0-22"; using three digits, the fraction 22.375/32 is shown as "0-223").
-           *
-           * @public
-           * @returns {Number|undefined}
-           */
-          get fractionDigits() {
-            return this._fractionDigits;
-          }
-          /**
-           * Special fraction factors refer to the CME tick notation scheme (read more [here](https://www.cmegroup.com/confluence/display/EPICSANDBOX/Fractional+Pricing+-+Tick+and+Decimal+Conversions)).
-           *
-           * @public
-           * @returns {Number|undefined}
-           */
-          get fractionFactorSpecial() {
-            return this._fractionFactorSpecial;
-          }
-          /**
-           * Same as {@link UnitCode#fractionDigits} for "special" fractions.
-           *
-           * @public
-           * @returns {Number|undefined}
-           */
-          get fractionDigitsSpecial() {
-            return this._fractionDigitsSpecial;
-          }
-          /**
-           * The number of digits of the fraction's numerator to display, when formatting
-           * in CME tick notation. For example, the notation "0-163" (in 1/8ths of 1/32nds) equates
-           * to the fraction of 16.375/32. This notation is limited to three digits (163)
-           * and omits the trailing two digits (75).
-           *
-           * @public
-           * @param {Boolean=} special
-           * @returns {Number|undefined}
-           */
-          getFractionFactor(special) {
-            return special === true ? this._fractionFactorSpecial : this._fractionFactor;
-          }
-          /**
-           * Returns the {@link UnitCode#fractionDigits} or {@link UnitCode#fractionDigitsSpecial} value.
-           *
-           * @public
-           * @param {Boolean=} special
-           * @returns {Number|undefined}
-           */
-          getFractionDigits(special) {
-            return special === true ? this._fractionDigitsSpecial : this._fractionDigits;
-          }
-          /**
-           * Determines the minimum price fluctuation. In other words, multiples
-           * of this value determine the set of valid quote and trade prices
-           * for an instrument.
-           *
-           * @public
-           * @param {Number} tickIncrement - Taken from a {@link Profile} instance.
-           * @returns {Number}
-           */
-          getMinimumTick(tickIncrement) {
-            assert.argumentIsValid(tickIncrement, "tickIncrement", is.integer, "must be an integer");
-            const one = new Decimal2(1);
-            const ten = new Decimal2(10);
-            let discretePrice;
-            if (this.supportsFractions) {
-              discretePrice = one.divide(this._fractionFactor);
-            } else {
-              discretePrice = one.divide(ten.raise(this._decimalDigits));
-            }
-            const minimumTick = discretePrice.multiply(tickIncrement);
-            return minimumTick.toFloat();
-          }
-          /**
-           * Returns the change in value of a position when the instrument's price moves
-           * up by the minimum tick.
-           *
-           * @public
-           * @param {Number} tickIncrement - Taken from a {@link Profile} instance.
-           * @param {Number} pointValue - Taken from a {@link Profile} instance.
-           * @returns {Number}
-           */
-          getMinimumTickValue(tickIncrement, pointValue) {
-            assert.argumentIsValid(tickIncrement, "tickIncrement", is.integer, "must be an integer");
-            assert.argumentIsValid(pointValue, "pointValue", is.number, "must be a number");
-            const minimumTick = new Decimal2(this.getMinimumTick(tickIncrement));
-            const minimumTickValue = minimumTick.multiply(pointValue);
-            return minimumTickValue.toFloat();
-          }
-          /**
-           * Rounds a value to the nearest valid tick.
-           *
-           * @param {Number|Decimal} value - The price to round.
-           * @param {Number|Decimal} minimumTick - The minimum tick size (see {@link UnitCode#getMinimumTick})
-           * @param {Boolean=} roundToZero - When true, the rounding will always go towards zero.
-           * @returns {Number}
-           */
-          roundToNearestTick(value, minimumTick, roundToZero) {
-            assert.argumentIsValid(value, "value", (x) => is.number(x) || x instanceof Decimal2, "must be a number primitive or a Decimal instance");
-            assert.argumentIsValid(minimumTick, "minimumTick", (x) => is.number(x) || x instanceof Decimal2, "must be a number primitive or a Decimal instance");
-            assert.argumentIsOptional(roundToZero, "roundToZero", Boolean);
-            let valueToUse;
-            if (value instanceof Decimal2) {
-              valueToUse = value;
-            } else {
-              valueToUse = new Decimal2(value);
-            }
-            let ticks = valueToUse.divide(minimumTick);
-            let remainder = valueToUse.mod(minimumTick);
-            if (!remainder.getIsZero()) {
-              ticks = ticks.round(0, is.boolean(roundToZero) && roundToZero ? Decimal2.ROUNDING_MODE.DOWN : Decimal2.ROUNDING_MODE.NORMAL);
-            }
-            return ticks.multiply(minimumTick).toFloat();
-          }
-          toString() {
-            return `[UnitCode (code=${this.code})]`;
-          }
-          /**
-           * Converts a unit code character into a {@link UnitCode} enumeration item.
-           *
-           * @public
-           * @static
-           * @param {String} code
-           * @returns {UnitCode|null}
-           */
-          static parse(code) {
-            return Enum2.fromCode(UnitCode3, code);
-          }
-          /**
-           * Converts a numeric "base" code into a {@link UnitCode} item.
-           *
-           * @public
-           * @static
-           * @param {Number} code
-           * @returns {UnitCode|null}
-           */
-          static fromBaseCode(code) {
-            return Enum2.getItems(UnitCode3).find((x) => x.baseCode === code) || null;
-          }
-        }
-        const TWO = new UnitCode3("2", -1, 3, true, 8, 1);
-        const THREE = new UnitCode3("3", -2, 4, true, 16, 2);
-        const FOUR = new UnitCode3("4", -3, 5, true, 32, 2);
-        const FIVE = new UnitCode3("5", -4, 6, true, 64, 2, 320, 3);
-        const SIX = new UnitCode3("6", -5, 7, true, 128, 3, 320, 3);
-        const SEVEN = new UnitCode3("7", -6, 8, true, 256, 3, 320, 3);
-        const EIGHT = new UnitCode3("8", 0, 0, false);
-        const NINE = new UnitCode3("9", 1, 1, false);
-        const A = new UnitCode3("A", 2, 2, false);
-        const B = new UnitCode3("B", 3, 3, false);
-        const C = new UnitCode3("C", 4, 4, false);
-        const D = new UnitCode3("D", 5, 5, false);
-        const E = new UnitCode3("E", 6, 6, false);
-        const F = new UnitCode3("F", 7, 7, false);
-        return UnitCode3;
-      })();
-    }
-  });
 
   // ../../node_modules/@barchart/common-js/lang/is.js
   function number(candidate) {
@@ -5227,8 +3433,58 @@
     return fixed;
   }
 
-  // lib/formatters/TransactionFormatter.js
-  var import_fraction = __toESM(require_fraction(), 1);
+  // ../../node_modules/@barchart/common-market-js/format/fraction.js
+  function getIntegerPart(value, fractionSeparator) {
+    const floor = Math.floor(value);
+    if (floor === 0 && fractionSeparator === "") {
+      return "";
+    } else {
+      return floor;
+    }
+  }
+  function getDecimalPart(absoluteValue) {
+    return absoluteValue - Math.floor(absoluteValue);
+  }
+  function frontPad(value, digits) {
+    return ["000", Math.floor(value)].join("").substr(-1 * digits);
+  }
+  function formatFraction(value, fractionFactor, fractionDigits, fractionSeparator, useParenthesis) {
+    if (!number(value)) {
+      return "";
+    }
+    if (!number(fractionFactor)) {
+      return "";
+    }
+    if (!number(fractionDigits)) {
+      return "";
+    }
+    if (!string(fractionSeparator) || fractionSeparator.length > 1) {
+      fractionSeparator = ".";
+    }
+    const absoluteValue = Math.abs(value);
+    const integerPart = getIntegerPart(absoluteValue, fractionSeparator);
+    const decimalPart = getDecimalPart(absoluteValue);
+    const denominator = fractionFactor;
+    const numerator = decimalPart * denominator;
+    const roundedNumerator = Math.floor(parseFloat(numerator.toFixed(1)));
+    const formattedNumerator = frontPad(roundedNumerator, fractionDigits);
+    let prefix;
+    let suffix;
+    if (value < 0) {
+      useParenthesis = boolean(useParenthesis) && useParenthesis;
+      if (useParenthesis) {
+        prefix = "(";
+        suffix = ")";
+      } else {
+        prefix = "-";
+        suffix = "";
+      }
+    } else {
+      prefix = "";
+      suffix = "";
+    }
+    return [prefix, integerPart, fractionSeparator, formattedNumerator, suffix].join("");
+  }
 
   // lib/calculators/AveragePriceCalculator.js
   var AveragePriceCalculator = class {
@@ -5363,7 +3619,7 @@
             if (value instanceof Decimal) {
               if (fractions && code && code.supportsFractions && (instrument2.type === InstrumentType.FUTURE || instrument2.type === InstrumentType.FUTURE_OPTION) && keys.fractions.some((k) => k === key)) {
                 const rounded = code.roundToNearestTick(value.toFloat(), instrument2.future ? instrument2.future.tick : instrument2.option.tick, true);
-                formatted[key] = (0, import_fraction.default)(rounded, code.fractionFactor, code.fractionDigits, "-", true);
+                formatted[key] = formatFraction(rounded, code.fractionFactor, code.fractionDigits, "-", true);
               } else {
                 const precision = instrument2.currency.precision;
                 formatted[key] = numberToString(value.toFloat(), precision, ",");
@@ -6152,15 +4408,6 @@
     });
     it("4 units valued at a null price should return null", () => {
       expect(ValuationCalculator.calculate(instrument2, null, 4)).toBe(null);
-    });
-  });
-
-  // test/specs/data/InstrumentTypeSpec.js
-  describe("When generating an identifier for an other instrument", () => {
-    "use strict";
-    it("includes a version 4 UUID with the Barchart prefix", () => {
-      const identifier = InstrumentType.generateIdentifier({ type: InstrumentType.OTHER });
-      expect(identifier).toMatch(/^BARCHART-OTHER-[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/);
     });
   });
 
@@ -7440,15 +5687,15 @@
       });
     }
     /**
-    * Given an instrument type, returns all valid transaction types.
-    *
-    * @static
-    * @public
-    * @param {InstrumentType} instrumentType
-    * @param {Boolean=} userInitiated
-    * @param {PositionDirection=} currentDirection
-    * @returns {TransactionType[]}
-    */
+     * Given an instrument type, returns all valid transaction types.
+     *
+     * @static
+     * @public
+     * @param {InstrumentType} instrumentType
+     * @param {Boolean=} userInitiated
+     * @param {PositionDirection=} currentDirection
+     * @returns {TransactionType[]}
+     */
     static getTransactionTypesFor(instrumentType, userInitiated, currentDirection) {
       argumentIsRequired(instrumentType, "instrumentType", InstrumentType, "InstrumentType");
       argumentIsOptional(userInitiated, "userInitiated", Boolean);
@@ -9658,9 +7905,6 @@
     }
   };
 
-  // lib/processing/PositionGroup.js
-  var import_fraction2 = __toESM(require_fraction(), 1);
-
   // lib/data/FilterMode.js
   var FilterMode = class _FilterMode extends Enum {
     constructor(code, description) {
@@ -10410,12 +8654,12 @@
         const item = this.#items[0];
         const instrument2 = item.position.instrument;
         const currency = instrument2.currency;
-        this.#dataFormat.currentPrice = formatFraction(this.#dataActual.currentPrice, currency, instrument2, this.#useBarchartPriceFormattingRules);
-        this.#dataFormat.quoteLast = formatFraction(this.#dataActual.quoteLast, currency, instrument2, this.#useBarchartPriceFormattingRules);
-        this.#dataFormat.quoteOpen = formatFraction(this.#dataActual.quoteOpen, currency, instrument2, this.#useBarchartPriceFormattingRules);
-        this.#dataFormat.quoteHigh = formatFraction(this.#dataActual.quoteHigh, currency, instrument2, this.#useBarchartPriceFormattingRules);
-        this.#dataFormat.quoteLow = formatFraction(this.#dataActual.quoteLow, currency, instrument2, this.#useBarchartPriceFormattingRules);
-        this.#dataFormat.quoteChange = formatFraction(this.#dataActual.quoteChange, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.currentPrice = formatFraction2(this.#dataActual.currentPrice, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.quoteLast = formatFraction2(this.#dataActual.quoteLast, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.quoteOpen = formatFraction2(this.#dataActual.quoteOpen, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.quoteHigh = formatFraction2(this.#dataActual.quoteHigh, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.quoteLow = formatFraction2(this.#dataActual.quoteLow, currency, instrument2, this.#useBarchartPriceFormattingRules);
+        this.#dataFormat.quoteChange = formatFraction2(this.#dataActual.quoteChange, currency, instrument2, this.#useBarchartPriceFormattingRules);
       }
     }
     #refreshQuoteData(quote, sender) {
@@ -10429,14 +8673,14 @@
       this.#dataActual.quoteOpen = number(quote.openPrice) ? quote.openPrice : null;
       this.#dataActual.quoteHigh = number(quote.highPrice) ? quote.highPrice : null;
       this.#dataActual.quoteLow = number(quote.lowPrice) ? quote.lowPrice : null;
-      this.#dataFormat.currentPrice = formatFraction(this.#dataActual.currentPrice, currency, instrument2, this.#useBarchartPriceFormattingRules);
-      this.#dataFormat.quoteLast = formatFraction(this.#dataActual.quoteLast, currency, instrument2, this.#useBarchartPriceFormattingRules);
-      this.#dataFormat.quoteOpen = formatFraction(this.#dataActual.quoteOpen, currency, instrument2, this.#useBarchartPriceFormattingRules);
-      this.#dataFormat.quoteHigh = formatFraction(this.#dataActual.quoteHigh, currency, instrument2, this.#useBarchartPriceFormattingRules);
-      this.#dataFormat.quoteLow = formatFraction(this.#dataActual.quoteLow, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.currentPrice = formatFraction2(this.#dataActual.currentPrice, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.quoteLast = formatFraction2(this.#dataActual.quoteLast, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.quoteOpen = formatFraction2(this.#dataActual.quoteOpen, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.quoteHigh = formatFraction2(this.#dataActual.quoteHigh, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.quoteLow = formatFraction2(this.#dataActual.quoteLow, currency, instrument2, this.#useBarchartPriceFormattingRules);
       this.#dataActual.quoteChange = number(quote.priceChange) ? quote.priceChange : null;
       this.#dataActual.quoteChangePercent = number(quote.percentChange) ? quote.percentChange : null;
-      this.#dataFormat.quoteChange = formatFraction(this.#dataActual.quoteChange, currency, instrument2, this.#useBarchartPriceFormattingRules);
+      this.#dataFormat.quoteChange = formatFraction2(this.#dataActual.quoteChange, currency, instrument2, this.#useBarchartPriceFormattingRules);
       this.#dataFormat.quoteChangePercent = formatPercent(new Decimal(this.#dataActual.quoteChangePercent || 0), 2);
       this.#dataActual.quoteTime = quote.timeDisplay;
       this.#dataActual.quoteVolume = number(quote.volume) ? quote.volume : null;
@@ -11081,7 +9325,7 @@
     }
     return `${prefix}${formatDecimal(decimal.multiply(100), precision)}%`;
   }
-  function formatFraction(value, currency, instrument2, useBarchartPriceFormattingRules) {
+  function formatFraction2(value, currency, instrument2, useBarchartPriceFormattingRules) {
     let decimal = value instanceof Decimal;
     let precision = currency.precision;
     if (instrument2 && value !== null) {
@@ -11089,7 +9333,7 @@
       const code = instrument2.code;
       if (code && code.supportsFractions && (type === InstrumentType.FUTURE || type === InstrumentType.FUTURE_OPTION)) {
         const rounded = code.roundToNearestTick(decimal ? value.toFloat() : value, instrument2.future ? instrument2.future.tick : instrument2.option.tick, true);
-        return (0, import_fraction2.default)(rounded, code.fractionFactor, code.fractionDigits, "-", true);
+        return formatFraction(rounded, code.fractionFactor, code.fractionDigits, "-", true);
       }
       if (code && useBarchartPriceFormattingRules) {
         precision = code.decimalDigits;
@@ -11124,7 +9368,7 @@
         translated = translated.multiply(0.01);
       }
     }
-    return formatFraction(translated, desired, instrument2);
+    return formatFraction2(translated, desired, instrument2);
   }
   function calculateUnrealizedPricePercent(priceChange, basisPrice) {
     if (priceChange === null || basisPrice === null || basisPrice.getIsApproximate(Decimal.ZERO, 4)) {
@@ -14550,6 +12794,4397 @@
     });
   });
 
+  // ../../node_modules/axios/lib/helpers/bind.js
+  function bind(fn2, thisArg) {
+    return function wrap() {
+      return fn2.apply(thisArg, arguments);
+    };
+  }
+
+  // ../../node_modules/axios/lib/utils.js
+  var { toString } = Object.prototype;
+  var { getPrototypeOf } = Object;
+  var { iterator, toStringTag } = Symbol;
+  var hasOwnProperty = (({ hasOwnProperty: hasOwnProperty2 }) => (obj, prop) => hasOwnProperty2.call(obj, prop))(Object.prototype);
+  var isUnsafeObjectKey = (prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype");
+  var isPrototypeBoundary = (obj, prototype2, source) => obj === Object.prototype || !source && prototype2 === null;
+  var isSafeAndFullyMutable = (obj) => {
+    if (!Object.isExtensible(obj)) {
+      return false;
+    }
+    const props = Object.getOwnPropertyNames(obj);
+    if (Object.getOwnPropertySymbols) {
+      props.push(...Object.getOwnPropertySymbols(obj));
+    }
+    return props.every((prop) => {
+      if (isUnsafeObjectKey(prop)) {
+        return false;
+      }
+      const descriptor = Object.getOwnPropertyDescriptor(obj, prop);
+      return !!descriptor && descriptor.configurable && descriptor.writable === true;
+    });
+  };
+  var hasOwnInPrototypeChain = (thing, prop) => {
+    let obj = thing;
+    const seen = [];
+    while (obj != null) {
+      if (seen.indexOf(obj) !== -1) {
+        return false;
+      }
+      seen.push(obj);
+      const prototype2 = getPrototypeOf(obj);
+      if (isPrototypeBoundary(obj, prototype2, obj === thing)) {
+        return false;
+      }
+      if (hasOwnProperty(obj, prop)) {
+        return true;
+      }
+      obj = prototype2;
+    }
+    return false;
+  };
+  var getSafeProp = (obj, prop) => obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : void 0;
+  var toSafeFlatObject = (thing) => {
+    if (thing == null || typeof thing !== "object" && typeof thing !== "function") {
+      return thing;
+    }
+    const sourcePrototype = getPrototypeOf(thing);
+    if (sourcePrototype === null && isSafeAndFullyMutable(thing)) {
+      return thing;
+    }
+    const result = /* @__PURE__ */ Object.create(null);
+    const merged = /* @__PURE__ */ Object.create(null);
+    const seen = [];
+    let current = thing;
+    while (current != null) {
+      if (seen.indexOf(current) !== -1) {
+        break;
+      }
+      seen.push(current);
+      const prototype2 = current === thing ? sourcePrototype : getPrototypeOf(current);
+      if (isPrototypeBoundary(current, prototype2, current === thing)) {
+        break;
+      }
+      const props = Object.getOwnPropertyNames(current);
+      if (Object.getOwnPropertySymbols) {
+        props.push(...Object.getOwnPropertySymbols(current));
+      }
+      for (const prop of props) {
+        if (isUnsafeObjectKey(prop)) {
+          continue;
+        }
+        if (!hasOwnProperty(merged, prop)) {
+          result[prop] = thing[prop];
+          merged[prop] = true;
+        }
+      }
+      current = prototype2;
+    }
+    return result;
+  };
+  var kindOf = /* @__PURE__ */ ((cache) => (thing) => {
+    const str = toString.call(thing);
+    return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
+  })(/* @__PURE__ */ Object.create(null));
+  var kindOfTest = (type) => {
+    type = type.toLowerCase();
+    return (thing) => kindOf(thing) === type;
+  };
+  var typeOfTest = (type) => (thing) => typeof thing === type;
+  var { isArray } = Array;
+  var isUndefined = typeOfTest("undefined");
+  function isBuffer(val) {
+    return val !== null && !isUndefined(val) && val.constructor !== null && !isUndefined(val.constructor) && isFunction(val.constructor.isBuffer) && val.constructor.isBuffer(val);
+  }
+  var isArrayBuffer = kindOfTest("ArrayBuffer");
+  function isArrayBufferView(val) {
+    let result;
+    if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView) {
+      result = ArrayBuffer.isView(val);
+    } else {
+      result = val && val.buffer && isArrayBuffer(val.buffer);
+    }
+    return result;
+  }
+  var isString = typeOfTest("string");
+  var isFunction = typeOfTest("function");
+  var isNumber = typeOfTest("number");
+  var isObject = (thing) => thing !== null && typeof thing === "object";
+  var isBoolean = (thing) => thing === true || thing === false;
+  var isPlainObject = (val) => {
+    if (!isObject(val)) {
+      return false;
+    }
+    const prototype2 = getPrototypeOf(val);
+    return (prototype2 === null || prototype2 === Object.prototype || getPrototypeOf(prototype2) === null) && // Treat own Symbol.toStringTag or Symbol.iterator members as evidence the
+    // value is tagged/iterable, ignoring members reachable only through shared
+    // or terminal prototype boundaries. This is exactly what
+    // hasOwnInPrototypeChain(val, prop) computes here: every prototype admitted
+    // above (null, Object.prototype, or a terminal null-prototype template) is
+    // a boundary, so the walk never inspects anything but `val`'s own members,
+    // and stops before even those when `val` is itself the boundary
+    // Object.prototype. Checking that inline avoids allocating the walker's
+    // `seen` list twice per call on the mergeConfig / merge hot path.
+    (isPrototypeBoundary(val, prototype2, true) || !hasOwnProperty(val, toStringTag) && !hasOwnProperty(val, iterator));
+  };
+  var isEmptyObject = (val) => {
+    if (!isObject(val) || isBuffer(val)) {
+      return false;
+    }
+    try {
+      return Object.keys(val).length === 0 && Object.getPrototypeOf(val) === Object.prototype;
+    } catch (e) {
+      return false;
+    }
+  };
+  var isDate = kindOfTest("Date");
+  var isFile = kindOfTest("File");
+  var isReactNativeBlob = (value) => {
+    return !!(value && typeof value.uri !== "undefined");
+  };
+  var isReactNative = (formData) => formData && typeof formData.getParts !== "undefined";
+  var isBlob = kindOfTest("Blob");
+  var isFileList = kindOfTest("FileList");
+  var isSet = kindOfTest("Set");
+  var isStream = (val) => isObject(val) && isFunction(val.pipe);
+  function getGlobal() {
+    if (typeof globalThis !== "undefined") return globalThis;
+    if (typeof self !== "undefined") return self;
+    if (typeof window !== "undefined") return window;
+    if (typeof global !== "undefined") return global;
+    return {};
+  }
+  var G = getGlobal();
+  var FormDataCtor = typeof G.FormData !== "undefined" ? G.FormData : void 0;
+  var isFormData = (thing) => {
+    if (!thing) return false;
+    if (FormDataCtor && thing instanceof FormDataCtor) return true;
+    const proto = getPrototypeOf(thing);
+    if (!proto || proto === Object.prototype) return false;
+    if (!isFunction(thing.append)) return false;
+    const kind = kindOf(thing);
+    return kind === "formdata" || // detect form-data instance
+    kind === "object" && isFunction(thing.toString) && thing.toString() === "[object FormData]";
+  };
+  var isURLSearchParams = kindOfTest("URLSearchParams");
+  var [isReadableStream, isRequest, isResponse, isHeaders] = [
+    "ReadableStream",
+    "Request",
+    "Response",
+    "Headers"
+  ].map(kindOfTest);
+  var trim = (str) => {
+    return str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
+  };
+  function forEach(obj, fn2, { allOwnKeys = false } = {}) {
+    if (obj === null || typeof obj === "undefined") {
+      return;
+    }
+    let i;
+    let l;
+    if (typeof obj !== "object") {
+      obj = [obj];
+    }
+    if (isArray(obj)) {
+      for (i = 0, l = obj.length; i < l; i++) {
+        fn2.call(null, obj[i], i, obj);
+      }
+    } else {
+      if (isBuffer(obj)) {
+        return;
+      }
+      const keys2 = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
+      const len = keys2.length;
+      let key;
+      for (i = 0; i < len; i++) {
+        key = keys2[i];
+        fn2.call(null, obj[key], key, obj);
+      }
+    }
+  }
+  function findKey(obj, key) {
+    if (isBuffer(obj)) {
+      return null;
+    }
+    key = key.toLowerCase();
+    const keys2 = Object.keys(obj);
+    let i = keys2.length;
+    let _key;
+    while (i-- > 0) {
+      _key = keys2[i];
+      if (key === _key.toLowerCase()) {
+        return _key;
+      }
+    }
+    return null;
+  }
+  var _global = (() => {
+    if (typeof globalThis !== "undefined") return globalThis;
+    return typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : global;
+  })();
+  var isContextDefined = (context) => !isUndefined(context) && context !== _global;
+  function merge(...objs) {
+    const { caseless, skipUndefined } = isContextDefined(this) && this || {};
+    const result = {};
+    const lowerCaseKeys = caseless ? /* @__PURE__ */ Object.create(null) : null;
+    const assignValue = (val, key) => {
+      if (key === "__proto__" || key === "constructor" || key === "prototype") {
+        return;
+      }
+      let targetKey = key;
+      if (lowerCaseKeys && typeof key === "string") {
+        const lowerKey = key.toLowerCase();
+        const knownKey = lowerCaseKeys[lowerKey];
+        if (knownKey !== void 0 && hasOwnProperty(result, knownKey)) {
+          targetKey = knownKey;
+        } else {
+          lowerCaseKeys[lowerKey] = key;
+        }
+      }
+      const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : void 0;
+      if (isPlainObject(existing) && isPlainObject(val)) {
+        result[targetKey] = merge(existing, val);
+      } else if (isPlainObject(val)) {
+        result[targetKey] = merge({}, val);
+      } else if (isArray(val)) {
+        result[targetKey] = val.slice();
+      } else if (!skipUndefined || !isUndefined(val)) {
+        result[targetKey] = val;
+      }
+    };
+    for (let i = 0, l = objs.length; i < l; i++) {
+      const source = objs[i];
+      if (!source || isBuffer(source)) {
+        continue;
+      }
+      forEach(source, assignValue);
+      if (typeof source !== "object" || isArray(source) || !Object.getOwnPropertySymbols) {
+        continue;
+      }
+      const symbols = Object.getOwnPropertySymbols(source);
+      for (let j = 0; j < symbols.length; j++) {
+        const symbol = symbols[j];
+        if (propertyIsEnumerable.call(source, symbol)) {
+          assignValue(source[symbol], symbol);
+        }
+      }
+    }
+    return result;
+  }
+  var extend = (a, b, thisArg, { allOwnKeys } = {}) => {
+    forEach(
+      b,
+      (val, key) => {
+        if (thisArg && isFunction(val)) {
+          Object.defineProperty(a, key, {
+            // Null-proto descriptor so a polluted Object.prototype.get cannot
+            // hijack defineProperty's accessor-vs-data resolution.
+            __proto__: null,
+            value: bind(val, thisArg),
+            writable: true,
+            enumerable: true,
+            configurable: true
+          });
+        } else {
+          Object.defineProperty(a, key, {
+            __proto__: null,
+            value: val,
+            writable: true,
+            enumerable: true,
+            configurable: true
+          });
+        }
+      },
+      { allOwnKeys }
+    );
+    return a;
+  };
+  var stripBOM = (content) => {
+    if (content.charCodeAt(0) === 65279) {
+      content = content.slice(1);
+    }
+    return content;
+  };
+  var inherits = (constructor, superConstructor, props, descriptors) => {
+    constructor.prototype = Object.create(superConstructor.prototype, descriptors);
+    Object.defineProperty(constructor.prototype, "constructor", {
+      __proto__: null,
+      value: constructor,
+      writable: true,
+      enumerable: false,
+      configurable: true
+    });
+    Object.defineProperty(constructor, "super", {
+      __proto__: null,
+      value: superConstructor.prototype
+    });
+    props && Object.assign(constructor.prototype, props);
+  };
+  var toFlatObject = (sourceObj, destObj, filter2, propFilter) => {
+    let props;
+    let i;
+    let prop;
+    const merged = {};
+    destObj = destObj || {};
+    if (sourceObj == null) return destObj;
+    do {
+      props = Object.getOwnPropertyNames(sourceObj);
+      i = props.length;
+      while (i-- > 0) {
+        prop = props[i];
+        if ((!propFilter || propFilter(prop, sourceObj, destObj)) && !merged[prop]) {
+          destObj[prop] = sourceObj[prop];
+          merged[prop] = true;
+        }
+      }
+      sourceObj = filter2 !== false && getPrototypeOf(sourceObj);
+    } while (sourceObj && (!filter2 || filter2(sourceObj, destObj)) && sourceObj !== Object.prototype);
+    return destObj;
+  };
+  var endsWith = (str, searchString, position2) => {
+    str = String(str);
+    if (position2 === void 0 || position2 > str.length) {
+      position2 = str.length;
+    }
+    position2 -= searchString.length;
+    const lastIndex = str.indexOf(searchString, position2);
+    return lastIndex !== -1 && lastIndex === position2;
+  };
+  var toArray = (thing) => {
+    if (!thing) return null;
+    if (isArray(thing)) return thing;
+    let i = thing.length;
+    if (!Number.isSafeInteger(i) || i < 0 || i > 4294967295) return null;
+    const indexes = /* @__PURE__ */ new Set();
+    const seen = /* @__PURE__ */ new Set();
+    let source = thing;
+    while (source != null && indexes.size < i) {
+      if (seen.has(source)) return null;
+      seen.add(source);
+      const prototype2 = getPrototypeOf(source);
+      if (isPrototypeBoundary(source, prototype2, source === thing)) break;
+      Object.getOwnPropertyNames(source).forEach((key) => {
+        const index = +key;
+        if (Number.isInteger(index) && index >= 0 && index < i && String(index) === key && hasOwnProperty(source, key)) {
+          indexes.add(index);
+        }
+      });
+      source = prototype2;
+    }
+    if (indexes.size !== i) return null;
+    const arr = new Array(i);
+    while (i-- > 0) {
+      arr[i] = thing[i];
+    }
+    return arr;
+  };
+  var isTypedArray = /* @__PURE__ */ ((TypedArray) => {
+    return (thing) => {
+      return TypedArray && thing instanceof TypedArray;
+    };
+  })(typeof Uint8Array !== "undefined" && getPrototypeOf(Uint8Array));
+  var forEachEntry = (obj, fn2) => {
+    const generator = obj && obj[iterator];
+    const _iterator = generator.call(obj);
+    let result;
+    while ((result = _iterator.next()) && !result.done) {
+      const pair = result.value;
+      fn2.call(obj, pair[0], pair[1]);
+    }
+  };
+  var matchAll = (regExp, str) => {
+    let matches;
+    const arr = [];
+    while ((matches = regExp.exec(str)) !== null) {
+      arr.push(matches);
+    }
+    return arr;
+  };
+  var isHTMLForm = kindOfTest("HTMLFormElement");
+  var toCamelCase = (str) => {
+    return str.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function replacer(m, p1, p2) {
+      return p1.toUpperCase() + p2;
+    });
+  };
+  var { propertyIsEnumerable } = Object.prototype;
+  var isRegExp = kindOfTest("RegExp");
+  var reduceDescriptors = (obj, reducer) => {
+    const descriptors = Object.getOwnPropertyDescriptors(obj);
+    const reducedDescriptors = {};
+    forEach(descriptors, (descriptor, name) => {
+      let ret;
+      if ((ret = reducer(descriptor, name, obj)) !== false) {
+        reducedDescriptors[name] = ret || descriptor;
+      }
+    });
+    Object.defineProperties(obj, reducedDescriptors);
+  };
+  var freezeMethods = (obj) => {
+    reduceDescriptors(obj, (descriptor, name) => {
+      if (isFunction(obj) && ["arguments", "caller", "callee"].includes(name)) {
+        return false;
+      }
+      const value = obj[name];
+      if (!isFunction(value)) return;
+      descriptor.enumerable = false;
+      if ("writable" in descriptor) {
+        descriptor.writable = false;
+        return;
+      }
+      if (!descriptor.set) {
+        descriptor.set = () => {
+          throw Error("Can not rewrite read-only method '" + name + "'");
+        };
+      }
+    });
+  };
+  var toObjectSet = (arrayOrString, delimiter) => {
+    const obj = {};
+    const define = (arr) => {
+      arr.forEach((value) => {
+        obj[value] = true;
+      });
+    };
+    isArray(arrayOrString) ? define(arrayOrString) : define(String(arrayOrString).split(delimiter));
+    return obj;
+  };
+  var noop = () => {
+  };
+  var toFiniteNumber = (value, defaultValue) => {
+    return value != null && Number.isFinite(value = +value) ? value : defaultValue;
+  };
+  function isSpecCompliantForm(thing) {
+    return !!(thing && isFunction(thing.append) && thing[toStringTag] === "FormData" && thing[iterator]);
+  }
+  var toJSONObject = (obj) => {
+    const visited = /* @__PURE__ */ new WeakSet();
+    const visit = (source) => {
+      if (isObject(source)) {
+        if (visited.has(source)) {
+          return;
+        }
+        if (isBuffer(source)) {
+          return source;
+        }
+        if (!("toJSON" in source)) {
+          visited.add(source);
+          let target;
+          if (isSet(source)) {
+            target = [];
+            for (const value of source) {
+              const reducedValue = visit(value);
+              !isUndefined(reducedValue) && target.push(reducedValue);
+            }
+          } else {
+            target = isArray(source) ? [] : {};
+            forEach(source, (value, key) => {
+              const reducedValue = visit(value);
+              !isUndefined(reducedValue) && (target[key] = reducedValue);
+            });
+          }
+          visited.delete(source);
+          return target;
+        }
+      }
+      return source;
+    };
+    return visit(obj);
+  };
+  var isAsyncFn = kindOfTest("AsyncFunction");
+  var isThenable = (thing) => thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
+  var _setImmediate = ((setImmediateSupported, postMessageSupported) => {
+    if (setImmediateSupported) {
+      return setImmediate;
+    }
+    return postMessageSupported ? ((token, callbacks) => {
+      _global.addEventListener(
+        "message",
+        ({ source, data }) => {
+          if (source === _global && data === token) {
+            callbacks.length && callbacks.shift()();
+          }
+        },
+        false
+      );
+      return (cb) => {
+        callbacks.push(cb);
+        _global.postMessage(token, "*");
+      };
+    })(`axios@${Math.random()}`, []) : (cb) => setTimeout(cb);
+  })(typeof setImmediate === "function", isFunction(_global.postMessage));
+  var asap = typeof queueMicrotask !== "undefined" ? queueMicrotask.bind(_global) : typeof process !== "undefined" && process.nextTick || _setImmediate;
+  var isIterable = (thing) => thing != null && isFunction(thing[iterator]);
+  var isSafeIterable = (thing) => thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing);
+  var utils_default = {
+    isArray,
+    isArrayBuffer,
+    isBuffer,
+    isFormData,
+    isArrayBufferView,
+    isString,
+    isNumber,
+    isBoolean,
+    isObject,
+    isPlainObject,
+    isEmptyObject,
+    isReadableStream,
+    isRequest,
+    isResponse,
+    isHeaders,
+    isUndefined,
+    isDate,
+    isFile,
+    isReactNativeBlob,
+    isReactNative,
+    isBlob,
+    isRegExp,
+    isFunction,
+    isStream,
+    isURLSearchParams,
+    isTypedArray,
+    isFileList,
+    forEach,
+    merge,
+    extend,
+    trim,
+    stripBOM,
+    inherits,
+    toFlatObject,
+    kindOf,
+    kindOfTest,
+    endsWith,
+    toArray,
+    forEachEntry,
+    matchAll,
+    isHTMLForm,
+    hasOwnProperty,
+    hasOwnProp: hasOwnProperty,
+    // an alias to avoid ESLint no-prototype-builtins detection
+    hasOwnInPrototypeChain,
+    getSafeProp,
+    toSafeFlatObject,
+    reduceDescriptors,
+    freezeMethods,
+    toObjectSet,
+    toCamelCase,
+    noop,
+    toFiniteNumber,
+    findKey,
+    global: _global,
+    isContextDefined,
+    isSpecCompliantForm,
+    toJSONObject,
+    isAsyncFn,
+    isThenable,
+    setImmediate: _setImmediate,
+    asap,
+    isIterable,
+    isSafeIterable
+  };
+
+  // ../../node_modules/axios/lib/helpers/parseHeaders.js
+  var ignoreDuplicateOf = utils_default.toObjectSet([
+    "age",
+    "authorization",
+    "content-length",
+    "content-type",
+    "etag",
+    "expires",
+    "from",
+    "host",
+    "if-modified-since",
+    "if-unmodified-since",
+    "last-modified",
+    "location",
+    "max-forwards",
+    "proxy-authorization",
+    "referer",
+    "retry-after",
+    "user-agent"
+  ]);
+  var parseHeaders_default = (rawHeaders) => {
+    const parsed = /* @__PURE__ */ Object.create(null);
+    let key;
+    let val;
+    let i;
+    rawHeaders && rawHeaders.split("\n").forEach(function parser(line) {
+      i = line.indexOf(":");
+      key = line.substring(0, i).trim().toLowerCase();
+      val = line.substring(i + 1).trim();
+      const hasKey = utils_default.hasOwnProp(parsed, key);
+      if (!key || hasKey && utils_default.hasOwnProp(ignoreDuplicateOf, key)) {
+        return;
+      }
+      if (key === "set-cookie") {
+        if (hasKey) {
+          parsed[key].push(val);
+        } else {
+          parsed[key] = [val];
+        }
+      } else {
+        parsed[key] = hasKey ? parsed[key] + ", " + val : val;
+      }
+    });
+    return parsed;
+  };
+
+  // ../../node_modules/axios/lib/helpers/sanitizeHeaderValue.js
+  function trimSPorHTAB(str) {
+    let start = 0;
+    let end = str.length;
+    while (start < end) {
+      const code = str.charCodeAt(start);
+      if (code !== 9 && code !== 32) {
+        break;
+      }
+      start += 1;
+    }
+    while (end > start) {
+      const code = str.charCodeAt(end - 1);
+      if (code !== 9 && code !== 32) {
+        break;
+      }
+      end -= 1;
+    }
+    return start === 0 && end === str.length ? str : str.slice(start, end);
+  }
+  var INVALID_UNICODE_HEADER_VALUE_CHARS = new RegExp("[\\u0000-\\u0008\\u000a-\\u001f\\u007f]+", "g");
+  var INVALID_BYTE_STRING_HEADER_VALUE_CHARS = new RegExp("[^\\u0009\\u0020-\\u007e\\u0080-\\u00ff]+", "g");
+  function sanitizeValue(value, invalidChars) {
+    if (utils_default.isArray(value)) {
+      return value.map((item) => sanitizeValue(item, invalidChars));
+    }
+    return trimSPorHTAB(String(value).replace(invalidChars, ""));
+  }
+  var sanitizeHeaderValue = (value) => sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS);
+  var sanitizeByteStringHeaderValue = (value) => sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS);
+  function toByteStringHeaderObject(headers) {
+    const byteStringHeaders = /* @__PURE__ */ Object.create(null);
+    utils_default.forEach(headers.toJSON(), (value, header) => {
+      byteStringHeaders[header] = sanitizeByteStringHeaderValue(value);
+    });
+    return byteStringHeaders;
+  }
+
+  // ../../node_modules/axios/lib/core/AxiosHeaders.js
+  var $internals = /* @__PURE__ */ Symbol("internals");
+  function normalizeHeader(header) {
+    return header && String(header).trim().toLowerCase();
+  }
+  function normalizeValue(value) {
+    if (value === false || value == null) {
+      return value;
+    }
+    return utils_default.isArray(value) ? value.map(normalizeValue) : sanitizeHeaderValue(String(value));
+  }
+  function parseTokens(str) {
+    const tokens = /* @__PURE__ */ Object.create(null);
+    const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
+    let match;
+    while (match = tokensRE.exec(str)) {
+      tokens[match[1]] = match[2];
+    }
+    return tokens;
+  }
+  var parameterNameRE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+  function trimOWS(value) {
+    let start = 0;
+    let end = value.length;
+    while (start < end) {
+      const code = value.charCodeAt(start);
+      if (code !== 9 && code !== 32) {
+        break;
+      }
+      start += 1;
+    }
+    while (end > start) {
+      const code = value.charCodeAt(end - 1);
+      if (code !== 9 && code !== 32) {
+        break;
+      }
+      end -= 1;
+    }
+    return start === 0 && end === value.length ? value : value.slice(start, end);
+  }
+  function decodeQuotedString(value) {
+    const last3 = value.length - 1;
+    if (last3 < 1 || value.charCodeAt(0) !== 34 || value.charCodeAt(last3) !== 34) {
+      return value;
+    }
+    let decoded = "";
+    for (let i = 1; i < last3; i++) {
+      const code = value.charCodeAt(i);
+      if (code === 34) {
+        return value;
+      }
+      if (code === 92) {
+        i += 1;
+        if (i >= last3) {
+          return value;
+        }
+      }
+      decoded += value[i];
+    }
+    return decoded;
+  }
+  function parseParameters(value) {
+    const parameters = /* @__PURE__ */ Object.create(null);
+    const str = String(value);
+    let start = 0;
+    let quoted = false;
+    let escaped = false;
+    function parseParameter(end) {
+      const part = trimOWS(str.slice(start, end));
+      const equals = part.indexOf("=");
+      if (equals < 1) {
+        return;
+      }
+      const name = trimOWS(part.slice(0, equals));
+      if (!parameterNameRE.test(name)) {
+        return;
+      }
+      const normalizedName = name.toLowerCase();
+      if (normalizedName === "__proto__" || normalizedName === "constructor" || normalizedName === "prototype") {
+        return;
+      }
+      const parameterValue = trimOWS(part.slice(equals + 1));
+      parameters[normalizedName] = decodeQuotedString(parameterValue);
+    }
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      if (quoted) {
+        if (escaped) {
+          escaped = false;
+        } else if (code === 92) {
+          escaped = true;
+        } else if (code === 34) {
+          quoted = false;
+        }
+      } else if (code === 34) {
+        quoted = true;
+      } else if (code === 44 || code === 59) {
+        parseParameter(i);
+        start = i + 1;
+      }
+    }
+    parseParameter(str.length);
+    return parameters;
+  }
+  var isValidHeaderName = (str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
+  var PROTO_HEADER_SLOT = "__Proto__";
+  var headerSlot = (name) => name === "__proto__" ? PROTO_HEADER_SLOT : name;
+  function matchHeaderValue(context, value, header, filter2, isHeaderNameFilter) {
+    if (utils_default.isFunction(filter2)) {
+      return filter2.call(context, value, header);
+    }
+    if (isHeaderNameFilter) {
+      value = header;
+    }
+    if (!utils_default.isString(value)) return;
+    if (utils_default.isString(filter2)) {
+      return value.indexOf(filter2) !== -1;
+    }
+    if (utils_default.isRegExp(filter2)) {
+      return filter2.test(value);
+    }
+  }
+  function formatHeader(header) {
+    return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str) => {
+      return char.toUpperCase() + str;
+    });
+  }
+  function buildAccessors(obj, header) {
+    const accessorName = utils_default.toCamelCase(" " + header);
+    ["get", "set", "has"].forEach((methodName) => {
+      Object.defineProperty(obj, methodName + accessorName, {
+        // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+        // this data descriptor into an accessor descriptor on the way in.
+        __proto__: null,
+        value: function(arg1, arg2, arg3) {
+          return this[methodName].call(this, header, arg1, arg2, arg3);
+        },
+        configurable: true
+      });
+    });
+  }
+  var AxiosHeaders = class {
+    constructor(headers) {
+      headers && this.set(headers);
+    }
+    set(header, valueOrRewrite, rewrite) {
+      const self2 = this;
+      function setHeader(_value, _header, _rewrite) {
+        const lHeader = normalizeHeader(_header);
+        if (!lHeader) {
+          return;
+        }
+        const key = utils_default.findKey(self2, lHeader);
+        if (!key || self2[key] === void 0 || _rewrite === true || _rewrite === void 0 && self2[key] !== false) {
+          self2[headerSlot(key || _header)] = normalizeValue(_value);
+        }
+      }
+      const setHeaders = (headers, _rewrite) => utils_default.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
+      if (utils_default.isPlainObject(header) || header instanceof this.constructor) {
+        setHeaders(header, valueOrRewrite);
+      } else if (utils_default.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
+        setHeaders(parseHeaders_default(header), valueOrRewrite);
+      } else if (utils_default.isObject(header) && utils_default.isSafeIterable(header)) {
+        let obj = /* @__PURE__ */ Object.create(null), dest, key;
+        for (const entry of header) {
+          if (!utils_default.isArray(entry)) {
+            throw new TypeError("Object iterator must return a key-value pair");
+          }
+          key = entry[0];
+          if (utils_default.hasOwnProp(obj, key)) {
+            dest = obj[key];
+            obj[key] = utils_default.isArray(dest) ? [...dest, entry[1]] : [dest, entry[1]];
+          } else {
+            obj[key] = entry[1];
+          }
+        }
+        setHeaders(obj, valueOrRewrite);
+      } else {
+        header != null && setHeader(valueOrRewrite, header, rewrite);
+      }
+      return this;
+    }
+    get(header, parser) {
+      header = normalizeHeader(header);
+      if (header) {
+        const key = utils_default.findKey(this, header);
+        if (key) {
+          const value = this[key];
+          if (!parser) {
+            return value;
+          }
+          if (parser === true) {
+            return parseTokens(value);
+          }
+          if (utils_default.isFunction(parser)) {
+            return parser.call(this, value, key);
+          }
+          if (utils_default.isRegExp(parser)) {
+            return parser.exec(value);
+          }
+          throw new TypeError("parser must be boolean|regexp|function");
+        }
+      }
+    }
+    has(header, matcher) {
+      header = normalizeHeader(header);
+      if (header) {
+        const key = utils_default.findKey(this, header);
+        return !!(key && this[key] !== void 0 && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
+      }
+      return false;
+    }
+    delete(header, matcher) {
+      const self2 = this;
+      let deleted = false;
+      function deleteHeader(_header) {
+        _header = normalizeHeader(_header);
+        if (_header) {
+          const key = utils_default.findKey(self2, _header);
+          if (key && (!matcher || matchHeaderValue(self2, self2[key], key, matcher))) {
+            delete self2[key];
+            deleted = true;
+          }
+        }
+      }
+      if (utils_default.isArray(header)) {
+        header.forEach(deleteHeader);
+      } else {
+        deleteHeader(header);
+      }
+      return deleted;
+    }
+    clear(matcher) {
+      const keys2 = Object.keys(this);
+      let i = keys2.length;
+      let deleted = false;
+      while (i--) {
+        const key = keys2[i];
+        if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
+          delete this[key];
+          deleted = true;
+        }
+      }
+      return deleted;
+    }
+    normalize(format) {
+      const self2 = this;
+      const headers = /* @__PURE__ */ Object.create(null);
+      utils_default.forEach(this, (value, header) => {
+        const key = utils_default.findKey(headers, header);
+        if (key) {
+          self2[key] = normalizeValue(value);
+          delete self2[header];
+          return;
+        }
+        const normalized = headerSlot(format ? formatHeader(header) : String(header).trim());
+        if (normalized !== header) {
+          delete self2[header];
+        }
+        self2[normalized] = normalizeValue(value);
+        headers[normalized] = true;
+      });
+      return this;
+    }
+    concat(...targets) {
+      return this.constructor.concat(this, ...targets);
+    }
+    toJSON(asStrings) {
+      const obj = /* @__PURE__ */ Object.create(null);
+      utils_default.forEach(this, (value, header) => {
+        value != null && value !== false && (obj[header] = asStrings && utils_default.isArray(value) ? value.join(", ") : value);
+      });
+      return obj;
+    }
+    [Symbol.iterator]() {
+      return Object.entries(this.toJSON())[Symbol.iterator]();
+    }
+    toString() {
+      return Object.entries(this.toJSON()).map(([header, value]) => header + ": " + value).join("\n");
+    }
+    getSetCookie() {
+      const value = this.get("set-cookie");
+      return utils_default.isArray(value) ? value : value == null || value === false ? [] : [value];
+    }
+    get [Symbol.toStringTag]() {
+      return "AxiosHeaders";
+    }
+    static from(thing) {
+      return thing instanceof this ? thing : new this(thing);
+    }
+    static parseParameters(value) {
+      return parseParameters(value);
+    }
+    static concat(first2, ...targets) {
+      const computed = new this(first2);
+      targets.forEach((target) => computed.set(target));
+      return computed;
+    }
+    static accessor(header) {
+      const internals = this[$internals] = this[$internals] = {
+        accessors: {}
+      };
+      const accessors = internals.accessors;
+      const prototype2 = this.prototype;
+      function defineAccessor(_header) {
+        const lHeader = normalizeHeader(_header);
+        if (!accessors[lHeader]) {
+          buildAccessors(prototype2, _header);
+          accessors[lHeader] = true;
+        }
+      }
+      utils_default.isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
+      return this;
+    }
+  };
+  AxiosHeaders.accessor([
+    "Content-Type",
+    "Content-Length",
+    "Content-Encoding",
+    "Accept",
+    "Accept-Encoding",
+    "User-Agent",
+    "Authorization"
+  ]);
+  utils_default.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
+    let mapped = key[0].toUpperCase() + key.slice(1);
+    return {
+      get: () => value,
+      set(headerValue) {
+        this[mapped] = headerValue;
+      }
+    };
+  });
+  utils_default.freezeMethods(AxiosHeaders);
+  var AxiosHeaders_default = AxiosHeaders;
+
+  // ../../node_modules/axios/lib/core/AxiosError.js
+  var REDACTED = "[REDACTED ****]";
+  function hasOwnOrPrototypeToJSON(source) {
+    if (utils_default.hasOwnProp(source, "toJSON")) {
+      return true;
+    }
+    let prototype2 = Object.getPrototypeOf(source);
+    while (prototype2 && prototype2 !== Object.prototype) {
+      if (utils_default.hasOwnProp(prototype2, "toJSON")) {
+        return true;
+      }
+      prototype2 = Object.getPrototypeOf(prototype2);
+    }
+    return false;
+  }
+  function redactConfig(config, redactKeys) {
+    const lowerKeys = new Set(redactKeys.map((k) => String(k).toLowerCase()));
+    const seen = [];
+    const visit = (source) => {
+      if (source === null || typeof source !== "object") return source;
+      if (utils_default.isBuffer(source)) return source;
+      if (seen.indexOf(source) !== -1) return void 0;
+      if (source instanceof AxiosHeaders_default) {
+        source = source.toJSON();
+      }
+      seen.push(source);
+      let result;
+      if (utils_default.isArray(source)) {
+        result = [];
+        source.forEach((v, i) => {
+          const reducedValue = visit(v);
+          if (!utils_default.isUndefined(reducedValue)) {
+            result[i] = reducedValue;
+          }
+        });
+      } else {
+        if (!utils_default.isPlainObject(source) && hasOwnOrPrototypeToJSON(source)) {
+          seen.pop();
+          return source;
+        }
+        result = /* @__PURE__ */ Object.create(null);
+        for (const [key, value] of Object.entries(source)) {
+          const reducedValue = lowerKeys.has(key.toLowerCase()) ? REDACTED : visit(value);
+          if (!utils_default.isUndefined(reducedValue)) {
+            result[key] = reducedValue;
+          }
+        }
+      }
+      seen.pop();
+      return result;
+    };
+    return visit(config);
+  }
+  function stringifySafely(value) {
+    try {
+      return String(value);
+    } catch (err) {
+      return "";
+    }
+  }
+  function aggregateErrorMessage(error) {
+    const message = error.errors.map((entry) => {
+      try {
+        return entry && entry.message ? stringifySafely(entry.message) : stringifySafely(entry);
+      } catch (err) {
+        return "";
+      }
+    }).filter(Boolean).join("; ");
+    return message || error.name || "AggregateError";
+  }
+  var CAUSED_BY_SEPARATOR = "\nCaused by: ";
+  var $causeStack = /* @__PURE__ */ Symbol("causeStack");
+  function getCauseStackIndex(error, stack) {
+    const causeStack = utils_default.hasOwnProp(error, $causeStack) && error[$causeStack];
+    return causeStack && stack.endsWith(causeStack) ? stack.length - causeStack.length : -1;
+  }
+  function appendCauseStack(target, source) {
+    try {
+      const sourceStack = source && source.stack;
+      if (typeof sourceStack !== "string" || !sourceStack) {
+        return;
+      }
+      const targetStack = target.stack;
+      if (typeof targetStack !== "string" || !targetStack) {
+        return;
+      }
+      const causeStack = CAUSED_BY_SEPARATOR + sourceStack;
+      target.stack = targetStack + causeStack;
+      Object.defineProperty(target, $causeStack, { __proto__: null, value: causeStack });
+    } catch (e) {
+    }
+  }
+  var AxiosError = class _AxiosError extends Error {
+    static from(error, code, config, request, response, customProps) {
+      let message = error.message;
+      if (!message && utils_default.isArray(error.errors) && error.errors.length) {
+        message = aggregateErrorMessage(error);
+      }
+      const axiosError = new _AxiosError(message, code || error.code, config, request, response);
+      Object.defineProperty(axiosError, "cause", {
+        __proto__: null,
+        value: error,
+        writable: true,
+        enumerable: false,
+        configurable: true
+      });
+      axiosError.name = error.name;
+      appendCauseStack(axiosError, error);
+      if (error.status != null && axiosError.status == null) {
+        axiosError.status = error.status;
+      }
+      customProps && Object.assign(axiosError, customProps);
+      return axiosError;
+    }
+    /**
+     * Create an Error with the specified message, config, error code, request and response.
+     *
+     * @param {string} message The error message.
+     * @param {string} [code] The error code (for example, 'ECONNABORTED').
+     * @param {Object} [config] The config.
+     * @param {Object} [request] The request.
+     * @param {Object} [response] The response.
+     *
+     * @returns {Error} The created error.
+     */
+    constructor(message, code, config, request, response) {
+      super(message);
+      Object.defineProperty(this, "message", {
+        // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+        // this data descriptor into an accessor descriptor on the way in.
+        __proto__: null,
+        value: message,
+        enumerable: true,
+        writable: true,
+        configurable: true
+      });
+      this.name = "AxiosError";
+      this.isAxiosError = true;
+      code && (this.code = code);
+      config && (this.config = config);
+      request && (this.request = request);
+      if (response) {
+        this.response = response;
+        this.status = response.status;
+      }
+    }
+    toJSON() {
+      const config = this.config;
+      const redactKeys = config && utils_default.hasOwnProp(config, "redact") ? config.redact : void 0;
+      const serializedConfig = utils_default.isArray(redactKeys) && redactKeys.length > 0 ? redactConfig(config, redactKeys) : utils_default.toJSONObject(config);
+      return {
+        // Standard
+        message: this.message,
+        name: this.name,
+        // Microsoft
+        description: this.description,
+        number: this.number,
+        // Mozilla
+        fileName: this.fileName,
+        lineNumber: this.lineNumber,
+        columnNumber: this.columnNumber,
+        stack: this.stack,
+        // Axios
+        config: serializedConfig,
+        code: this.code,
+        status: this.status
+      };
+    }
+  };
+  AxiosError.ERR_BAD_OPTION_VALUE = "ERR_BAD_OPTION_VALUE";
+  AxiosError.ERR_BAD_OPTION = "ERR_BAD_OPTION";
+  AxiosError.ECONNABORTED = "ECONNABORTED";
+  AxiosError.ETIMEDOUT = "ETIMEDOUT";
+  AxiosError.ECONNREFUSED = "ECONNREFUSED";
+  AxiosError.ERR_NETWORK = "ERR_NETWORK";
+  AxiosError.ERR_FR_TOO_MANY_REDIRECTS = "ERR_FR_TOO_MANY_REDIRECTS";
+  AxiosError.ERR_DEPRECATED = "ERR_DEPRECATED";
+  AxiosError.ERR_BAD_RESPONSE = "ERR_BAD_RESPONSE";
+  AxiosError.ERR_BAD_REQUEST = "ERR_BAD_REQUEST";
+  AxiosError.ERR_CANCELED = "ERR_CANCELED";
+  AxiosError.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
+  AxiosError.ERR_INVALID_URL = "ERR_INVALID_URL";
+  AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED = "ERR_FORM_DATA_DEPTH_EXCEEDED";
+  var AxiosError_default = AxiosError;
+
+  // ../../node_modules/axios/lib/helpers/null.js
+  var null_default = null;
+
+  // ../../node_modules/axios/lib/helpers/toFormData.js
+  var DEFAULT_FORM_DATA_MAX_DEPTH = 100;
+  function isVisitable(thing) {
+    return utils_default.isPlainObject(thing) || utils_default.isArray(thing);
+  }
+  function removeBrackets(key) {
+    return utils_default.endsWith(key, "[]") ? key.slice(0, -2) : key;
+  }
+  function renderKey(path, key, dots) {
+    if (!path) return key;
+    return path.concat(key).map(function each(token, i) {
+      token = removeBrackets(token);
+      return !dots && i ? "[" + token + "]" : token;
+    }).join(dots ? "." : "");
+  }
+  function isFlatArray(arr) {
+    return utils_default.isArray(arr) && !arr.some(isVisitable);
+  }
+  var predicates = utils_default.toFlatObject(utils_default, {}, null, function filter(prop) {
+    return /^is[A-Z]/.test(prop);
+  });
+  function toFormData(obj, formData, options) {
+    if (!utils_default.isObject(obj)) {
+      throw new TypeError("target must be an object");
+    }
+    formData = formData || new (null_default || FormData)();
+    const option = (name, fallback) => {
+      const value = utils_default.getSafeProp(options, name);
+      return utils_default.isUndefined(value) ? fallback : value;
+    };
+    const metaTokens = option("metaTokens", true);
+    const visitor = option("visitor") || defaultVisitor;
+    const dots = option("dots", false);
+    const indexes = option("indexes", false);
+    const _Blob = option("Blob") || typeof Blob !== "undefined" && Blob;
+    const maxDepth = option("maxDepth", DEFAULT_FORM_DATA_MAX_DEPTH);
+    const useBlob = _Blob && utils_default.isSpecCompliantForm(formData);
+    const stack = [];
+    if (!utils_default.isFunction(visitor)) {
+      throw new TypeError("visitor must be a function");
+    }
+    function convertValue(value) {
+      if (value === null) return "";
+      if (utils_default.isDate(value)) {
+        return value.toISOString();
+      }
+      if (utils_default.isBoolean(value)) {
+        return value.toString();
+      }
+      if (!useBlob && utils_default.isBlob(value)) {
+        throw new AxiosError_default("Blob is not supported. Use a Buffer instead.");
+      }
+      if (utils_default.isArrayBuffer(value) || utils_default.isTypedArray(value)) {
+        if (useBlob && typeof _Blob === "function") {
+          return new _Blob([value]);
+        }
+        if (null_default && null_default.isBufferAvailable()) {
+          return null_default.from(value);
+        }
+        throw new AxiosError_default(
+          "Blob is not supported. Use a Buffer instead.",
+          AxiosError_default.ERR_NOT_SUPPORT
+        );
+      }
+      return value;
+    }
+    function throwIfMaxDepthExceeded(depth) {
+      if (depth > maxDepth) {
+        throw new AxiosError_default(
+          "Object is too deeply nested (" + depth + " levels). Max depth: " + maxDepth,
+          AxiosError_default.ERR_FORM_DATA_DEPTH_EXCEEDED
+        );
+      }
+    }
+    function stringifyWithDepthLimit(value, depth) {
+      if (maxDepth === Infinity) {
+        return JSON.stringify(value);
+      }
+      const ancestors = [];
+      return JSON.stringify(value, function limitDepth(_key, currentValue) {
+        if (!utils_default.isObject(currentValue)) {
+          return currentValue;
+        }
+        while (ancestors.length && ancestors[ancestors.length - 1] !== this) {
+          ancestors.pop();
+        }
+        ancestors.push(currentValue);
+        throwIfMaxDepthExceeded(depth + ancestors.length - 1);
+        return currentValue;
+      });
+    }
+    function defaultVisitor(value, key, path) {
+      let arr = value;
+      if (utils_default.isReactNative(formData) && utils_default.isReactNativeBlob(value)) {
+        formData.append(renderKey(path, key, dots), convertValue(value));
+        return false;
+      }
+      if (value && !path && typeof value === "object") {
+        if (utils_default.endsWith(key, "{}")) {
+          key = metaTokens ? key : key.slice(0, -2);
+          value = stringifyWithDepthLimit(value, 1);
+        } else if (utils_default.isArray(value) && isFlatArray(value) || (utils_default.isFileList(value) || utils_default.endsWith(key, "[]")) && (arr = utils_default.toArray(value))) {
+          key = removeBrackets(key);
+          arr.forEach(function each(el, index) {
+            !(utils_default.isUndefined(el) || el === null) && formData.append(
+              // eslint-disable-next-line no-nested-ternary
+              indexes === true ? renderKey([key], index, dots) : indexes === null ? key : key + "[]",
+              convertValue(el)
+            );
+          });
+          return false;
+        }
+      }
+      if (isVisitable(value)) {
+        return true;
+      }
+      formData.append(renderKey(path, key, dots), convertValue(value));
+      return false;
+    }
+    const exposedHelpers = Object.assign(predicates, {
+      defaultVisitor,
+      convertValue,
+      isVisitable
+    });
+    function build2(value, path, depth = 0) {
+      if (utils_default.isUndefined(value)) return;
+      throwIfMaxDepthExceeded(depth);
+      if (stack.indexOf(value) !== -1) {
+        throw new Error("Circular reference detected in " + path.join("."));
+      }
+      stack.push(value);
+      utils_default.forEach(value, function each(el, key) {
+        const result = !(utils_default.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default.isString(key) ? key.trim() : key, path, exposedHelpers);
+        if (result === true) {
+          build2(el, path ? path.concat(key) : [key], depth + 1);
+        }
+      });
+      stack.pop();
+    }
+    if (!utils_default.isObject(obj)) {
+      throw new TypeError("data must be an object");
+    }
+    build2(obj);
+    return formData;
+  }
+  var toFormData_default = toFormData;
+
+  // ../../node_modules/axios/lib/helpers/AxiosURLSearchParams.js
+  function encode(str) {
+    const charMap = {
+      "!": "%21",
+      "'": "%27",
+      "(": "%28",
+      ")": "%29",
+      "~": "%7E",
+      "%20": "+"
+    };
+    return encodeURIComponent(str).replace(/[!'()~]|%20/g, function replacer(match) {
+      return charMap[match];
+    });
+  }
+  function AxiosURLSearchParams(params, options) {
+    this._pairs = [];
+    params && toFormData_default(params, this, options);
+  }
+  var prototype = AxiosURLSearchParams.prototype;
+  prototype.append = function append(name, value) {
+    this._pairs.push([name, value]);
+  };
+  prototype.toString = function toString2(encoder) {
+    const _encode = encoder ? (value) => encoder.call(this, value, encode) : encode;
+    return this._pairs.map(function each(pair) {
+      return _encode(pair[0]) + "=" + _encode(pair[1]);
+    }, "").join("&");
+  };
+  var AxiosURLSearchParams_default = AxiosURLSearchParams;
+
+  // ../../node_modules/axios/lib/helpers/buildURL.js
+  function encode2(val) {
+    return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
+  }
+  function buildURL(url, params, options) {
+    if (!params) {
+      return url;
+    }
+    url = url || "";
+    const _options = utils_default.isFunction(options) ? {
+      serialize: options
+    } : options;
+    const _encode = utils_default.getSafeProp(_options, "encode") || encode2;
+    const serializeFn = utils_default.getSafeProp(_options, "serialize");
+    let serializedParams;
+    if (serializeFn) {
+      serializedParams = serializeFn(params, _options);
+    } else {
+      serializedParams = utils_default.isURLSearchParams(params) ? params.toString() : new AxiosURLSearchParams_default(params, _options).toString(_encode);
+    }
+    if (serializedParams) {
+      const hashmarkIndex = url.indexOf("#");
+      if (hashmarkIndex !== -1) {
+        url = url.slice(0, hashmarkIndex);
+      }
+      url += (url.indexOf("?") === -1 ? "?" : "&") + serializedParams;
+    }
+    return url;
+  }
+
+  // ../../node_modules/axios/lib/core/InterceptorManager.js
+  var $internals2 = /* @__PURE__ */ Symbol("internals");
+  function countHandlers(handlers) {
+    return handlers ? handlers.length : 0;
+  }
+  function trimHandlers(handlers) {
+    if (!handlers) {
+      return;
+    }
+    while (handlers.length && handlers[handlers.length - 1] === null) {
+      handlers.pop();
+    }
+  }
+  function normalizeHandlerId(id) {
+    if (typeof id === "string" && id !== "" && String(Number(id)) === id) {
+      return Number(id);
+    }
+    return id;
+  }
+  function syncHandlerEntries(manager, internals) {
+    const handlers = manager.handlers;
+    const length = countHandlers(handlers);
+    if (handlers !== internals.handlersRef) {
+      internals.handlersRef = handlers;
+      internals.handlerEntries.clear();
+    } else if (length !== internals.handlersLength) {
+      if (!length) {
+        internals.handlerEntries.clear();
+      } else {
+        internals.handlerEntries.forEach(function removeStaleEntry(entry, id) {
+          if (handlers[entry.index] !== entry.handler) {
+            internals.handlerEntries.delete(id);
+          }
+        });
+      }
+    }
+    internals.handlersLength = length;
+  }
+  var InterceptorManager = class {
+    constructor() {
+      this.handlers = [];
+      this[$internals2] = {
+        handlersRef: this.handlers,
+        handlersLength: this.handlers.length,
+        handlerEntries: /* @__PURE__ */ new Map(),
+        iterationDepth: 0,
+        nextId: 0
+      };
+    }
+    /**
+     * Add a new interceptor to the stack
+     *
+     * @param {Function} fulfilled The function to handle `then` for a `Promise`
+     * @param {Function} rejected The function to handle `reject` for a `Promise`
+     * @param {Object} options The options for the interceptor, synchronous and runWhen
+     *
+     * @return {Number} An ID used to remove interceptor later
+     */
+    use(fulfilled, rejected, options) {
+      const handler = {
+        fulfilled,
+        rejected,
+        // Options from a class or template object are read as usual; a value
+        // only inherited from Object.prototype is ignored.
+        synchronous: options && utils_default.hasOwnInPrototypeChain(options, "synchronous") ? options.synchronous : false,
+        runWhen: options && utils_default.hasOwnInPrototypeChain(options, "runWhen") ? options.runWhen : null
+      };
+      const internals = this[$internals2];
+      if (this.handlers == null) {
+        this.handlers = [];
+      }
+      syncHandlerEntries(this, internals);
+      const id = internals.nextId++;
+      this.handlers.push(handler);
+      internals.handlerEntries.set(id, {
+        handler,
+        index: this.handlers.length - 1
+      });
+      internals.handlersLength = this.handlers.length;
+      return id;
+    }
+    /**
+     * Remove an interceptor from the stack
+     *
+     * @param {Number} id The ID that was returned by `use`
+     *
+     * @returns {void}
+     */
+    eject(id) {
+      const internals = this[$internals2];
+      syncHandlerEntries(this, internals);
+      const handlerId = normalizeHandlerId(id);
+      const entry = internals.handlerEntries.get(handlerId);
+      if (entry) {
+        internals.handlerEntries.delete(handlerId);
+        if (this.handlers[entry.index] !== entry.handler) {
+          return;
+        }
+        this.handlers[entry.index] = null;
+        if (!internals.iterationDepth) {
+          trimHandlers(this.handlers);
+          internals.handlersLength = this.handlers.length;
+        }
+      }
+    }
+    /**
+     * Clear all interceptors from the stack
+     *
+     * @returns {void}
+     */
+    clear() {
+      if (this.handlers) {
+        this.handlers = [];
+        syncHandlerEntries(this, this[$internals2]);
+      }
+    }
+    /**
+     * Iterate over all the registered interceptors
+     *
+     * This method is particularly useful for skipping over any
+     * interceptors that may have become `null` calling `eject`.
+     *
+     * @param {Function} fn The function to call for each interceptor
+     *
+     * @returns {void}
+     */
+    forEach(fn2) {
+      const internals = this[$internals2];
+      syncHandlerEntries(this, internals);
+      internals.iterationDepth++;
+      try {
+        utils_default.forEach(this.handlers, function forEachHandler(h) {
+          if (h !== null) {
+            fn2(h);
+          }
+        });
+      } finally {
+        if (!--internals.iterationDepth) {
+          syncHandlerEntries(this, internals);
+          trimHandlers(this.handlers);
+          internals.handlersLength = countHandlers(this.handlers);
+        }
+      }
+    }
+  };
+  var InterceptorManager_default = InterceptorManager;
+
+  // ../../node_modules/axios/lib/defaults/transitional.js
+  var transitional_default = {
+    silentJSONParsing: true,
+    forcedJSONParsing: true,
+    clarifyTimeoutError: false,
+    legacyInterceptorReqResOrdering: true,
+    advertiseZstdAcceptEncoding: false,
+    validateStatusUndefinedResolves: true,
+    encodeBasicAuthUsername: false
+  };
+
+  // ../../node_modules/axios/lib/platform/browser/classes/URLSearchParams.js
+  var URLSearchParams_default = typeof URLSearchParams !== "undefined" ? URLSearchParams : AxiosURLSearchParams_default;
+
+  // ../../node_modules/axios/lib/platform/browser/classes/FormData.js
+  var FormData_default = typeof FormData !== "undefined" ? FormData : null;
+
+  // ../../node_modules/axios/lib/platform/browser/classes/Blob.js
+  var Blob_default = typeof Blob !== "undefined" ? Blob : null;
+
+  // ../../node_modules/axios/lib/platform/browser/index.js
+  var browser_default = {
+    isBrowser: true,
+    classes: {
+      URLSearchParams: URLSearchParams_default,
+      FormData: FormData_default,
+      Blob: Blob_default
+    },
+    protocols: ["http", "https", "file", "blob", "url", "data"]
+  };
+
+  // ../../node_modules/axios/lib/platform/common/utils.js
+  var utils_exports = {};
+  __export(utils_exports, {
+    hasBrowserEnv: () => hasBrowserEnv,
+    hasStandardBrowserEnv: () => hasStandardBrowserEnv,
+    hasStandardBrowserWebWorkerEnv: () => hasStandardBrowserWebWorkerEnv,
+    navigator: () => _navigator,
+    origin: () => origin
+  });
+  var hasBrowserEnv = typeof window !== "undefined" && typeof document !== "undefined";
+  var _navigator = typeof navigator === "object" && navigator || void 0;
+  var hasStandardBrowserEnv = hasBrowserEnv && (!_navigator || ["ReactNative", "NativeScript", "NS"].indexOf(_navigator.product) < 0);
+  var hasStandardBrowserWebWorkerEnv = (() => {
+    return typeof WorkerGlobalScope !== "undefined" && // eslint-disable-next-line no-undef
+    self instanceof WorkerGlobalScope && typeof self.importScripts === "function";
+  })();
+  var origin = hasBrowserEnv && window.location.href || "http://localhost";
+
+  // ../../node_modules/axios/lib/platform/index.js
+  var platform_default = {
+    ...utils_exports,
+    ...browser_default
+  };
+
+  // ../../node_modules/axios/lib/helpers/toURLEncodedForm.js
+  function toURLEncodedForm(data, options) {
+    return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
+      visitor: function(value, key, path, helpers) {
+        if (platform_default.isNode && utils_default.isBuffer(value)) {
+          this.append(key, value.toString("base64"));
+          return false;
+        }
+        return helpers.defaultVisitor.apply(this, arguments);
+      },
+      ...options
+    });
+  }
+
+  // ../../node_modules/axios/lib/helpers/formDataToJSON.js
+  var MAX_DEPTH = DEFAULT_FORM_DATA_MAX_DEPTH;
+  function throwIfDepthExceeded(index) {
+    if (index > MAX_DEPTH) {
+      throw new AxiosError_default(
+        "FormData field is too deeply nested (" + index + " levels). Max depth: " + MAX_DEPTH,
+        AxiosError_default.ERR_FORM_DATA_DEPTH_EXCEEDED
+      );
+    }
+  }
+  function parsePropPath(name) {
+    const path = [];
+    const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
+    let match;
+    while ((match = pattern.exec(name)) !== null) {
+      throwIfDepthExceeded(path.length);
+      path.push(match[0] === "[]" ? "" : match[1] || match[0]);
+    }
+    return path;
+  }
+  function arrayToObject(arr) {
+    const obj = {};
+    const keys2 = Object.keys(arr);
+    let i;
+    const len = keys2.length;
+    let key;
+    for (i = 0; i < len; i++) {
+      key = keys2[i];
+      obj[key] = arr[key];
+    }
+    return obj;
+  }
+  function normalizeArray(value) {
+    if (!utils_default.isArray(value)) return value;
+    const keys2 = Object.keys(value);
+    return keys2.length !== value.length || keys2.some((key, index) => key !== String(index)) ? arrayToObject(value) : value;
+  }
+  function normalizeArrays(obj) {
+    const pending = [obj];
+    while (pending.length) {
+      const target = pending.pop();
+      Object.keys(target).forEach((key) => {
+        const value = target[key] = normalizeArray(target[key]);
+        if (utils_default.isArray(value) || utils_default.isPlainObject(value)) {
+          pending.push(value);
+        }
+      });
+    }
+    return obj;
+  }
+  function formDataToJSON(formData) {
+    function buildPath(path, value, target, index) {
+      throwIfDepthExceeded(index);
+      let name = path[index++];
+      if (name === "__proto__") return true;
+      const isNumericKey = Number.isFinite(+name);
+      const isLast = index >= path.length;
+      name = !name && utils_default.isArray(target) ? target.length : name;
+      if (isLast) {
+        if (utils_default.hasOwnProp(target, name)) {
+          target[name] = normalizeArray(target[name]);
+          target[name] = utils_default.isArray(target[name]) ? target[name].concat(value) : [target[name], value];
+        } else {
+          target[name] = value;
+        }
+        return !isNumericKey;
+      }
+      if (!utils_default.hasOwnProp(target, name) || !utils_default.isObject(target[name])) {
+        target[name] = [];
+      }
+      const result = buildPath(path, value, target[name], index);
+      if (result && utils_default.isArray(target[name])) {
+        target[name] = arrayToObject(target[name]);
+      }
+      return !isNumericKey;
+    }
+    if (utils_default.isFormData(formData) && utils_default.isFunction(formData.entries)) {
+      const obj = {};
+      utils_default.forEachEntry(formData, (name, value) => {
+        buildPath(parsePropPath(name), value, obj, 0);
+      });
+      return normalizeArrays(obj);
+    }
+    return null;
+  }
+  var formDataToJSON_default = formDataToJSON;
+
+  // ../../node_modules/axios/lib/core/methodList.js
+  var methodList = Object.freeze([
+    "get",
+    "delete",
+    "head",
+    "options",
+    "post",
+    "put",
+    "patch",
+    "purge",
+    "link",
+    "unlink",
+    "query"
+  ]);
+  var methodList_default = methodList;
+
+  // ../../node_modules/axios/lib/defaults/index.js
+  var own = (obj, key) => obj != null && utils_default.hasOwnProp(obj, key) ? obj[key] : void 0;
+  function stringifySafely2(rawValue, parser, encoder) {
+    if (utils_default.isString(rawValue)) {
+      try {
+        (parser || JSON.parse)(rawValue);
+        return utils_default.trim(rawValue);
+      } catch (e) {
+        if (e.name !== "SyntaxError") {
+          throw e;
+        }
+      }
+    }
+    return (encoder || JSON.stringify)(rawValue);
+  }
+  var defaults = {
+    transitional: transitional_default,
+    adapter: ["xhr", "http", "fetch"],
+    transformRequest: [
+      function transformRequest(data, headers) {
+        const contentType = headers.getContentType() || "";
+        const hasJSONContentType = contentType.indexOf("application/json") > -1;
+        const isObjectPayload = utils_default.isObject(data);
+        if (isObjectPayload && utils_default.isHTMLForm(data)) {
+          data = new FormData(data);
+        }
+        const isFormData2 = utils_default.isFormData(data);
+        if (isFormData2) {
+          return hasJSONContentType ? JSON.stringify(formDataToJSON_default(data)) : data;
+        }
+        if (utils_default.isArrayBuffer(data) || utils_default.isBuffer(data) || utils_default.isStream(data) || utils_default.isFile(data) || utils_default.isBlob(data) || utils_default.isReadableStream(data)) {
+          return data;
+        }
+        if (utils_default.isArrayBufferView(data)) {
+          return data.buffer;
+        }
+        if (utils_default.isURLSearchParams(data)) {
+          headers.setContentType("application/x-www-form-urlencoded;charset=utf-8", false);
+          return data.toString();
+        }
+        let isFileList2;
+        if (isObjectPayload) {
+          const formSerializer = own(this, "formSerializer");
+          if (contentType.indexOf("application/x-www-form-urlencoded") > -1) {
+            return toURLEncodedForm(data, formSerializer).toString();
+          }
+          if ((isFileList2 = utils_default.isFileList(data)) || contentType.indexOf("multipart/form-data") > -1) {
+            const env = own(this, "env");
+            const _FormData = env && env.FormData;
+            return toFormData_default(
+              isFileList2 ? { "files[]": data } : data,
+              _FormData && new _FormData(),
+              formSerializer
+            );
+          }
+        }
+        if (isObjectPayload || hasJSONContentType) {
+          headers.setContentType("application/json", false);
+          return stringifySafely2(data);
+        }
+        return data;
+      }
+    ],
+    transformResponse: [
+      function transformResponse(data) {
+        const transitional2 = own(this, "transitional") || defaults.transitional;
+        const forcedJSONParsing = transitional2 && transitional2.forcedJSONParsing;
+        const responseType = own(this, "responseType");
+        const JSONRequested = responseType === "json";
+        if (utils_default.isResponse(data) || utils_default.isReadableStream(data)) {
+          return data;
+        }
+        if (data && utils_default.isString(data) && (forcedJSONParsing && !responseType || JSONRequested)) {
+          const silentJSONParsing = transitional2 && transitional2.silentJSONParsing;
+          const strictJSONParsing = !silentJSONParsing && JSONRequested;
+          try {
+            return JSON.parse(data, own(this, "parseReviver"));
+          } catch (e) {
+            if (strictJSONParsing) {
+              if (e.name === "SyntaxError") {
+                throw AxiosError_default.from(e, AxiosError_default.ERR_BAD_RESPONSE, this, null, own(this, "response"));
+              }
+              throw e;
+            }
+          }
+        }
+        return data;
+      }
+    ],
+    /**
+     * A timeout in milliseconds to abort a request. If set to 0 (default) a
+     * timeout is not created.
+     */
+    timeout: 0,
+    xsrfCookieName: "XSRF-TOKEN",
+    xsrfHeaderName: "X-XSRF-TOKEN",
+    maxContentLength: -1,
+    maxBodyLength: -1,
+    env: {
+      FormData: platform_default.classes.FormData,
+      Blob: platform_default.classes.Blob
+    },
+    validateStatus: function validateStatus(status) {
+      return status >= 200 && status < 300;
+    },
+    headers: {
+      common: {
+        Accept: "application/json, text/plain, */*",
+        "Content-Type": void 0
+      }
+    }
+  };
+  utils_default.forEach(methodList_default, (method) => {
+    defaults.headers[method] = {};
+  });
+  var defaults_default = defaults;
+
+  // ../../node_modules/axios/lib/core/transformData.js
+  function transformData(fns, response) {
+    const config = this || defaults_default;
+    const context = response || config;
+    const headers = AxiosHeaders_default.from(context.headers);
+    let data = context.data;
+    utils_default.forEach(fns, function transform(fn2) {
+      data = fn2.call(config, data, headers.normalize(), response ? response.status : void 0);
+    });
+    headers.normalize();
+    return data;
+  }
+
+  // ../../node_modules/axios/lib/cancel/isCancel.js
+  function isCancel(value) {
+    return !!(value && value.__CANCEL__);
+  }
+
+  // ../../node_modules/axios/lib/cancel/CanceledError.js
+  var CanceledError = class extends AxiosError_default {
+    /**
+     * A `CanceledError` is an object that is thrown when an operation is canceled.
+     *
+     * @param {string=} message The message.
+     * @param {Object=} config The config.
+     * @param {Object=} request The request.
+     *
+     * @returns {CanceledError} The created error.
+     */
+    constructor(message, config, request) {
+      super(message == null ? "canceled" : message, AxiosError_default.ERR_CANCELED, config, request);
+      this.name = "CanceledError";
+      this.__CANCEL__ = true;
+    }
+  };
+  var CanceledError_default = CanceledError;
+
+  // ../../node_modules/axios/lib/core/settle.js
+  function settle(resolve, reject, response) {
+    const validateStatus2 = response.config.validateStatus;
+    if (!response.status || !validateStatus2 || validateStatus2(response.status)) {
+      resolve(response);
+    } else {
+      reject(new AxiosError_default(
+        "Request failed with status code " + response.status,
+        response.status >= 400 && response.status < 500 ? AxiosError_default.ERR_BAD_REQUEST : AxiosError_default.ERR_BAD_RESPONSE,
+        response.config,
+        response.request,
+        response
+      ));
+    }
+  }
+
+  // ../../node_modules/axios/lib/helpers/normalizeURLForProtocolCheck.js
+  var urlParserControlCharacters = /[\t\n\r]/g;
+  function normalizeURLForProtocolCheck(url) {
+    if (typeof url !== "string") {
+      return url;
+    }
+    let start = 0;
+    while (start < url.length && url.charCodeAt(start) <= 32) {
+      start++;
+    }
+    return url.slice(start).replace(urlParserControlCharacters, "");
+  }
+
+  // ../../node_modules/axios/lib/helpers/parseProtocol.js
+  function parseProtocol(url) {
+    const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
+    return match && match[1].toLowerCase() || "";
+  }
+
+  // ../../node_modules/axios/lib/helpers/cookies.js
+  var decodeCookieValue = (value) => {
+    try {
+      return decodeURIComponent(value);
+    } catch (e) {
+      return value;
+    }
+  };
+  var cookies_default = platform_default.hasStandardBrowserEnv ? (
+    // Standard browser envs support document.cookie
+    {
+      write(name, value, expires, path, domain, secure, sameSite) {
+        if (typeof document === "undefined") return;
+        const cookie = [`${name}=${encodeURIComponent(value)}`];
+        if (utils_default.isNumber(expires)) {
+          cookie.push(`expires=${new Date(expires).toUTCString()}`);
+        }
+        if (utils_default.isString(path)) {
+          cookie.push(`path=${path}`);
+        }
+        if (utils_default.isString(domain)) {
+          cookie.push(`domain=${domain}`);
+        }
+        if (secure === true) {
+          cookie.push("secure");
+        }
+        if (utils_default.isString(sameSite)) {
+          cookie.push(`SameSite=${sameSite}`);
+        }
+        document.cookie = cookie.join("; ");
+      },
+      read(name) {
+        if (typeof document === "undefined") return null;
+        const cookieString = document.cookie;
+        if (!cookieString) return null;
+        const cookies = cookieString.split(";");
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].replace(/^\s+/, "");
+          const eq = cookie.indexOf("=");
+          if (eq !== -1 && cookie.slice(0, eq) === name) {
+            return decodeCookieValue(cookie.slice(eq + 1));
+          }
+        }
+        return null;
+      },
+      async readAsync(name) {
+        try {
+          const store = typeof window !== "undefined" && window.cookieStore;
+          if (store && utils_default.isFunction(store.get)) {
+            const cookie = await store.get(name);
+            return cookie ? decodeCookieValue(cookie.value) : null;
+          }
+        } catch (e) {
+        }
+        return this.read(name);
+      },
+      remove(name) {
+        this.write(name, "", Date.now() - 864e5, "/");
+      }
+    }
+  ) : (
+    // Non-standard browser env (web workers, react-native) lack needed support.
+    {
+      write() {
+      },
+      read() {
+        return null;
+      },
+      async readAsync() {
+        return null;
+      },
+      remove() {
+      }
+    }
+  );
+
+  // ../../node_modules/axios/lib/helpers/speedometer.js
+  function speedometer(samplesCount, min) {
+    samplesCount = samplesCount || 10;
+    const bytes = new Array(samplesCount);
+    const timestamps = new Array(samplesCount);
+    let head = 0;
+    let tail = 0;
+    let firstSampleTS;
+    min = min !== void 0 ? min : 1e3;
+    return function push(chunkLength) {
+      const now = Date.now();
+      const startedAt = timestamps[tail];
+      if (!firstSampleTS) {
+        firstSampleTS = now;
+      }
+      bytes[head] = chunkLength;
+      timestamps[head] = now;
+      let i = tail;
+      let bytesCount = 0;
+      while (i !== head) {
+        bytesCount += bytes[i++];
+        i = i % samplesCount;
+      }
+      head = (head + 1) % samplesCount;
+      if (head === tail) {
+        tail = (tail + 1) % samplesCount;
+      }
+      if (now - firstSampleTS < min) {
+        return;
+      }
+      const passed = startedAt && now - startedAt;
+      return passed ? Math.round(bytesCount * 1e3 / passed) : void 0;
+    };
+  }
+  var speedometer_default = speedometer;
+
+  // ../../node_modules/axios/lib/helpers/throttle.js
+  function throttle(fn2, freq) {
+    let timestamp = 0;
+    let threshold = 1e3 / freq;
+    let lastArgs;
+    let timer;
+    const invoke = (args, now = Date.now()) => {
+      timestamp = now;
+      lastArgs = null;
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      fn2(...args);
+    };
+    const throttled = (...args) => {
+      const now = Date.now();
+      const passed = now - timestamp;
+      if (passed >= threshold) {
+        invoke(args, now);
+      } else {
+        lastArgs = args;
+        if (!timer) {
+          timer = setTimeout(() => {
+            timer = null;
+            invoke(lastArgs);
+          }, threshold - passed);
+        }
+      }
+    };
+    const flush = () => lastArgs && invoke(lastArgs);
+    const flushWith = (...args) => invoke(args);
+    return [throttled, flush, flushWith];
+  }
+  var throttle_default = throttle;
+
+  // ../../node_modules/axios/lib/helpers/progressEventReducer.js
+  var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+    let bytesNotified = 0;
+    const _speedometer = speedometer_default(50, 250);
+    return throttle_default((e) => {
+      if (!e || !utils_default.isNumber(e.loaded)) {
+        return;
+      }
+      const rawLoaded = e.loaded;
+      const total = e.lengthComputable ? e.total : void 0;
+      const loaded = Math.max(0, total != null ? Math.min(rawLoaded, total) : rawLoaded);
+      const progressBytes = Math.max(0, loaded - bytesNotified);
+      const rate = _speedometer(progressBytes);
+      bytesNotified = Math.max(bytesNotified, loaded);
+      const data = {
+        loaded,
+        total,
+        progress: total ? loaded / total : void 0,
+        bytes: progressBytes,
+        rate: rate ? rate : void 0,
+        estimated: rate && total ? (total - loaded) / rate : void 0,
+        event: e,
+        lengthComputable: total != null,
+        [isDownloadStream ? "download" : "upload"]: true
+      };
+      listener(data);
+    }, freq);
+  };
+  var progressEventDecorator = (total, throttled) => {
+    const lengthComputable = total != null;
+    return [
+      (loaded) => throttled[0]({
+        lengthComputable,
+        total,
+        loaded
+      }),
+      throttled[1]
+    ];
+  };
+  var asyncDecorator = (fn2, scheduler = utils_default.asap) => (...args) => scheduler(() => fn2(...args));
+
+  // ../../node_modules/axios/lib/helpers/isURLSameOrigin.js
+  var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2) => (url) => {
+    url = new URL(url, document.baseURI || platform_default.origin);
+    return origin2.protocol === url.protocol && origin2.host === url.host && origin2.port === url.port;
+  })(new URL(platform_default.origin)) : () => true;
+
+  // ../../node_modules/axios/lib/helpers/isAbsoluteURL.js
+  function isAbsoluteURL(url) {
+    if (typeof url !== "string") {
+      return false;
+    }
+    return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
+  }
+
+  // ../../node_modules/axios/lib/helpers/combineURLs.js
+  function combineURLs(baseURL, relativeURL) {
+    if (!relativeURL) {
+      return baseURL;
+    }
+    let end = baseURL.length;
+    while (end > 0 && baseURL.charCodeAt(end - 1) === 47) {
+      end--;
+    }
+    if (end === 0) {
+      return "/" + relativeURL.replace(/^[/\\\t\n\r]+/, "");
+    }
+    return baseURL.slice(0, end) + "/" + relativeURL.replace(/^\/+/, "");
+  }
+
+  // ../../node_modules/axios/lib/core/buildFullPath.js
+  var malformedHttpProtocol = /^https?:(?!\/\/)/i;
+  function redactFragment(fragment) {
+    if (!fragment) {
+      return fragment;
+    }
+    return fragment.replace(/(^|&)([^=&]*=)?[^&]+/g, (match, separator, parameterName = "") => {
+      return `${separator}${parameterName}${REDACTED}`;
+    });
+  }
+  function redactSensitiveURLParts(url) {
+    const redactedURL = url.replace(/^(https?:\/{0,2})[^/?#]*@/i, `$1${REDACTED}@`);
+    const fragmentIndex = redactedURL.indexOf("#");
+    const urlWithoutFragment = fragmentIndex === -1 ? redactedURL : redactedURL.slice(0, fragmentIndex);
+    const redactedURLWithoutFragment = urlWithoutFragment.replace(
+      /([?&][^=&#]*=)[^&#]*/g,
+      `$1${REDACTED}`
+    );
+    if (fragmentIndex === -1) {
+      return redactedURLWithoutFragment;
+    }
+    return `${redactedURLWithoutFragment}#${redactFragment(redactedURL.slice(fragmentIndex + 1))}`;
+  }
+  function assertValidHttpProtocolURL(url, config) {
+    if (typeof url === "string") {
+      const normalizedURL = normalizeURLForProtocolCheck(url);
+      if (malformedHttpProtocol.test(normalizedURL)) {
+        throw new AxiosError_default(
+          `Invalid URL ${JSON.stringify(redactSensitiveURLParts(normalizedURL))}: missing "//" after protocol`,
+          AxiosError_default.ERR_INVALID_URL,
+          config
+        );
+      }
+    }
+  }
+  function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
+    assertValidHttpProtocolURL(requestedURL, config);
+    let isRelativeUrl = !isAbsoluteURL(requestedURL);
+    if (baseURL && (isRelativeUrl || allowAbsoluteUrls === false)) {
+      assertValidHttpProtocolURL(baseURL, config);
+      return combineURLs(baseURL, requestedURL);
+    }
+    return requestedURL;
+  }
+
+  // ../../node_modules/axios/lib/core/assertParamsAcyclic.js
+  function assertParamsAcyclic(params) {
+    const pending = [{ value: params }];
+    const active = /* @__PURE__ */ new WeakSet();
+    const visited = /* @__PURE__ */ new WeakSet();
+    while (pending.length) {
+      const { value, done } = pending.pop();
+      if (!utils_default.isPlainObject(value) && !utils_default.isArray(value)) continue;
+      if (done) {
+        active.delete(value);
+        continue;
+      }
+      if (active.has(value)) {
+        throw new AxiosError_default(
+          "Circular reference detected in params",
+          AxiosError_default.ERR_BAD_OPTION_VALUE
+        );
+      }
+      if (visited.has(value)) continue;
+      visited.add(value);
+      active.add(value);
+      pending.push({ value, done: true });
+      const keys2 = Object.keys(value);
+      if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
+        Object.getOwnPropertySymbols(value).forEach((key) => {
+          const descriptor = Object.getOwnPropertyDescriptor(value, key);
+          if (descriptor && descriptor.enumerable) keys2.push(key);
+        });
+      }
+      keys2.forEach((key) => {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") {
+          const descriptor = Object.getOwnPropertyDescriptor(value, key);
+          if (descriptor && utils_default.hasOwnProp(descriptor, "value")) {
+            pending.push({ value: descriptor.value });
+          }
+        } else {
+          pending.push({ value: value[key] });
+        }
+      });
+    }
+  }
+
+  // ../../node_modules/axios/lib/core/mergeConfig.js
+  var headersToObject = (thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing;
+  var ownEnumerableKeys = (thing) => {
+    if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
+      return Object.keys(thing).concat(
+        Object.getOwnPropertySymbols(thing).filter((symbol) => {
+          const descriptor = Object.getOwnPropertyDescriptor(thing, symbol);
+          return descriptor && descriptor.enumerable;
+        })
+      );
+    }
+    return Object.keys(thing);
+  };
+  function mergeParams(a, b) {
+    const pending = [];
+    const copies = /* @__PURE__ */ new WeakMap();
+    const empty2 = {};
+    function copy(target, source) {
+      if (!utils_default.isPlainObject(source)) {
+        return utils_default.isArray(source) ? source.slice() : source;
+      }
+      const base = utils_default.isPlainObject(target) ? target : empty2;
+      let bases = copies.get(source);
+      if (!bases) {
+        bases = /* @__PURE__ */ new WeakMap();
+        copies.set(source, bases);
+      }
+      if (bases.has(base)) return bases.get(base);
+      const result2 = {};
+      bases.set(base, result2);
+      pending.push({ base, source, result: result2 });
+      return result2;
+    }
+    const result = utils_default.isUndefined(b) ? copy(void 0, a) : copy(a, b);
+    while (pending.length) {
+      const { base, source, result: target } = pending.pop();
+      const baseKeys = new Set(ownEnumerableKeys(base));
+      const sourceKeys = new Set(ownEnumerableKeys(source));
+      const keys2 = /* @__PURE__ */ new Set([...baseKeys, ...sourceKeys]);
+      keys2.forEach((key) => {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") return;
+        const hasSource = sourceKeys.has(key);
+        const value = hasSource ? source[key] : void 0;
+        const previous = (!hasSource || utils_default.isPlainObject(value)) && baseKeys.has(key) ? base[key] : void 0;
+        target[key] = hasSource ? copy(previous, value) : copy(void 0, previous);
+      });
+    }
+    assertParamsAcyclic(result);
+    return result;
+  }
+  function getMergedValue(target, source, prop, caseless) {
+    if (utils_default.isPlainObject(target) && utils_default.isPlainObject(source)) {
+      return utils_default.merge.call({ caseless }, target, source);
+    } else if (utils_default.isPlainObject(source)) {
+      return utils_default.merge({}, source);
+    } else if (utils_default.isArray(source)) {
+      return source.slice();
+    }
+    return source;
+  }
+  function mergeDeepProperties(a, b, prop, caseless) {
+    if (!utils_default.isUndefined(b)) {
+      return getMergedValue(a, b, prop, caseless);
+    } else if (!utils_default.isUndefined(a)) {
+      return getMergedValue(void 0, a, prop, caseless);
+    }
+  }
+  function valueFromConfig2(a, b) {
+    if (!utils_default.isUndefined(b)) {
+      return getMergedValue(void 0, b);
+    }
+  }
+  function defaultToConfig2(a, b) {
+    if (!utils_default.isUndefined(b)) {
+      return getMergedValue(void 0, b);
+    } else if (!utils_default.isUndefined(a)) {
+      return getMergedValue(void 0, a);
+    }
+  }
+  function getMergedTransitionalOption(config1, config2, prop) {
+    const transitional2 = utils_default.hasOwnProp(config2, "transitional") ? config2.transitional : void 0;
+    if (!utils_default.isUndefined(transitional2)) {
+      if (utils_default.isPlainObject(transitional2)) {
+        if (utils_default.hasOwnProp(transitional2, prop)) {
+          return transitional2[prop];
+        }
+      } else {
+        return void 0;
+      }
+    }
+    const transitional1 = utils_default.hasOwnProp(config1, "transitional") ? config1.transitional : void 0;
+    if (utils_default.isPlainObject(transitional1) && utils_default.hasOwnProp(transitional1, prop)) {
+      return transitional1[prop];
+    }
+    return void 0;
+  }
+  function mergeDirectKeys(a, b, prop, config1, config2) {
+    if (utils_default.hasOwnProp(config2, prop)) {
+      return getMergedValue(a, b);
+    } else if (utils_default.hasOwnProp(config1, prop)) {
+      return getMergedValue(void 0, a);
+    }
+  }
+  function mergeHeaders(a, b, prop) {
+    return mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true);
+  }
+  var hasOwnPropertyDescriptor = Object.freeze({
+    __proto__: null,
+    value: Object.prototype.hasOwnProperty,
+    enumerable: false,
+    writable: true,
+    configurable: true
+  });
+  var mergeMap = {
+    url: valueFromConfig2,
+    method: valueFromConfig2,
+    data: valueFromConfig2,
+    baseURL: defaultToConfig2,
+    transformRequest: defaultToConfig2,
+    transformResponse: defaultToConfig2,
+    params: mergeParams,
+    paramsSerializer: defaultToConfig2,
+    timeout: defaultToConfig2,
+    timeoutErrorMessage: defaultToConfig2,
+    withCredentials: defaultToConfig2,
+    withXSRFToken: defaultToConfig2,
+    adapter: defaultToConfig2,
+    responseType: defaultToConfig2,
+    xsrfCookieName: defaultToConfig2,
+    xsrfHeaderName: defaultToConfig2,
+    onUploadProgress: defaultToConfig2,
+    onDownloadProgress: defaultToConfig2,
+    decompress: defaultToConfig2,
+    maxContentLength: defaultToConfig2,
+    maxBodyLength: defaultToConfig2,
+    beforeRedirect: defaultToConfig2,
+    transport: defaultToConfig2,
+    httpAgent: defaultToConfig2,
+    httpsAgent: defaultToConfig2,
+    cancelToken: defaultToConfig2,
+    socketPath: defaultToConfig2,
+    allowedSocketPaths: defaultToConfig2,
+    responseEncoding: defaultToConfig2,
+    validateStatus: mergeDirectKeys,
+    headers: mergeHeaders
+  };
+  function mergeConfig(config1, config2) {
+    config1 = config1 || {};
+    config2 = config2 || {};
+    const config = /* @__PURE__ */ Object.create(null);
+    Object.defineProperty(config, "hasOwnProperty", hasOwnPropertyDescriptor);
+    const keys2 = ownEnumerableKeys({ ...config1, ...config2 });
+    for (let i = 0, len = keys2.length; i < len; i++) {
+      const prop = keys2[i];
+      if (prop === "__proto__" || prop === "constructor" || prop === "prototype") continue;
+      const merge2 = utils_default.hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
+      const a = utils_default.hasOwnProp(config1, prop) ? config1[prop] : void 0;
+      const b = utils_default.hasOwnProp(config2, prop) ? config2[prop] : void 0;
+      const configValue = merge2 === mergeDirectKeys ? merge2(a, b, prop, config1, config2) : merge2(a, b, prop);
+      utils_default.isUndefined(configValue) && merge2 !== mergeDirectKeys || (config[prop] = configValue);
+    }
+    if (utils_default.hasOwnProp(config2, "validateStatus") && utils_default.isUndefined(config2.validateStatus) && getMergedTransitionalOption(config1, config2, "validateStatusUndefinedResolves") === false) {
+      if (utils_default.hasOwnProp(config1, "validateStatus")) {
+        config.validateStatus = getMergedValue(void 0, config1.validateStatus);
+      } else {
+        delete config.validateStatus;
+      }
+    }
+    return config;
+  }
+
+  // ../../node_modules/axios/lib/core/setFormDataHeaders.js
+  var FORM_DATA_CONTENT_HEADERS = ["content-type", "content-length"];
+  function setFormDataHeaders(headers, formHeaders, policy) {
+    if (policy !== "content-only") {
+      headers.set(formHeaders);
+      return;
+    }
+    Object.entries(formHeaders || {}).forEach(([key, val]) => {
+      if (FORM_DATA_CONTENT_HEADERS.includes(key.toLowerCase())) {
+        headers.set(key, val);
+      }
+    });
+  }
+
+  // ../../node_modules/axios/lib/helpers/resolveConfig.js
+  var encodeUTF8 = (str) => encodeURIComponent(str).replace(
+    /%([0-9A-F]{2})/gi,
+    (_, hex) => String.fromCharCode(parseInt(hex, 16))
+  );
+  var readCookie = (name) => cookies_default.read(name);
+  function resolveConfig(config, readXsrfCookie = readCookie) {
+    const newConfig = mergeConfig({}, config);
+    const own2 = (key) => utils_default.hasOwnProp(newConfig, key) ? newConfig[key] : void 0;
+    const data = own2("data");
+    let withXSRFToken = own2("withXSRFToken");
+    const xsrfHeaderName = own2("xsrfHeaderName");
+    const xsrfCookieName = own2("xsrfCookieName");
+    let headers = own2("headers");
+    const auth = own2("auth");
+    const baseURL = own2("baseURL");
+    const allowAbsoluteUrls = own2("allowAbsoluteUrls");
+    const url = own2("url");
+    newConfig.headers = headers = AxiosHeaders_default.from(headers);
+    newConfig.url = buildURL(
+      buildFullPath(baseURL, url, allowAbsoluteUrls, newConfig),
+      own2("params"),
+      own2("paramsSerializer")
+    );
+    if (auth) {
+      const username = utils_default.getSafeProp(auth, "username") || "";
+      const password = utils_default.getSafeProp(auth, "password") || "";
+      const transitional2 = own2("transitional");
+      const encodeUsername = transitional2 && utils_default.hasOwnProp(transitional2, "encodeBasicAuthUsername") && transitional2.encodeBasicAuthUsername === true;
+      try {
+        headers.set(
+          "Authorization",
+          // Preserve legacy username bytes unless the caller opts in to UTF-8.
+          "Basic " + btoa(
+            (encodeUsername ? encodeUTF8(username) : username) + ":" + (password ? encodeUTF8(password) : "")
+          )
+        );
+      } catch (e) {
+        throw AxiosError_default.from(e, AxiosError_default.ERR_BAD_OPTION_VALUE, config);
+      }
+    }
+    if (utils_default.isFormData(data)) {
+      const getHeaders = utils_default.getSafeProp(data, "getHeaders");
+      if (platform_default.hasStandardBrowserEnv || platform_default.hasStandardBrowserWebWorkerEnv || utils_default.isReactNative(data)) {
+        headers.setContentType(void 0);
+      } else if (utils_default.isFunction(getHeaders)) {
+        setFormDataHeaders(headers, getHeaders.call(data), own2("formDataHeaderPolicy"));
+      }
+    }
+    if (platform_default.hasStandardBrowserEnv) {
+      if (utils_default.isFunction(withXSRFToken)) {
+        withXSRFToken = withXSRFToken(newConfig);
+      }
+      const shouldSendXSRF = withXSRFToken === true || withXSRFToken == null && isURLSameOrigin_default(newConfig.url);
+      if (shouldSendXSRF) {
+        const xsrfValue = xsrfHeaderName && xsrfCookieName && readXsrfCookie(xsrfCookieName);
+        if (xsrfValue) {
+          headers.set(xsrfHeaderName, xsrfValue);
+        }
+      }
+    }
+    return newConfig;
+  }
+  var resolveConfig_default = resolveConfig;
+
+  // ../../node_modules/axios/lib/adapters/xhr.js
+  var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
+  var xhr_default = isXHRAdapterSupported && function(config) {
+    return new Promise(function dispatchXhrRequest(resolve, reject) {
+      let useAsyncXsrf;
+      try {
+        const store = platform_default.hasStandardBrowserEnv && typeof window !== "undefined" && window.cookieStore;
+        useAsyncXsrf = store && utils_default.isFunction(store.get);
+      } catch (e) {
+      }
+      let xsrfCookieName;
+      const _config = resolveConfig_default(
+        config,
+        useAsyncXsrf ? (name) => {
+          xsrfCookieName = name;
+          return null;
+        } : void 0
+      );
+      let requestData = _config.data;
+      const requestHeaders = AxiosHeaders_default.from(_config.headers).normalize();
+      let { responseType, onUploadProgress, onDownloadProgress } = _config;
+      let onCanceled;
+      let timeoutId;
+      let uploadThrottled, downloadThrottled;
+      let flushUpload, flushDownload, flushDownloadWithEvent;
+      function done() {
+        clearTimeout(timeoutId);
+        try {
+          flushUpload && flushUpload();
+        } catch (err) {
+          setTimeout(() => {
+            throw err;
+          });
+        }
+        try {
+          flushDownload && flushDownload();
+        } catch (err) {
+          setTimeout(() => {
+            throw err;
+          });
+        }
+        if (request) {
+          downloadThrottled && request.removeEventListener("progress", downloadThrottled);
+          if (request.upload) {
+            uploadThrottled && request.upload.removeEventListener("progress", uploadThrottled);
+            flushUpload && request.upload.removeEventListener("loadend", flushUpload);
+          }
+        }
+        _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
+        _config.signal && _config.signal.removeEventListener("abort", onCanceled);
+      }
+      let request = new XMLHttpRequest();
+      request.open(_config.method.toUpperCase(), _config.url, true);
+      request.timeout = _config.timeout;
+      function onloadend(event) {
+        if (!request) {
+          return;
+        }
+        if (request.status === 0 && (parseProtocol(normalizeURLForProtocolCheck(_config.url)) || parseProtocol(platform_default.origin)) !== "file" && !(request.responseURL && request.responseURL.startsWith("file:"))) {
+          reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config, request));
+          done();
+          request = null;
+          return;
+        }
+        try {
+          if (event) {
+            flushDownloadWithEvent && flushDownloadWithEvent(event);
+          } else {
+            flushDownload && flushDownload();
+          }
+        } catch (err) {
+          setTimeout(() => {
+            throw err;
+          });
+        }
+        if (!request) {
+          return;
+        }
+        const responseHeaders = AxiosHeaders_default.from(
+          "getAllResponseHeaders" in request && request.getAllResponseHeaders()
+        );
+        const responseData = !responseType || responseType === "text" || responseType === "json" ? request.responseText : request.response;
+        const response = {
+          data: responseData,
+          status: request.status,
+          statusText: request.statusText,
+          headers: responseHeaders,
+          config,
+          request
+        };
+        settle(
+          function _resolve(value) {
+            resolve(value);
+            done();
+          },
+          function _reject(err) {
+            reject(err);
+            done();
+          },
+          response
+        );
+        request = null;
+      }
+      if ("onloadend" in request) {
+        request.onloadend = onloadend;
+      } else {
+        request.onreadystatechange = function handleLoad() {
+          if (!request || request.readyState !== 4) {
+            return;
+          }
+          if (request.status === 0 && !(request.responseURL && request.responseURL.startsWith("file:"))) {
+            return;
+          }
+          setTimeout(onloadend);
+        };
+      }
+      request.onabort = function handleAbort() {
+        if (!request) {
+          return;
+        }
+        reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config, request));
+        done();
+        request = null;
+      };
+      request.onerror = function handleError(event) {
+        const msg = event && event.message ? event.message : "Network Error";
+        const err = new AxiosError_default(msg, AxiosError_default.ERR_NETWORK, config, request);
+        err.event = event || null;
+        reject(err);
+        done();
+        request = null;
+      };
+      request.ontimeout = function handleTimeout() {
+        if (!request) return;
+        let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
+        const transitional2 = _config.transitional || transitional_default;
+        if (_config.timeoutErrorMessage) {
+          timeoutErrorMessage = _config.timeoutErrorMessage;
+        }
+        reject(
+          new AxiosError_default(
+            timeoutErrorMessage,
+            transitional2.clarifyTimeoutError ? AxiosError_default.ETIMEDOUT : AxiosError_default.ECONNABORTED,
+            config,
+            request
+          )
+        );
+        done();
+        request = null;
+      };
+      requestData === void 0 && requestHeaders.setContentType(null);
+      if (!utils_default.isUndefined(_config.withCredentials)) {
+        request.withCredentials = !!_config.withCredentials;
+      }
+      if (responseType && responseType !== "json") {
+        request.responseType = _config.responseType;
+      }
+      if (onDownloadProgress) {
+        [downloadThrottled, flushDownload, flushDownloadWithEvent] = progressEventReducer(
+          onDownloadProgress,
+          true
+        );
+        request.addEventListener("progress", downloadThrottled);
+      }
+      if (onUploadProgress && request.upload) {
+        [uploadThrottled, flushUpload] = progressEventReducer(onUploadProgress);
+        request.upload.addEventListener("progress", uploadThrottled);
+        request.upload.addEventListener("loadend", flushUpload);
+      }
+      if (_config.cancelToken || _config.signal) {
+        onCanceled = (cancel) => {
+          if (!request) {
+            return;
+          }
+          reject(!cancel || cancel.type ? new CanceledError_default(null, config, request) : cancel);
+          const xhr = request;
+          done();
+          request = null;
+          xhr.abort();
+        };
+        _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
+        if (!request) return;
+        if (_config.signal) {
+          _config.signal.aborted ? onCanceled() : _config.signal.addEventListener("abort", onCanceled);
+        }
+      }
+      if (!request) return;
+      const protocol = parseProtocol(_config.url);
+      if (protocol && !platform_default.protocols.includes(protocol)) {
+        reject(
+          new AxiosError_default(
+            "Unsupported protocol " + protocol + ":",
+            AxiosError_default.ERR_BAD_REQUEST,
+            config
+          )
+        );
+        done();
+        return;
+      }
+      const sendRequest = () => {
+        if (!request) return;
+        if ("setRequestHeader" in request) {
+          utils_default.forEach(
+            toByteStringHeaderObject(requestHeaders),
+            function setRequestHeader(val, key) {
+              request.setRequestHeader(key, val);
+            }
+          );
+        }
+        request.send(requestData || null);
+      };
+      if (xsrfCookieName) {
+        const now = typeof performance !== "undefined" && utils_default.isFunction(performance.now) ? () => performance.now() : Date.now;
+        const deadline = request.timeout > 0 ? now() + Number(request.timeout) : void 0;
+        const abortOnTimeout = () => {
+          if (!request) return;
+          const xhr = request;
+          xhr.ontimeout();
+          xhr.abort();
+        };
+        if (deadline !== void 0) {
+          const scheduleTimeout = () => {
+            const remaining = deadline - now();
+            if (remaining > 0) {
+              timeoutId = setTimeout(scheduleTimeout, Math.min(remaining, 2147483647));
+            } else {
+              abortOnTimeout();
+            }
+          };
+          scheduleTimeout();
+        }
+        cookies_default.readAsync(xsrfCookieName).then((value) => {
+          if (!request) return;
+          if (deadline !== void 0 && now() >= deadline) {
+            abortOnTimeout();
+            return;
+          }
+          if (value) {
+            const headerName = utils_default.hasOwnProp(_config, "xsrfHeaderName") && _config.xsrfHeaderName;
+            requestHeaders.set(headerName, value);
+          }
+          sendRequest();
+        }).catch((error) => {
+          if (!request) return;
+          reject(AxiosError_default.from(error, null, config, request));
+          done();
+          request = null;
+        });
+      } else {
+        sendRequest();
+      }
+    });
+  };
+
+  // ../../node_modules/axios/lib/helpers/composeSignals.js
+  var composeSignals = (signals, timeout2) => {
+    signals = signals ? signals.filter(Boolean) : [];
+    if (!timeout2 && !signals.length) {
+      return;
+    }
+    const controller = new AbortController();
+    let aborted = false;
+    const onabort = function(reason) {
+      if (!aborted) {
+        aborted = true;
+        unsubscribe();
+        const err = reason instanceof Error ? reason : this.reason;
+        controller.abort(
+          err instanceof AxiosError_default ? err : new CanceledError_default(err instanceof Error ? err.message : err)
+        );
+      }
+    };
+    let timer = timeout2 && setTimeout(() => {
+      timer = null;
+      onabort(new AxiosError_default(`timeout of ${timeout2}ms exceeded`, AxiosError_default.ETIMEDOUT));
+    }, timeout2);
+    const unsubscribe = () => {
+      if (!signals) {
+        return;
+      }
+      timer && clearTimeout(timer);
+      timer = null;
+      signals.forEach((signal2) => {
+        const unsubscribeSignal = utils_default.getSafeProp(signal2, "unsubscribe");
+        utils_default.isFunction(unsubscribeSignal) ? unsubscribeSignal.call(signal2, onabort) : signal2.removeEventListener("abort", onabort);
+      });
+      signals = null;
+    };
+    signals.forEach((signal2) => {
+      if (aborted) {
+        return;
+      }
+      if (signal2.aborted) {
+        onabort.call(signal2);
+        return;
+      }
+      signal2.addEventListener("abort", onabort, { once: true });
+    });
+    const { signal } = controller;
+    signal.unsubscribe = () => utils_default.asap(unsubscribe);
+    return signal;
+  };
+  var composeSignals_default = composeSignals;
+
+  // ../../node_modules/axios/lib/helpers/trackStream.js
+  var streamChunk = function* (chunk, chunkSize) {
+    let len = chunk.byteLength;
+    if (!chunkSize || len < chunkSize) {
+      yield chunk;
+      return;
+    }
+    let pos = 0;
+    let end;
+    while (pos < len) {
+      end = pos + chunkSize;
+      yield chunk.slice(pos, end);
+      pos = end;
+    }
+  };
+  var readBytes = async function* (iterable, chunkSize) {
+    for await (const chunk of readStream(iterable)) {
+      yield* streamChunk(chunk, chunkSize);
+    }
+  };
+  var readStream = async function* (stream) {
+    if (stream[Symbol.asyncIterator]) {
+      yield* stream;
+      return;
+    }
+    const reader = stream.getReader();
+    try {
+      for (; ; ) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+        yield value;
+      }
+    } finally {
+      await reader.cancel();
+    }
+  };
+  var trackStream = (stream, chunkSize, onProgress, onFinish) => {
+    const iterator2 = readBytes(stream, chunkSize);
+    let bytes = 0;
+    let done;
+    let _onFinish = (e) => {
+      if (!done) {
+        done = true;
+        onFinish && onFinish(e);
+      }
+    };
+    return new ReadableStream(
+      {
+        async pull(controller) {
+          try {
+            const { done: done2, value } = await iterator2.next();
+            if (done2) {
+              _onFinish();
+              controller.close();
+              return;
+            }
+            let len = value.byteLength;
+            if (onProgress) {
+              let loadedBytes = bytes += len;
+              onProgress(loadedBytes);
+            }
+            controller.enqueue(new Uint8Array(value));
+          } catch (err) {
+            iterator2.return().catch(() => {
+            });
+            _onFinish(err);
+            throw err;
+          }
+        },
+        cancel(reason) {
+          _onFinish(reason);
+          return iterator2.return();
+        }
+      },
+      {
+        highWaterMark: 2
+      }
+    );
+  };
+
+  // ../../node_modules/axios/lib/helpers/formDataToBlob.js
+  var CRLF = "\r\n";
+  var normalizeLines = (value) => String(value).replace(/\r\n|\r|\n/g, CRLF);
+  var escapeName = (value) => String(value).replace(
+    /[\r\n"]/g,
+    (char) => char === "\r" ? "%0D" : char === "\n" ? "%0A" : "%22"
+  );
+  var stringBytes = (value, normalize) => {
+    let length = 0;
+    for (let i = 0; i < value.length; i++) {
+      const code = value.charCodeAt(i);
+      if (normalize && (code === 13 || code === 10)) {
+        if (code === 13 && value.charCodeAt(i + 1) === 10) i++;
+        length += 2;
+      } else if (code < 128) {
+        length++;
+      } else if (code < 2048) {
+        length += 2;
+      } else if (code >= 55296 && code <= 56319 && value.charCodeAt(i + 1) >= 56320 && value.charCodeAt(i + 1) <= 57343) {
+        length += 4;
+        i++;
+      } else {
+        length += 3;
+      }
+    }
+    return length;
+  };
+  var FormDataError = class extends TypeError {
+    constructor(message, reason) {
+      super(message);
+      this.name = "FormDataError";
+      this.reason = reason;
+    }
+  };
+  function formDataToBlob(form, Blob2, limit, limitError, boundary) {
+    if (!utils_default.isFunction(Blob2)) {
+      throw new FormDataError("Blob is not supported", "blob");
+    }
+    if (!utils_default.isString(boundary) || !/^[A-Za-z0-9'()+_,./:=? -]{1,70}$/.test(boundary) || / $/.test(boundary)) {
+      throw new FormDataError("Invalid multipart boundary", "boundary");
+    }
+    const footer = "--" + boundary + "--" + CRLF;
+    let length = footer.length;
+    const parts = [];
+    const checkLength = (extra) => {
+      if (length + extra > limit) throw limitError();
+    };
+    checkLength(0);
+    for (const [name, value] of form) {
+      const isString2 = utils_default.isString(value);
+      const valueLength = isString2 ? stringBytes(value, true) : value.size;
+      if (!Number.isFinite(valueLength) || valueLength < 0) {
+        throw new FormDataError("Unsupported FormData part size", "part");
+      }
+      checkLength(
+        valueLength + stringBytes(name, true) + (!isString2 && value.name ? stringBytes(value.name, false) : 0) + (!isString2 && value.type ? stringBytes(value.type, false) : 0)
+      );
+      let header = "--" + boundary + CRLF + 'Content-Disposition: form-data; name="' + escapeName(normalizeLines(name)) + '"';
+      if (!isString2) {
+        header += '; filename="' + escapeName(utils_default.isString(value.name) ? value.name : "blob") + '"' + CRLF + "Content-Type: " + String(value.type || "application/octet-stream").replace(/[\r\n]/g, "");
+      }
+      header += CRLF + CRLF;
+      const partLength = stringBytes(header, false) + valueLength + CRLF.length;
+      checkLength(partLength);
+      length += partLength;
+      parts.push({ header, value, isString: isString2 });
+    }
+    const blobParts = [];
+    for (const part of parts) {
+      blobParts.push(part.header, part.isString ? normalizeLines(part.value) : part.value, CRLF);
+    }
+    blobParts.push(footer);
+    return new Blob2(blobParts, { type: "multipart/form-data; boundary=" + boundary });
+  }
+
+  // ../../node_modules/axios/lib/core/createMultipartBody.js
+  function createMultipartBody(form, Blob2, limit, limitError, boundary) {
+    if (!utils_default.isFunction(Blob2)) {
+      throw new AxiosError_default("Blob is not supported", AxiosError_default.ERR_NOT_SUPPORT);
+    }
+    if (boundary === void 0) {
+      if (utils_default.isFunction(platform_default.generateString)) {
+        boundary = "axios-" + platform_default.generateString(36, "0123456789abcdef");
+      } else {
+        const crypto3 = utils_default.global.crypto;
+        if (!crypto3 || !utils_default.isFunction(crypto3.getRandomValues)) {
+          throw new AxiosError_default("Random byte generation is not supported", AxiosError_default.ERR_NOT_SUPPORT);
+        }
+        const random = new Uint8Array(18);
+        crypto3.getRandomValues(random);
+        boundary = "axios-" + Array.from(random, (value) => ("0" + value.toString(16)).slice(-2)).join("");
+      }
+    }
+    try {
+      return formDataToBlob(form, Blob2, limit, limitError, boundary);
+    } catch (error) {
+      if (error instanceof FormDataError) {
+        const code = error.reason === "boundary" ? AxiosError_default.ERR_BAD_OPTION_VALUE : AxiosError_default.ERR_BAD_REQUEST;
+        throw new AxiosError_default(error.message, code);
+      }
+      throw error;
+    }
+  }
+
+  // ../../node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
+  var isHexDigit = (charCode) => charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102;
+  var isPercentEncodedByte = (str, i, len) => i + 2 < len && isHexDigit(str.charCodeAt(i + 1)) && isHexDigit(str.charCodeAt(i + 2));
+  var hexValue = (charCode) => charCode <= 57 ? charCode - 48 : (charCode & 223) - 55;
+  var isBase64Char = (charCode) => charCode >= 65 && charCode <= 90 || // A-Z
+  charCode >= 97 && charCode <= 122 || // a-z
+  charCode >= 48 && charCode <= 57 || // 0-9
+  charCode === 43 || // +
+  charCode === 47 || // /
+  charCode === 45 || // - (base64url)
+  charCode === 95;
+  var isBase64Whitespace = (charCode) => charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32;
+  var base64Bytes = (significant) => {
+    const groups = Math.floor(significant / 4);
+    const remainder = significant % 4;
+    return groups * 3 + (remainder === 2 ? 1 : remainder === 3 ? 2 : 0);
+  };
+  var estimateBase64BufferAllocation = (body) => {
+    const len = body.length;
+    let padding = 0;
+    if (len > 0 && body.charCodeAt(len - 1) === 61) {
+      padding++;
+      if (len > 1 && body.charCodeAt(len - 2) === 61) {
+        padding++;
+      }
+    }
+    return Math.floor((len - padding) * 3 / 4);
+  };
+  var estimatePercentDecodedBase64Bytes = (body) => {
+    const len = body.length;
+    let significant = 0;
+    let padding = 0;
+    let invalid = false;
+    for (let i = 0; i < len; i++) {
+      let code = body.charCodeAt(i);
+      if (code === 37 && isPercentEncodedByte(body, i, len)) {
+        code = hexValue(body.charCodeAt(i + 1)) * 16 + hexValue(body.charCodeAt(i + 2));
+        i += 2;
+      }
+      if (isBase64Whitespace(code)) {
+        continue;
+      }
+      if (code === 61) {
+        padding++;
+        continue;
+      }
+      if (!isBase64Char(code) || padding > 0) {
+        invalid = true;
+        continue;
+      }
+      significant++;
+    }
+    if (invalid || padding > 2 || padding > 0 && (significant + padding) % 4 !== 0 || significant % 4 === 1) {
+      return estimateBase64BufferAllocation(body);
+    }
+    return base64Bytes(significant);
+  };
+  var estimateDataURLBytes = (url, estimateBase64, base64Pattern) => {
+    if (!url || typeof url !== "string") return 0;
+    if (!/^data:/i.test(url)) return 0;
+    const comma = url.indexOf(",");
+    if (comma < 0) return 0;
+    const meta = url.slice(5, comma);
+    const body = url.slice(comma + 1);
+    const isBase64 = base64Pattern.test(meta);
+    if (isBase64) {
+      return estimateBase64(body);
+    }
+    let bytes = 0;
+    for (let i = 0, len = body.length; i < len; i++) {
+      const c = body.charCodeAt(i);
+      if (c === 37 && isPercentEncodedByte(body, i, len)) {
+        bytes += 1;
+        i += 2;
+      } else if (c < 128) {
+        bytes += 1;
+      } else if (c < 2048) {
+        bytes += 2;
+      } else if (c >= 55296 && c <= 56319 && i + 1 < len) {
+        const next = body.charCodeAt(i + 1);
+        if (next >= 56320 && next <= 57343) {
+          bytes += 4;
+          i++;
+        } else {
+          bytes += 3;
+        }
+      } else {
+        bytes += 3;
+      }
+    }
+    return bytes;
+  };
+  function estimateDataURLDecodedBytes(url) {
+    const fragmentIndex = typeof url === "string" ? url.indexOf("#") : -1;
+    return estimateDataURLBytes(
+      fragmentIndex === -1 ? url : url.slice(0, fragmentIndex),
+      estimatePercentDecodedBase64Bytes,
+      /; *base64[\t\n\f\r ]*$/i
+    );
+  }
+
+  // ../../node_modules/axios/lib/env/data.js
+  var VERSION = "1.22.0";
+
+  // ../../node_modules/axios/lib/adapters/fetch.js
+  var DEFAULT_CHUNK_SIZE = 64 * 1024;
+  var DEFAULT_REQUEST_OPTIONS = {
+    cache: "default",
+    redirect: "follow",
+    referrer: "about:client",
+    referrerPolicy: "",
+    mode: "cors",
+    integrity: "",
+    keepalive: false,
+    priority: "auto",
+    window: null
+  };
+  var { isFunction: isFunction2 } = utils_default;
+  var encodeUTF82 = (str) => encodeURIComponent(str).replace(
+    /%([0-9A-F]{2})/gi,
+    (_, hex) => String.fromCharCode(parseInt(hex, 16))
+  );
+  var decodeURIComponentSafe = (value) => {
+    if (!utils_default.isString(value)) {
+      return value;
+    }
+    try {
+      return decodeURIComponent(value);
+    } catch (error) {
+      return value;
+    }
+  };
+  var test = (fn2, ...args) => {
+    try {
+      return !!fn2(...args);
+    } catch (e) {
+      return false;
+    }
+  };
+  var ignoreRejection = (result) => {
+    try {
+      if (result !== null && (typeof result === "object" || typeof result === "function")) {
+        const then = result.then;
+        if (isFunction2(then)) {
+          then.call(result, void 0, utils_default.noop);
+        }
+      }
+    } catch (e) {
+    }
+  };
+  var cancelProbeBody = (body) => {
+    if (body == null) {
+      return;
+    }
+    try {
+      const cancel = body.cancel;
+      if (isFunction2(cancel)) {
+        ignoreRejection(cancel.call(body));
+      }
+    } catch (e) {
+    }
+  };
+  var maybeWithAuthCredentials = (url) => {
+    const protocolIndex = url.indexOf("://");
+    let urlToCheck = url;
+    if (protocolIndex !== -1) {
+      urlToCheck = urlToCheck.slice(protocolIndex + 3);
+    }
+    return urlToCheck.includes("@") || urlToCheck.includes(":");
+  };
+  var factory = (env) => {
+    const globalObject = utils_default.global !== void 0 && utils_default.global !== null ? utils_default.global : globalThis;
+    const { ReadableStream: ReadableStream2, TextEncoder } = globalObject;
+    env = utils_default.merge.call(
+      {
+        skipUndefined: true
+      },
+      {
+        Request: globalObject.Request,
+        Response: globalObject.Response,
+        Blob: globalObject.Blob
+      },
+      env
+    );
+    const envFetch = utils_default.hasOwnProp(env, "fetch") ? env.fetch : void 0;
+    const { Request, Response, Blob: Blob2 } = env;
+    const isFetchSupported = envFetch ? isFunction2(envFetch) : typeof fetch === "function";
+    const isRequestSupported = isFunction2(Request);
+    const isResponseSupported = isFunction2(Response);
+    if (!isFetchSupported) {
+      return false;
+    }
+    const isReadableStreamSupported = isFetchSupported && isFunction2(ReadableStream2);
+    const encodeText = isFetchSupported && (typeof TextEncoder === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
+    const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(() => {
+      let duplexAccessed = false;
+      const request = new Request(platform_default.origin, {
+        body: new ReadableStream2(),
+        method: "POST",
+        get duplex() {
+          duplexAccessed = true;
+          return "half";
+        }
+      });
+      const hasContentType = request.headers.has("Content-Type");
+      if (request.body != null) {
+        ignoreRejection(request.body.cancel());
+      }
+      return duplexAccessed && !hasContentType;
+    });
+    const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(() => {
+      const probeBody = new Response("").body;
+      try {
+        return utils_default.isReadableStream(probeBody);
+      } finally {
+        cancelProbeBody(probeBody);
+      }
+    });
+    const requestDefaults = Object.assign(/* @__PURE__ */ Object.create(null), DEFAULT_REQUEST_OPTIONS);
+    if (isRequestSupported && !test(() => new Request(platform_default.origin, requestDefaults))) {
+      delete requestDefaults.cache;
+      if (!test(() => new Request(platform_default.origin, requestDefaults))) {
+        requestDefaults.cache = DEFAULT_REQUEST_OPTIONS.cache;
+      }
+    }
+    const resolvers = {
+      stream: supportsResponseStream && ((res) => res.body)
+    };
+    isFetchSupported && (() => {
+      ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((type) => {
+        !resolvers[type] && (resolvers[type] = (res, config) => {
+          let method = res && res[type];
+          if (method) {
+            return method.call(res);
+          }
+          throw new AxiosError_default(
+            `Response type '${type}' is not supported`,
+            AxiosError_default.ERR_NOT_SUPPORT,
+            config
+          );
+        });
+      });
+    })();
+    const getBodyLength = async (body) => {
+      if (body == null) {
+        return 0;
+      }
+      if (utils_default.isBlob(body)) {
+        return body.size;
+      }
+      if (utils_default.isArrayBufferView(body) || utils_default.isArrayBuffer(body)) {
+        return body.byteLength;
+      }
+      if (utils_default.isURLSearchParams(body)) {
+        body = body + "";
+      }
+      if (utils_default.isString(body)) {
+        return (await encodeText(body)).byteLength;
+      }
+    };
+    const resolveBodyLength = async (headers, body) => {
+      const length = utils_default.toFiniteNumber(headers.getContentLength());
+      return length == null ? getBodyLength(body) : length;
+    };
+    return async (config) => {
+      let {
+        url,
+        method,
+        data,
+        signal,
+        cancelToken,
+        timeout: timeout2,
+        onDownloadProgress,
+        onUploadProgress,
+        responseType,
+        headers,
+        withCredentials = "same-origin",
+        fetchOptions,
+        maxContentLength,
+        maxBodyLength,
+        maxRedirects
+      } = resolveConfig_default(config);
+      const hasMaxContentLength = utils_default.isNumber(maxContentLength) && maxContentLength > -1;
+      const hasMaxBodyLength = utils_default.isNumber(maxBodyLength) && maxBodyLength > -1;
+      const own2 = (key) => utils_default.hasOwnProp(config, key) ? config[key] : void 0;
+      let _fetch = envFetch || fetch;
+      responseType = responseType ? (responseType + "").toLowerCase() : "text";
+      let composedSignal = composeSignals_default(
+        [signal, cancelToken && cancelToken.toAbortSignal()],
+        timeout2
+      );
+      let request = null;
+      const unsubscribe = composedSignal && composedSignal.unsubscribe && (() => {
+        composedSignal.unsubscribe();
+      });
+      let requestContentLength;
+      let pendingBodyError = null;
+      let pendingResponseError = null;
+      const maxBodyLengthError = () => new AxiosError_default(
+        "Request body larger than maxBodyLength limit",
+        AxiosError_default.ERR_BAD_REQUEST,
+        config,
+        request
+      );
+      try {
+        let auth = void 0;
+        const configAuth = own2("auth");
+        if (configAuth) {
+          const username = utils_default.getSafeProp(configAuth, "username") || "";
+          const password = utils_default.getSafeProp(configAuth, "password") || "";
+          auth = {
+            username,
+            password
+          };
+        }
+        let parsedURL;
+        if (maybeWithAuthCredentials(url)) {
+          parsedURL = new URL(url, platform_default.origin);
+          if (!auth && (parsedURL.username || parsedURL.password)) {
+            const urlUsername = decodeURIComponentSafe(parsedURL.username);
+            const urlPassword = decodeURIComponentSafe(parsedURL.password);
+            auth = {
+              username: urlUsername,
+              password: urlPassword
+            };
+          }
+          if (parsedURL.username || parsedURL.password) {
+            parsedURL.username = "";
+            parsedURL.password = "";
+            url = parsedURL.href;
+          }
+        }
+        if (auth) {
+          headers.delete("authorization");
+          headers.set(
+            "Authorization",
+            "Basic " + btoa(encodeUTF82((auth.username || "") + ":" + (auth.password || "")))
+          );
+        }
+        if (hasMaxContentLength && parsedURL && parsedURL.protocol === "data:") {
+          const estimated = estimateDataURLDecodedBytes(parsedURL.href);
+          if (estimated > maxContentLength) {
+            throw new AxiosError_default(
+              "maxContentLength size of " + maxContentLength + " exceeded",
+              AxiosError_default.ERR_BAD_RESPONSE,
+              config,
+              request
+            );
+          }
+        }
+        const formContentType = utils_default.isSpecCompliantForm(data) && AxiosHeaders_default.from(own2("headers")).getContentType();
+        let formBoundary;
+        if (utils_default.isString(formContentType) && /^multipart\/form-data(?:\s*;|$)/i.test(formContentType.trim())) {
+          const parameters = AxiosHeaders_default.parseParameters(formContentType);
+          if (utils_default.hasOwnProp(parameters, "boundary")) formBoundary = parameters.boundary;
+        }
+        if (utils_default.isSpecCompliantForm(data) && method !== "get" && method !== "head" && (hasMaxBodyLength || onUploadProgress && supportsRequestStream || formBoundary !== void 0)) {
+          data = createMultipartBody(
+            data,
+            Blob2,
+            hasMaxBodyLength ? maxBodyLength : Infinity,
+            maxBodyLengthError,
+            formBoundary
+          );
+          headers.setContentType(formBoundary === void 0 ? data.type : formContentType);
+          requestContentLength = data.size;
+        }
+        if (hasMaxBodyLength && method !== "get" && method !== "head") {
+          const outboundLength = await getBodyLength(data);
+          if (typeof outboundLength === "number" && isFinite(outboundLength)) {
+            requestContentLength = outboundLength;
+            if (outboundLength > maxBodyLength) {
+              throw maxBodyLengthError();
+            }
+          }
+        }
+        const mustEnforceStreamBody = hasMaxBodyLength && (utils_default.isReadableStream(data) || utils_default.isStream(data));
+        const trackRequestStream = (stream, onProgress, flush) => trackStream(
+          stream,
+          DEFAULT_CHUNK_SIZE,
+          (loadedBytes) => {
+            if (hasMaxBodyLength && loadedBytes > maxBodyLength) {
+              throw pendingBodyError = maxBodyLengthError();
+            }
+            onProgress && onProgress(loadedBytes);
+          },
+          flush
+        );
+        if (supportsRequestStream && method !== "get" && method !== "head" && (onUploadProgress || mustEnforceStreamBody)) {
+          requestContentLength = requestContentLength == null ? await resolveBodyLength(headers, data) : requestContentLength;
+          if (requestContentLength !== 0 || mustEnforceStreamBody) {
+            let _request = new Request(url, {
+              method: "POST",
+              body: data,
+              duplex: "half"
+            });
+            let contentTypeHeader;
+            if (utils_default.isFormData(data) && (contentTypeHeader = _request.headers.get("content-type"))) {
+              headers.setContentType(contentTypeHeader);
+            }
+            if (_request.body) {
+              const [onProgress, flush] = onUploadProgress && progressEventDecorator(
+                requestContentLength,
+                progressEventReducer(asyncDecorator(onUploadProgress))
+              ) || [];
+              data = trackRequestStream(_request.body, onProgress, flush);
+            }
+          }
+        } else if (mustEnforceStreamBody && !isRequestSupported && isReadableStreamSupported && method !== "get" && method !== "head") {
+          data = trackRequestStream(data);
+        } else if (mustEnforceStreamBody && isRequestSupported && !supportsRequestStream && method !== "get" && method !== "head") {
+          throw new AxiosError_default(
+            "Stream request bodies are not supported by the current fetch implementation",
+            AxiosError_default.ERR_NOT_SUPPORT,
+            config,
+            request
+          );
+        }
+        if (!utils_default.isString(withCredentials)) {
+          withCredentials = withCredentials ? "include" : "omit";
+        }
+        const isCredentialsSupported = isRequestSupported && "credentials" in Request.prototype;
+        if (utils_default.isFormData(data)) {
+          const contentType = headers.getContentType();
+          if (contentType && /^multipart\/form-data/i.test(contentType) && !/boundary=/i.test(contentType)) {
+            headers.delete("content-type");
+          }
+        }
+        headers.set("User-Agent", "axios/" + VERSION, false);
+        const safeFetchOptions = fetchOptions == null ? fetchOptions : Object.assign(/* @__PURE__ */ Object.create(null), fetchOptions);
+        if (safeFetchOptions) {
+          delete safeFetchOptions.body;
+          delete safeFetchOptions.headers;
+          delete safeFetchOptions.method;
+          delete safeFetchOptions.signal;
+          delete safeFetchOptions.duplex;
+          delete safeFetchOptions.credentials;
+        }
+        const resolvedOptions = Object.assign(/* @__PURE__ */ Object.create(null), safeFetchOptions, {
+          signal: composedSignal,
+          method: method.toUpperCase(),
+          headers: toByteStringHeaderObject(headers.normalize()),
+          body: data,
+          duplex: "half",
+          credentials: isCredentialsSupported ? withCredentials : void 0
+        });
+        if (isRequestSupported) {
+          utils_default.forEach(requestDefaults, (value, key) => {
+            if (resolvedOptions[key] === void 0) {
+              resolvedOptions[key] = value;
+            }
+          });
+          if (resolvedOptions.signal === void 0) {
+            resolvedOptions.signal = null;
+          }
+          if (resolvedOptions.body === void 0) {
+            resolvedOptions.body = null;
+          }
+        }
+        if (maxRedirects === 0) {
+          resolvedOptions.redirect = "manual";
+          if (safeFetchOptions) {
+            safeFetchOptions.redirect = "manual";
+          }
+        }
+        request = isRequestSupported && new Request(url, resolvedOptions);
+        let response = await (isRequestSupported ? _fetch(request, safeFetchOptions) : _fetch(url, resolvedOptions));
+        const responseHeaders = AxiosHeaders_default.from(response.headers);
+        if (hasMaxContentLength) {
+          const declaredLength = utils_default.toFiniteNumber(responseHeaders.getContentLength());
+          if (declaredLength != null && declaredLength > maxContentLength) {
+            throw new AxiosError_default(
+              "maxContentLength size of " + maxContentLength + " exceeded",
+              AxiosError_default.ERR_BAD_RESPONSE,
+              config,
+              request
+            );
+          }
+        }
+        const isStreamResponse = supportsResponseStream && (responseType === "stream" || responseType === "response");
+        if (supportsResponseStream && response.body && (onDownloadProgress || hasMaxContentLength || isStreamResponse && unsubscribe)) {
+          const options = {};
+          ["status", "statusText", "headers"].forEach((prop) => {
+            options[prop] = response[prop];
+          });
+          const responseContentLength = utils_default.toFiniteNumber(responseHeaders.getContentLength());
+          const [onProgress, flush] = onDownloadProgress && progressEventDecorator(
+            responseContentLength,
+            progressEventReducer(asyncDecorator(onDownloadProgress), true)
+          ) || [];
+          let bytesRead = 0;
+          const onChunkProgress = (loadedBytes) => {
+            if (hasMaxContentLength) {
+              bytesRead = loadedBytes;
+              if (bytesRead > maxContentLength) {
+                throw pendingResponseError = new AxiosError_default(
+                  "maxContentLength size of " + maxContentLength + " exceeded",
+                  AxiosError_default.ERR_BAD_RESPONSE,
+                  config,
+                  request
+                );
+              }
+            }
+            onProgress && onProgress(loadedBytes);
+          };
+          response = new Response(
+            trackStream(response.body, DEFAULT_CHUNK_SIZE, onChunkProgress, () => {
+              flush && flush();
+              unsubscribe && unsubscribe();
+            }),
+            options
+          );
+        }
+        responseType = responseType || "text";
+        let responseData = await resolvers[utils_default.findKey(resolvers, responseType) || "text"](
+          response,
+          config
+        );
+        if (hasMaxContentLength && !supportsResponseStream && !isStreamResponse) {
+          let materializedSize;
+          if (responseData != null) {
+            if (typeof responseData.byteLength === "number") {
+              materializedSize = responseData.byteLength;
+            } else if (typeof responseData.size === "number") {
+              materializedSize = responseData.size;
+            } else if (typeof responseData === "string") {
+              materializedSize = typeof TextEncoder === "function" ? new TextEncoder().encode(responseData).byteLength : responseData.length;
+            }
+          }
+          if (typeof materializedSize === "number" && materializedSize > maxContentLength) {
+            throw new AxiosError_default(
+              "maxContentLength size of " + maxContentLength + " exceeded",
+              AxiosError_default.ERR_BAD_RESPONSE,
+              config,
+              request
+            );
+          }
+        }
+        !isStreamResponse && unsubscribe && unsubscribe();
+        return await new Promise((resolve, reject) => {
+          settle(resolve, reject, {
+            data: responseData,
+            headers: AxiosHeaders_default.from(response.headers),
+            status: response.status,
+            statusText: response.statusText,
+            config,
+            request
+          });
+        });
+      } catch (err) {
+        unsubscribe && unsubscribe();
+        if (composedSignal && composedSignal.aborted && composedSignal.reason instanceof AxiosError_default) {
+          const canceledError = composedSignal.reason;
+          canceledError.config = config;
+          request && (canceledError.request = request);
+          if (err !== canceledError) {
+            Object.defineProperty(canceledError, "cause", {
+              __proto__: null,
+              value: err,
+              writable: true,
+              enumerable: false,
+              configurable: true
+            });
+          }
+          throw canceledError;
+        }
+        if (pendingBodyError) {
+          request && !pendingBodyError.request && (pendingBodyError.request = request);
+          throw pendingBodyError;
+        }
+        if (pendingResponseError) {
+          throw pendingResponseError;
+        }
+        if (err instanceof AxiosError_default) {
+          request && !err.request && (err.request = request);
+          throw err;
+        }
+        if (err && err.name === "TypeError" && /Load failed|fetch/i.test(err.message)) {
+          const networkError = new AxiosError_default(
+            "Network Error",
+            AxiosError_default.ERR_NETWORK,
+            config,
+            request,
+            err && err.response
+          );
+          Object.defineProperty(networkError, "cause", {
+            __proto__: null,
+            value: err.cause || err,
+            writable: true,
+            enumerable: false,
+            configurable: true
+          });
+          throw networkError;
+        }
+        throw AxiosError_default.from(err, err && err.code, config, request, err && err.response);
+      }
+    };
+  };
+  var seedCache = /* @__PURE__ */ new Map();
+  var createdAdapters = /* @__PURE__ */ new WeakSet();
+  var createAdapter = (env) => {
+    const adapter2 = factory(env);
+    adapter2 && createdAdapters.add(adapter2);
+    return adapter2;
+  };
+  var isFetchAdapter = (adapter2) => createdAdapters.has(adapter2);
+  var getFetch = (config) => {
+    const env = /* @__PURE__ */ Object.create(null);
+    const configuredEnv = config && utils_default.hasOwnProp(config, "env") && config.env;
+    ["fetch", "Request", "Response", "Blob"].forEach((key) => {
+      if (configuredEnv && utils_default.hasOwnProp(configuredEnv, key)) {
+        env[key] = configuredEnv[key];
+      }
+    });
+    const { fetch: fetch2, Request, Response, Blob: Blob2 } = env;
+    const seeds = [Request, Response, fetch2, Blob2];
+    let len = seeds.length, i = len, seed, target, map2 = seedCache;
+    while (i--) {
+      seed = seeds[i];
+      target = map2.get(seed);
+      target === void 0 && map2.set(seed, target = i ? /* @__PURE__ */ new Map() : createAdapter(env));
+      map2 = target;
+    }
+    return target;
+  };
+  var adapter = getFetch();
+
+  // ../../node_modules/axios/lib/adapters/adapters.js
+  var knownAdapters = {
+    http: null_default,
+    xhr: xhr_default,
+    fetch: {
+      get: getFetch
+    }
+  };
+  utils_default.forEach(knownAdapters, (fn2, value) => {
+    if (fn2) {
+      try {
+        Object.defineProperty(fn2, "name", { __proto__: null, value });
+      } catch (e) {
+      }
+      Object.defineProperty(fn2, "adapterName", { __proto__: null, value });
+    }
+  });
+  var renderReason = (reason) => `- ${reason}`;
+  var isResolvedHandle = (adapter2) => utils_default.isFunction(adapter2) || adapter2 === null || adapter2 === false;
+  function getAdapter(adapters, config) {
+    adapters = utils_default.isArray(adapters) ? adapters : [adapters];
+    const { length } = adapters;
+    let nameOrAdapter;
+    let adapter2;
+    const rejectedReasons = {};
+    for (let i = 0; i < length; i++) {
+      nameOrAdapter = adapters[i];
+      let id;
+      adapter2 = nameOrAdapter;
+      if (!isResolvedHandle(nameOrAdapter)) {
+        adapter2 = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
+        if (adapter2 === void 0) {
+          throw new AxiosError_default(`Unknown adapter '${id}'`);
+        }
+      }
+      if (adapter2 && (utils_default.isFunction(adapter2) || (adapter2 = adapter2.get(config)))) {
+        break;
+      }
+      rejectedReasons[id || "#" + i] = adapter2;
+    }
+    if (!adapter2) {
+      const reasons = Object.entries(rejectedReasons).map(
+        ([id, state]) => `adapter ${id} ` + (state === false ? "is not supported by the environment" : "is not available in the build")
+      );
+      let s = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
+      throw new AxiosError_default(
+        `There is no suitable adapter to dispatch the request ` + s,
+        AxiosError_default.ERR_NOT_SUPPORT
+      );
+    }
+    return adapter2;
+  }
+  function isBuiltinAdapter(adapter2) {
+    return !!adapter2 && (adapter2 === knownAdapters.xhr || adapter2 === knownAdapters.http || isFetchAdapter(adapter2));
+  }
+  var adapters_default = {
+    /**
+     * Resolve an adapter from a list of adapter names or functions.
+     * @type {Function}
+     */
+    getAdapter,
+    /**
+     * Check whether a resolved adapter is a built-in one.
+     * @type {Function}
+     */
+    isBuiltinAdapter,
+    /**
+     * Exposes all known adapters
+     * @type {Object<string, Function|Object>}
+     */
+    adapters: knownAdapters
+  };
+
+  // ../../node_modules/axios/lib/core/assertValidRequestUrl.js
+  function assertValidRequestUrl(config, resolveAdapter) {
+    const url = utils_default.getSafeProp(config, "url");
+    if (url !== null && url !== void 0) {
+      return;
+    }
+    if (utils_default.getSafeProp(config, "baseURL")) {
+      return;
+    }
+    const adapter2 = resolveAdapter();
+    const httpAdapter = adapters_default.adapters.http;
+    if (httpAdapter && adapter2 === httpAdapter && utils_default.getSafeProp(config, "socketPath")) {
+      return;
+    }
+    if (!adapters_default.isBuiltinAdapter(adapter2)) {
+      return;
+    }
+    throw new AxiosError_default(
+      `Invalid URL: url cannot be ${url === null ? "null" : "undefined"} when baseURL is not set`,
+      AxiosError_default.ERR_INVALID_URL,
+      config
+    );
+  }
+
+  // ../../node_modules/axios/lib/core/dispatchRequest.js
+  function throwIfCancellationRequested(config) {
+    if (config.cancelToken) {
+      config.cancelToken.throwIfRequested();
+    }
+    if (config.signal && config.signal.aborted) {
+      throw new CanceledError_default(null, config);
+    }
+  }
+  function resolveClock() {
+    return typeof performance !== "undefined" && utils_default.isFunction(performance.now) ? () => performance.now() : Date.now;
+  }
+  function elapsedSince(now, start) {
+    return Math.max(0, Math.round(now() - start));
+  }
+  function dispatchRequest(_config) {
+    const config = utils_default.toSafeFlatObject(_config);
+    throwIfCancellationRequested(config);
+    config.headers = AxiosHeaders_default.from(utils_default.getSafeProp(config, "headers"));
+    config.data = transformData.call(config, config.transformRequest);
+    if (["post", "put", "patch"].indexOf(config.method) !== -1) {
+      config.headers.setContentType("application/x-www-form-urlencoded", false);
+    }
+    const adapter2 = adapters_default.getAdapter(config.adapter || defaults_default.adapter, config);
+    assertValidRequestUrl(config, () => adapter2);
+    const now = resolveClock();
+    const start = now();
+    return adapter2(config).then(
+      function onAdapterResolution(response) {
+        throwIfCancellationRequested(config);
+        response.duration = elapsedSince(now, start);
+        config.response = response;
+        try {
+          response.data = transformData.call(config, config.transformResponse, response);
+        } finally {
+          delete config.response;
+        }
+        response.headers = AxiosHeaders_default.from(response.headers);
+        return response;
+      },
+      function onAdapterRejection(reason) {
+        if (!isCancel(reason)) {
+          throwIfCancellationRequested(config);
+          if (reason && reason.response) {
+            reason.response.duration = elapsedSince(now, start);
+            config.response = reason.response;
+            try {
+              reason.response.data = transformData.call(
+                config,
+                config.transformResponse,
+                reason.response
+              );
+            } finally {
+              delete config.response;
+            }
+            reason.response.headers = AxiosHeaders_default.from(reason.response.headers);
+          }
+        }
+        return Promise.reject(reason);
+      }
+    );
+  }
+
+  // ../../node_modules/axios/lib/helpers/validator.js
+  var validators = {};
+  ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
+    validators[type] = function validator(thing) {
+      return typeof thing === type || "a" + (i < 1 ? "n " : " ") + type;
+    };
+  });
+  var deprecatedWarnings = {};
+  validators.transitional = function transitional(validator, version, message) {
+    function formatMessage(opt, desc) {
+      return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
+    }
+    return (value, opt, opts) => {
+      if (validator === false) {
+        throw new AxiosError_default(
+          formatMessage(opt, " has been removed" + (version ? " in " + version : "")),
+          AxiosError_default.ERR_DEPRECATED
+        );
+      }
+      if (version && !deprecatedWarnings[opt]) {
+        deprecatedWarnings[opt] = true;
+        console.warn(
+          formatMessage(
+            opt,
+            " has been deprecated since v" + version + " and will be removed in the near future"
+          )
+        );
+      }
+      return validator ? validator(value, opt, opts) : true;
+    };
+  };
+  validators.spelling = function spelling(correctSpelling) {
+    return (value, opt) => {
+      console.warn(`${opt} is likely a misspelling of ${correctSpelling}`);
+      return true;
+    };
+  };
+  function assertOptions(options, schema, allowUnknown) {
+    if (typeof options !== "object" || options === null) {
+      throw new AxiosError_default("options must be an object", AxiosError_default.ERR_BAD_OPTION_VALUE);
+    }
+    const keys2 = Object.keys(options);
+    let i = keys2.length;
+    while (i-- > 0) {
+      const opt = keys2[i];
+      const validator = Object.prototype.hasOwnProperty.call(schema, opt) ? schema[opt] : void 0;
+      if (validator) {
+        const value = options[opt];
+        const result = value === void 0 || validator(value, opt, options);
+        if (result !== true) {
+          throw new AxiosError_default(
+            "option " + opt + " must be " + result,
+            AxiosError_default.ERR_BAD_OPTION_VALUE
+          );
+        }
+        continue;
+      }
+      if (allowUnknown !== true) {
+        throw new AxiosError_default("Unknown option " + opt, AxiosError_default.ERR_BAD_OPTION);
+      }
+    }
+  }
+  var validator_default = {
+    assertOptions,
+    validators
+  };
+
+  // ../../node_modules/axios/lib/core/Axios.js
+  var validators2 = validator_default.validators;
+  var isHeadersBucket = (value) => {
+    if (value == null || utils_default.isPlainObject(value) || value instanceof AxiosHeaders_default) {
+      return true;
+    }
+    try {
+      return utils_default.isObject(value) && utils_default.getSafeProp(value, Symbol.toStringTag) === "AxiosHeaders" && [
+        "toJSON",
+        "set",
+        "get",
+        "has",
+        "delete",
+        "clear",
+        "normalize",
+        "concat",
+        "toString",
+        Symbol.iterator
+      ].every((method) => utils_default.isFunction(utils_default.getSafeProp(value, method)));
+    } catch (e) {
+      return false;
+    }
+  };
+  var Axios = class {
+    constructor(instanceConfig) {
+      this.defaults = instanceConfig || {};
+      this.interceptors = {
+        request: new InterceptorManager_default(),
+        response: new InterceptorManager_default()
+      };
+    }
+    /**
+     * Dispatch a request
+     *
+     * @param {String|Object} configOrUrl The config specific for this request (merged with this.defaults)
+     * @param {?Object} config
+     *
+     * @returns {Promise} The Promise to be fulfilled
+     */
+    async request(configOrUrl, config) {
+      try {
+        return await this._request(configOrUrl, config);
+      } catch (err) {
+        if (err instanceof Error) {
+          try {
+            let dummy = {};
+            Error.captureStackTrace ? Error.captureStackTrace(dummy) : dummy = new Error();
+            const dummyStack = dummy.stack;
+            let stack = "";
+            if (typeof dummyStack === "string") {
+              const firstNewlineIndex = dummyStack.indexOf("\n");
+              stack = firstNewlineIndex === -1 ? "" : dummyStack.slice(firstNewlineIndex + 1);
+            }
+            if (!err.stack) {
+              err.stack = stack;
+            } else if (stack) {
+              const firstNewlineIndex = stack.indexOf("\n");
+              const secondNewlineIndex = firstNewlineIndex === -1 ? -1 : stack.indexOf("\n", firstNewlineIndex + 1);
+              const duplicateCheckSuffix = secondNewlineIndex === -1 ? stack : stack.slice(secondNewlineIndex + 1);
+              const currentStack = String(err.stack);
+              const causeIndex = getCauseStackIndex(err, currentStack);
+              const stackHead = causeIndex === -1 ? currentStack : currentStack.slice(0, causeIndex);
+              const causeSection = causeIndex === -1 ? "" : currentStack.slice(causeIndex);
+              if (!stackHead.endsWith(duplicateCheckSuffix)) {
+                err.stack = stackHead + "\n" + stack + causeSection;
+              }
+            }
+          } catch (e) {
+          }
+        }
+        throw err;
+      }
+    }
+    _request(configOrUrl, config) {
+      if (typeof configOrUrl === "string") {
+        config = config || {};
+        config.url = configOrUrl;
+      } else {
+        config = configOrUrl || {};
+      }
+      config = mergeConfig(this.defaults, config);
+      const { transitional: transitional2, paramsSerializer, headers } = config;
+      if (transitional2 !== void 0) {
+        validator_default.assertOptions(
+          transitional2,
+          {
+            silentJSONParsing: validators2.transitional(validators2.boolean),
+            forcedJSONParsing: validators2.transitional(validators2.boolean),
+            clarifyTimeoutError: validators2.transitional(validators2.boolean),
+            legacyInterceptorReqResOrdering: validators2.transitional(validators2.boolean),
+            advertiseZstdAcceptEncoding: validators2.transitional(validators2.boolean),
+            validateStatusUndefinedResolves: validators2.transitional(validators2.boolean),
+            encodeBasicAuthUsername: validators2.transitional(validators2.boolean)
+          },
+          false
+        );
+      }
+      if (paramsSerializer != null) {
+        if (utils_default.isFunction(paramsSerializer)) {
+          config.paramsSerializer = {
+            serialize: paramsSerializer
+          };
+        } else {
+          validator_default.assertOptions(
+            paramsSerializer,
+            {
+              encode: validators2.function,
+              serialize: validators2.function
+            },
+            true
+          );
+        }
+      }
+      if (config.allowAbsoluteUrls !== void 0) {
+      } else if (utils_default.hasOwnProp(this.defaults, "allowAbsoluteUrls") && this.defaults.allowAbsoluteUrls !== void 0) {
+        config.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls;
+      } else {
+        config.allowAbsoluteUrls = true;
+      }
+      validator_default.assertOptions(
+        config,
+        {
+          baseUrl: validators2.spelling("baseURL"),
+          withXsrfToken: validators2.spelling("withXSRFToken")
+        },
+        true
+      );
+      config.method = (utils_default.getSafeProp(config, "method") || utils_default.getSafeProp(this.defaults, "method") || "get").toLowerCase();
+      const commonHeaders = utils_default.getSafeProp(headers, "common");
+      const methodHeaders = utils_default.getSafeProp(headers, config.method);
+      const contextHeaders = headers && utils_default.merge(
+        isHeadersBucket(commonHeaders) ? commonHeaders : void 0,
+        isHeadersBucket(methodHeaders) ? methodHeaders : void 0
+      );
+      headers && utils_default.forEach(methodList_default.concat("common"), (method) => {
+        if (isHeadersBucket(utils_default.getSafeProp(headers, method))) {
+          delete headers[method];
+        }
+      });
+      config.headers = AxiosHeaders_default.concat(contextHeaders, headers);
+      const requestInterceptorChain = [];
+      let synchronousRequestInterceptors = true;
+      this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
+        if (typeof interceptor.runWhen === "function" && interceptor.runWhen(config) === false) {
+          return;
+        }
+        synchronousRequestInterceptors = synchronousRequestInterceptors && interceptor.synchronous;
+        const transitional3 = config.transitional || transitional_default;
+        const legacyInterceptorReqResOrdering = transitional3 && transitional3.legacyInterceptorReqResOrdering;
+        if (legacyInterceptorReqResOrdering) {
+          requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
+        } else {
+          requestInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
+        }
+      });
+      const responseInterceptorChain = [];
+      this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
+        responseInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
+      });
+      let promise;
+      let i = 0;
+      let len;
+      if (!synchronousRequestInterceptors) {
+        const chain = [dispatchRequest.bind(this), void 0];
+        chain.unshift(...requestInterceptorChain);
+        chain.push(...responseInterceptorChain);
+        len = chain.length;
+        promise = Promise.resolve(config);
+        while (i < len) {
+          promise = promise.then(chain[i++], chain[i++]);
+        }
+        return promise;
+      }
+      len = requestInterceptorChain.length;
+      let newConfig = config;
+      while (i < len) {
+        const onFulfilled = requestInterceptorChain[i++];
+        const onRejected = requestInterceptorChain[i++];
+        try {
+          newConfig = onFulfilled ? onFulfilled(newConfig) : newConfig;
+        } catch (error) {
+          if (!onRejected) {
+            promise = Promise.reject(error);
+            break;
+          }
+          try {
+            const rejectedResult = onRejected.call(this, error);
+            if (utils_default.isThenable(rejectedResult)) {
+              promise = Promise.resolve(rejectedResult).then(
+                () => dispatchRequest.call(this, newConfig)
+              );
+            }
+          } catch (rejectedError) {
+            promise = Promise.reject(rejectedError);
+          }
+          break;
+        }
+      }
+      if (!promise) {
+        try {
+          promise = dispatchRequest.call(this, newConfig);
+        } catch (error) {
+          promise = Promise.reject(error);
+        }
+      }
+      i = 0;
+      len = responseInterceptorChain.length;
+      while (i < len) {
+        promise = promise.then(responseInterceptorChain[i++], responseInterceptorChain[i++]);
+      }
+      return promise;
+    }
+    getUri(config) {
+      config = mergeConfig(this.defaults, config);
+      assertValidRequestUrl(
+        config,
+        () => adapters_default.getAdapter(config.adapter || defaults_default.adapter, config)
+      );
+      const fullPath = buildFullPath(config.baseURL, config.url, config.allowAbsoluteUrls, config);
+      return buildURL(fullPath, config.params, config.paramsSerializer);
+    }
+  };
+  utils_default.forEach(["delete", "get", "head", "options"], function forEachMethodNoData(method) {
+    Axios.prototype[method] = async function(url, config) {
+      return this.request(
+        mergeConfig(config || {}, {
+          method,
+          url,
+          data: config && utils_default.hasOwnProp(config, "data") ? config.data : void 0
+        })
+      );
+    };
+  });
+  utils_default.forEach(["post", "put", "patch", "query"], function forEachMethodWithData(method) {
+    function generateHTTPMethod(isForm) {
+      return async function httpMethod(url, data, config) {
+        return this.request(
+          mergeConfig(config || {}, {
+            method,
+            headers: isForm ? {
+              "Content-Type": "multipart/form-data"
+            } : {},
+            url,
+            data
+          })
+        );
+      };
+    }
+    Axios.prototype[method] = generateHTTPMethod();
+    if (method !== "query") {
+      Axios.prototype[method + "Form"] = generateHTTPMethod(true);
+    }
+  });
+  var Axios_default = Axios;
+
+  // ../../node_modules/axios/lib/cancel/CancelToken.js
+  var CancelToken = class _CancelToken {
+    constructor(executor) {
+      if (typeof executor !== "function") {
+        throw new TypeError("executor must be a function.");
+      }
+      let resolvePromise;
+      this.promise = new Promise(function promiseExecutor(resolve) {
+        resolvePromise = resolve;
+      });
+      const token = this;
+      this.promise.then((cancel) => {
+        if (!token._listeners) return;
+        let i = token._listeners.length;
+        while (i-- > 0) {
+          token._listeners[i](cancel);
+        }
+        token._listeners = null;
+      });
+      this.promise.then = (onfulfilled) => {
+        let _resolve;
+        const promise = new Promise((resolve) => {
+          token.subscribe(resolve);
+          _resolve = resolve;
+        }).then(onfulfilled);
+        promise.cancel = function reject() {
+          token.unsubscribe(_resolve);
+        };
+        return promise;
+      };
+      executor(function cancel(message, config, request) {
+        if (token.reason) {
+          return;
+        }
+        token.reason = new CanceledError_default(message, config, request);
+        resolvePromise(token.reason);
+      });
+    }
+    /**
+     * Throws a `CanceledError` if cancellation has been requested.
+     */
+    throwIfRequested() {
+      if (this.reason) {
+        throw this.reason;
+      }
+    }
+    /**
+     * Subscribe to the cancel signal
+     */
+    subscribe(listener) {
+      if (this.reason) {
+        listener(this.reason);
+        return;
+      }
+      if (this._listeners) {
+        this._listeners.push(listener);
+      } else {
+        this._listeners = [listener];
+      }
+    }
+    /**
+     * Unsubscribe from the cancel signal
+     */
+    unsubscribe(listener) {
+      if (!this._listeners) {
+        return;
+      }
+      const index = this._listeners.indexOf(listener);
+      if (index !== -1) {
+        this._listeners.splice(index, 1);
+      }
+    }
+    toAbortSignal() {
+      const controller = new AbortController();
+      const abort = (err) => {
+        controller.abort(err);
+      };
+      this.subscribe(abort);
+      controller.signal.unsubscribe = () => this.unsubscribe(abort);
+      return controller.signal;
+    }
+    /**
+     * Returns an object that contains a new `CancelToken` and a function that, when called,
+     * cancels the `CancelToken`.
+     */
+    static source() {
+      let cancel;
+      const token = new _CancelToken(function executor(c) {
+        cancel = c;
+      });
+      return {
+        token,
+        cancel
+      };
+    }
+  };
+  var CancelToken_default = CancelToken;
+
+  // ../../node_modules/axios/lib/helpers/spread.js
+  function spread(callback) {
+    return function wrap(arr) {
+      return callback.apply(null, arr);
+    };
+  }
+
+  // ../../node_modules/axios/lib/helpers/isAxiosError.js
+  function isAxiosError(payload) {
+    return utils_default.isObject(payload) && payload.isAxiosError === true;
+  }
+
+  // ../../node_modules/axios/lib/helpers/HttpStatusCode.js
+  var HttpStatusCode = {
+    Continue: 100,
+    SwitchingProtocols: 101,
+    Processing: 102,
+    EarlyHints: 103,
+    Ok: 200,
+    Created: 201,
+    Accepted: 202,
+    NonAuthoritativeInformation: 203,
+    NoContent: 204,
+    ResetContent: 205,
+    PartialContent: 206,
+    MultiStatus: 207,
+    AlreadyReported: 208,
+    ImUsed: 226,
+    MultipleChoices: 300,
+    MovedPermanently: 301,
+    Found: 302,
+    SeeOther: 303,
+    NotModified: 304,
+    UseProxy: 305,
+    Unused: 306,
+    TemporaryRedirect: 307,
+    PermanentRedirect: 308,
+    BadRequest: 400,
+    Unauthorized: 401,
+    PaymentRequired: 402,
+    Forbidden: 403,
+    NotFound: 404,
+    MethodNotAllowed: 405,
+    NotAcceptable: 406,
+    ProxyAuthenticationRequired: 407,
+    RequestTimeout: 408,
+    Conflict: 409,
+    Gone: 410,
+    LengthRequired: 411,
+    PreconditionFailed: 412,
+    /**
+     * @deprecated Use `ContentTooLarge` instead.
+     */
+    PayloadTooLarge: 413,
+    ContentTooLarge: 413,
+    UriTooLong: 414,
+    UnsupportedMediaType: 415,
+    RangeNotSatisfiable: 416,
+    ExpectationFailed: 417,
+    ImATeapot: 418,
+    MisdirectedRequest: 421,
+    /**
+     * @deprecated Use `UnprocessableContent` instead.
+     */
+    UnprocessableEntity: 422,
+    UnprocessableContent: 422,
+    Locked: 423,
+    FailedDependency: 424,
+    TooEarly: 425,
+    UpgradeRequired: 426,
+    PreconditionRequired: 428,
+    TooManyRequests: 429,
+    RequestHeaderFieldsTooLarge: 431,
+    UnavailableForLegalReasons: 451,
+    InternalServerError: 500,
+    NotImplemented: 501,
+    BadGateway: 502,
+    ServiceUnavailable: 503,
+    GatewayTimeout: 504,
+    HttpVersionNotSupported: 505,
+    VariantAlsoNegotiates: 506,
+    InsufficientStorage: 507,
+    LoopDetected: 508,
+    NotExtended: 510,
+    NetworkAuthenticationRequired: 511,
+    WebServerReturnsAnUnknownError: 520,
+    WebServerIsDown: 521,
+    ConnectionTimedOut: 522,
+    OriginIsUnreachable: 523,
+    TimeoutOccurred: 524,
+    SslHandshakeFailed: 525,
+    InvalidSslCertificate: 526
+  };
+  Object.entries(HttpStatusCode).forEach(([key, value]) => {
+    if (HttpStatusCode[value] === void 0) {
+      HttpStatusCode[value] = key;
+    }
+  });
+  var HttpStatusCode_default = HttpStatusCode;
+
+  // ../../node_modules/axios/lib/axios.js
+  function createInstance(defaultConfig) {
+    const context = new Axios_default(defaultConfig);
+    const instance = bind(Axios_default.prototype.request, context);
+    utils_default.extend(instance, Axios_default.prototype, context, { allOwnKeys: true });
+    utils_default.extend(instance, context, null, { allOwnKeys: true });
+    instance.create = function create2(instanceConfig) {
+      return createInstance(mergeConfig(defaultConfig, instanceConfig));
+    };
+    return instance;
+  }
+  var axios = createInstance(defaults_default);
+  axios.Axios = Axios_default;
+  axios.CanceledError = CanceledError_default;
+  axios.CancelToken = CancelToken_default;
+  axios.isCancel = isCancel;
+  axios.VERSION = VERSION;
+  axios.toFormData = toFormData_default;
+  axios.AxiosError = AxiosError_default;
+  axios.Cancel = axios.CanceledError;
+  axios.all = function all2(promises) {
+    return Promise.all(promises);
+  };
+  axios.spread = spread;
+  axios.isAxiosError = isAxiosError;
+  axios.mergeConfig = mergeConfig;
+  axios.AxiosHeaders = AxiosHeaders_default;
+  axios.formToJSON = (thing) => formDataToJSON_default(utils_default.isHTMLForm(thing) ? new FormData(thing) : thing);
+  axios.getAdapter = adapters_default.getAdapter;
+  axios.HttpStatusCode = HttpStatusCode_default;
+  axios.default = axios;
+  var axios_default = axios;
+
+  // ../../node_modules/axios/index.js
+  var {
+    Axios: Axios2,
+    AxiosError: AxiosError2,
+    CanceledError: CanceledError2,
+    isCancel: isCancel2,
+    CancelToken: CancelToken2,
+    VERSION: VERSION2,
+    all: all3,
+    Cancel,
+    isAxiosError: isAxiosError2,
+    spread: spread2,
+    toFormData: toFormData2,
+    AxiosHeaders: AxiosHeaders2,
+    HttpStatusCode: HttpStatusCode2,
+    formToJSON,
+    getAdapter: getAdapter2,
+    mergeConfig: mergeConfig2,
+    create
+  } = axios_default;
+
+  // ../../node_modules/@barchart/common-js/lang/attributes.js
+  function getPropertyNameArray(propertyNames, separator = ".") {
+    let returnRef;
+    if (array(propertyNames)) {
+      returnRef = propertyNames;
+    } else {
+      returnRef = propertyNames.split(separator);
+    }
+    return returnRef;
+  }
+  function getPropertyTarget(target, propertyNameArray, create2) {
+    let propertyTarget = target;
+    for (let i = 0; i < propertyNameArray.length - 1; i++) {
+      let propertyName = propertyNameArray[i];
+      if (Object.prototype.hasOwnProperty.call(propertyTarget, propertyName) && !nil(propertyTarget[propertyName]) && !undef(propertyTarget[propertyName])) {
+        propertyTarget = propertyTarget[propertyName];
+      } else if (create2) {
+        propertyTarget = propertyTarget[propertyName] = {};
+      } else {
+        propertyTarget = null;
+        break;
+      }
+    }
+    return propertyTarget;
+  }
+  function last2(array2) {
+    if (array2.length !== 0) {
+      return array2[array2.length - 1];
+    } else {
+      return null;
+    }
+  }
+  function has(target, propertyNames, separator) {
+    argumentIsRequired(target, "target", Object);
+    if (array(propertyNames)) {
+      argumentIsArray(propertyNames, "propertyNames", String);
+    } else {
+      argumentIsRequired(propertyNames, "propertyNames", String);
+    }
+    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
+    const propertyTarget = getPropertyTarget(target, propertyNameArray, false);
+    return propertyTarget !== null && Object.prototype.hasOwnProperty.call(propertyTarget, last2(propertyNameArray));
+  }
+  function read(target, propertyNames, separator) {
+    argumentIsRequired(target, "target", Object);
+    if (array(propertyNames)) {
+      argumentIsArray(propertyNames, "propertyNames", String);
+    } else {
+      argumentIsRequired(propertyNames, "propertyNames", String);
+    }
+    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
+    const propertyTarget = getPropertyTarget(target, propertyNameArray, false);
+    let returnRef;
+    if (propertyTarget) {
+      const propertyName = last2(propertyNameArray);
+      returnRef = propertyTarget[propertyName];
+    } else {
+      returnRef = void 0;
+    }
+    return returnRef;
+  }
+  function write(target, propertyNames, value, separator) {
+    argumentIsRequired(target, "target", Object);
+    if (array(propertyNames)) {
+      argumentIsArray(propertyNames, "propertyNames", String);
+    } else {
+      argumentIsRequired(propertyNames, "propertyNames", String);
+    }
+    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
+    const propertyTarget = getPropertyTarget(target, propertyNameArray, true);
+    const propertyName = last2(propertyNameArray);
+    propertyTarget[propertyName] = value;
+  }
+
   // ../../node_modules/@barchart/common-js/lang/promise.js
   async function timeout(promise, milliseconds, description) {
     argumentIsRequired(promise, "promise", Promise, "Promise");
@@ -14648,204 +17283,6 @@
         reject(e);
       }
     });
-  }
-
-  // ../../node_modules/@barchart/common-js/api/http/definitions/Credentials.js
-  var Credentials = class {
-    #usernameExtractor;
-    #passwordExtractor;
-    /**
-     * @param {Function=} usernameExtractor
-     * @param {Function=} passwordExtractor
-     */
-    constructor(usernameExtractor, passwordExtractor) {
-      this.#usernameExtractor = usernameExtractor;
-      this.#passwordExtractor = passwordExtractor;
-    }
-    /**
-     * The password extractor.
-     *
-     * @public
-     * @returns {Function}
-     */
-    get usernameExtractor() {
-      return this.#usernameExtractor;
-    }
-    /**
-     * The password extractor.
-     *
-     * @public
-     * @returns {Function}
-     */
-    get passwordExtractor() {
-      return this.#passwordExtractor;
-    }
-    /**
-     * Throws an {@link Error} if the instance is invalid.
-     *
-     * @public
-     */
-    validate() {
-      if (!fn(this.usernameExtractor)) {
-        throw new Error("Credentials username extractor must be a function.");
-      }
-      if (!fn(this.passwordExtractor)) {
-        throw new Error("Credentials password extractor must be a function.");
-      }
-    }
-    /**
-     * Returns a string representation.
-     *
-     * @public
-     * @returns {string}
-     */
-    toString() {
-      return `[Credentials]`;
-    }
-  };
-
-  // ../../node_modules/@barchart/common-js/api/http/builders/CredentialsBuilder.js
-  var CredentialsBuilder = class {
-    #credentials;
-    constructor() {
-      this.#credentials = new Credentials();
-    }
-    /**
-     * The {@link Credentials} object, given all the information provided thus far.
-     *
-     * @public
-     * @returns {Credentials}
-     */
-    get credentials() {
-      return this.#credentials;
-    }
-    /**
-     * Sets a literal username.
-     *
-     * @public
-     * @param {string} username
-     * @returns {CredentialsBuilder}
-     */
-    withLiteralUsername(username) {
-      argumentIsOptional(username, "username", String);
-      return this.withDelegateUsername((ignored) => username);
-    }
-    /**
-     * Sets a function which returns a username.
-     *
-     * @public
-     * @param {Function} delegate
-     * @returns {CredentialsBuilder}
-     */
-    withDelegateUsername(delegate) {
-      this.#credentials = new Credentials(delegate, this.#credentials.passwordExtractor);
-      return this;
-    }
-    /**
-     * Sets a literal password.
-     *
-     * @public
-     * @param {string} password
-     * @returns {CredentialsBuilder}
-     */
-    withLiteralPassword(password) {
-      argumentIsOptional(password, "password", String);
-      return this.withDelegatePassword((ignored) => password);
-    }
-    /**
-     * Sets a function which returns a password.
-     *
-     * @public
-     * @param {Function} delegate
-     * @returns {CredentialsBuilder}
-     */
-    withDelegatePassword(delegate) {
-      this.#credentials = new Credentials(this.#credentials.usernameExtractor, delegate);
-      return this;
-    }
-    /**
-     * Returns a string representation.
-     *
-     * @public
-     * @returns {string}
-     */
-    toString() {
-      return "[CredentialsBuilder]";
-    }
-  };
-
-  // ../../node_modules/@barchart/common-js/lang/attributes.js
-  function getPropertyNameArray(propertyNames, separator = ".") {
-    let returnRef;
-    if (array(propertyNames)) {
-      returnRef = propertyNames;
-    } else {
-      returnRef = propertyNames.split(separator);
-    }
-    return returnRef;
-  }
-  function getPropertyTarget(target, propertyNameArray, create2) {
-    let propertyTarget = target;
-    for (let i = 0; i < propertyNameArray.length - 1; i++) {
-      let propertyName = propertyNameArray[i];
-      if (Object.prototype.hasOwnProperty.call(propertyTarget, propertyName) && !nil(propertyTarget[propertyName]) && !undef(propertyTarget[propertyName])) {
-        propertyTarget = propertyTarget[propertyName];
-      } else if (create2) {
-        propertyTarget = propertyTarget[propertyName] = {};
-      } else {
-        propertyTarget = null;
-        break;
-      }
-    }
-    return propertyTarget;
-  }
-  function last2(array2) {
-    if (array2.length !== 0) {
-      return array2[array2.length - 1];
-    } else {
-      return null;
-    }
-  }
-  function has(target, propertyNames, separator) {
-    argumentIsRequired(target, "target", Object);
-    if (array(propertyNames)) {
-      argumentIsArray(propertyNames, "propertyNames", String);
-    } else {
-      argumentIsRequired(propertyNames, "propertyNames", String);
-    }
-    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
-    const propertyTarget = getPropertyTarget(target, propertyNameArray, false);
-    return propertyTarget !== null && Object.prototype.hasOwnProperty.call(propertyTarget, last2(propertyNameArray));
-  }
-  function read(target, propertyNames, separator) {
-    argumentIsRequired(target, "target", Object);
-    if (array(propertyNames)) {
-      argumentIsArray(propertyNames, "propertyNames", String);
-    } else {
-      argumentIsRequired(propertyNames, "propertyNames", String);
-    }
-    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
-    const propertyTarget = getPropertyTarget(target, propertyNameArray, false);
-    let returnRef;
-    if (propertyTarget) {
-      const propertyName = last2(propertyNameArray);
-      returnRef = propertyTarget[propertyName];
-    } else {
-      returnRef = void 0;
-    }
-    return returnRef;
-  }
-  function write(target, propertyNames, value, separator) {
-    argumentIsRequired(target, "target", Object);
-    if (array(propertyNames)) {
-      argumentIsArray(propertyNames, "propertyNames", String);
-    } else {
-      argumentIsRequired(propertyNames, "propertyNames", String);
-    }
-    const propertyNameArray = getPropertyNameArray(propertyNames, separator);
-    const propertyTarget = getPropertyTarget(target, propertyNameArray, true);
-    const propertyName = last2(propertyNameArray);
-    propertyTarget[propertyName] = value;
   }
 
   // ../../node_modules/@barchart/common-js/api/http/definitions/Parameter.js
@@ -14980,113 +17417,6 @@
       return new _Parameters(a.parameters.slice(0).concat(b.parameters.filter((candidate) => !a.parameters.some((existing) => existing.key === candidate.key))));
     }
   };
-
-  // ../../node_modules/@barchart/common-js/api/http/builders/ParametersBuilder.js
-  var ParametersBuilder = class {
-    #parameters;
-    #required;
-    /**
-     * @param {boolean=} required - If true, all parameters will be marked as required.
-     */
-    constructor(required) {
-      this.#parameters = new Parameters();
-      this.#required = boolean(required) && required;
-    }
-    /**
-     * The {@link Parameters} collection, given all the information provided thus far.
-     *
-     * @public
-     * @returns {Parameters}
-     */
-    get parameters() {
-      return this.#parameters;
-    }
-    /**
-     * Adds a new parameter that extracts its value from a delegate.
-     *
-     * @param {string} description
-     * @param {string} key
-     * @param {Function} delegate
-     * @param {boolean=} optional
-     * @param {Function=} serializer
-     * @returns {ParametersBuilder}
-     */
-    withDelegateParameter(description, key, delegate, optional, serializer) {
-      this.#addParameter(new Parameter(description, key, buildDelegateExtractor(delegate, buildSerializer(serializer)), optional || this.#required));
-      return this;
-    }
-    /**
-     * Adds a new parameter with a literal value.
-     *
-     * @param {string} description
-     * @param {string} key
-     * @param {*=} value
-     * @param {boolean=} optional
-     * @returns {ParametersBuilder}
-     */
-    withLiteralParameter(description, key, value, optional) {
-      this.#addParameter(new Parameter(description, key, buildLiteralExtractor(value || key), optional || this.#required));
-      return this;
-    }
-    /**
-     * Adds a new parameter that reads its value from the variable
-     * on the request payload.
-     *
-     * @param {string} description
-     * @param {string} key
-     * @param {string} variable
-     * @param {boolean=} optional
-     * @param {Function=} serializer
-     * @returns {ParametersBuilder}
-     */
-    withVariableParameter(description, key, variable, optional, serializer) {
-      this.#addParameter(new Parameter(description, key, buildVariableExtractor(variable, buildSerializer(serializer)), optional || this.#required));
-      return this;
-    }
-    /**
-     * Returns a string representation.
-     *
-     * @public
-     * @returns {string}
-     */
-    toString() {
-      return "[ParametersBuilder]";
-    }
-    #addParameter(parameter) {
-      const items = this.#parameters.parameters.slice(0);
-      items.push(parameter);
-      this.#parameters = new Parameters(items);
-    }
-  };
-  function buildSerializer(serializer) {
-    let returnRef;
-    if (fn(serializer)) {
-      returnRef = serializer;
-    } else {
-      returnRef = (x) => x;
-    }
-    return returnRef;
-  }
-  function buildDelegateExtractor(fn2, serializer) {
-    argumentIsRequired(fn2, "fn", Function);
-    return async (payload) => {
-      return serializer(fn2(payload));
-    };
-  }
-  function buildLiteralExtractor(value) {
-    argumentIsRequired(value, "value", String);
-    return async () => value;
-  }
-  function buildVariableExtractor(variable, serializer) {
-    argumentIsRequired(variable, "variable", String);
-    return buildDelegateExtractor((payload) => {
-      if (object(payload) && has(payload, variable)) {
-        return read(payload, variable);
-      } else {
-        return null;
-      }
-    }, serializer);
-  }
 
   // ../../node_modules/@barchart/common-js/api/http/definitions/ProtocolType.js
   var ProtocolType = class _ProtocolType extends Enum {
@@ -16600,6 +18930,378 @@
     }
   };
 
+  // ../../node_modules/@barchart/common-js/api/http/Gateway.js
+  var Gateway = class {
+    constructor() {
+    }
+    /**
+     * Invokes a web service endpoint, given the payload supplied.
+     *
+     * @public
+     * @static
+     * @async
+     * @param {Endpoint} endpoint
+     * @param {*=} payload
+     * @returns {Promise<object>}
+     */
+    static async invoke(endpoint, payload) {
+      argumentIsRequired(endpoint, "endpoint", Endpoint, "Endpoint");
+      const pathParameters = endpoint.path.parameters;
+      const headerParameters = endpoint.headers.parameters;
+      const queryParameters = endpoint.query.parameters;
+      const bodyParameters = endpoint.body.parameters;
+      const extractParameter = async (parameter) => {
+        try {
+          const value = await parameter.extractor(payload);
+          return value;
+        } catch {
+          return null;
+        }
+      };
+      const groups = await Promise.all([
+        map(pathParameters, extractParameter),
+        map(headerParameters, extractParameter),
+        map(queryParameters, extractParameter),
+        map(bodyParameters, extractParameter)
+      ]);
+      const pathValues = groups[0];
+      const headerValues = groups[1];
+      const queryValues = groups[2];
+      const bodyValues = groups[3];
+      const parameters = flatten([pathParameters, headerParameters, queryParameters, bodyParameters]);
+      const values = flatten([pathValues, headerValues, queryValues, bodyValues]);
+      const failure = values.reduce((accumulator, value, index) => {
+        let updatedFailure = accumulator;
+        const parameter = parameters[index];
+        if (value === null && !parameter.optional) {
+          if (accumulator === null) {
+            updatedFailure = FailureReason.forRequest({ endpoint }).addItem(FailureType.REQUEST_CONSTRUCTION_FAILURE, null, true);
+          }
+          updatedFailure.addItem(FailureType.REQUEST_PARAMETER_MISSING, { name: parameter.description });
+        }
+        return updatedFailure;
+      }, null);
+      if (failure !== null) {
+        throw failure.format();
+      }
+      const options = {};
+      const url = [];
+      url.push(endpoint.protocol.prefix);
+      url.push(endpoint.host);
+      if (endpoint.port !== endpoint.protocol.defaultPort) {
+        url.push(":");
+        url.push(endpoint.port);
+      }
+      url.push("/");
+      const paths = await pipeline(pathValues.map((value) => (previous) => {
+        let encodedValue;
+        if (nil(value) || undef(value)) {
+          encodedValue = value;
+        } else {
+          encodedValue = value.toString().replace(/\//g, "%2F");
+        }
+        previous.push(encodedValue);
+        return previous;
+      }), []);
+      url.push(paths.join("/"));
+      options.method = verbs.get(endpoint.verb);
+      options.url = url.join("");
+      if (headerParameters.length !== 0) {
+        const headers = await pipeline(headerValues.map((value, i) => (accumulator) => {
+          const parameter = headerParameters[i];
+          accumulator[parameter.key] = value;
+          return accumulator;
+        }), {});
+        options.headers = headers;
+      }
+      if (queryParameters.length !== 0) {
+        const query = await pipeline(queryValues.map((value, i) => (accumulator) => {
+          const parameter = queryParameters[i];
+          accumulator[parameter.key] = value;
+          return accumulator;
+        }), {});
+        options.params = query;
+      }
+      if (bodyParameters.length !== 0) {
+        const body = await pipeline(bodyValues.map((value, i) => (accumulator) => {
+          const parameter = bodyParameters[i];
+          write(accumulator, parameter.key, value);
+          return accumulator;
+        }), {});
+        options.data = body.body;
+      }
+      if (endpoint.credentials) {
+        const credentials = await Promise.all([
+          endpoint.credentials.usernameExtractor(payload),
+          endpoint.credentials.passwordExtractor(payload)
+        ]);
+        options.auth = {
+          username: credentials[0],
+          password: credentials[1]
+        };
+      }
+      const request = endpoint.requestInterceptor ? await endpoint.requestInterceptor.process(options, endpoint) : options;
+      try {
+        const response = await axios_default.request(request);
+        if (endpoint.responseInterceptor) {
+          return await endpoint.responseInterceptor.process(response, endpoint);
+        }
+        return response;
+      } catch (error) {
+        if (endpoint.errorInterceptor) {
+          return await endpoint.errorInterceptor.process(error, endpoint);
+        }
+        throw error;
+      }
+    }
+    /**
+     * Returns a string representation.
+     *
+     * @public
+     * @returns {string}
+     */
+    toString() {
+      return "[Gateway]";
+    }
+  };
+  var verbs = /* @__PURE__ */ new Map();
+  verbs.set(VerbType.GET, "get");
+  verbs.set(VerbType.DELETE, "delete");
+  verbs.set(VerbType.POST, "post");
+  verbs.set(VerbType.PUT, "put");
+  verbs.set(VerbType.PATCH, "patch");
+
+  // ../../node_modules/@barchart/common-js/api/http/definitions/Credentials.js
+  var Credentials = class {
+    #usernameExtractor;
+    #passwordExtractor;
+    /**
+     * @param {Function=} usernameExtractor
+     * @param {Function=} passwordExtractor
+     */
+    constructor(usernameExtractor, passwordExtractor) {
+      this.#usernameExtractor = usernameExtractor;
+      this.#passwordExtractor = passwordExtractor;
+    }
+    /**
+     * The password extractor.
+     *
+     * @public
+     * @returns {Function}
+     */
+    get usernameExtractor() {
+      return this.#usernameExtractor;
+    }
+    /**
+     * The password extractor.
+     *
+     * @public
+     * @returns {Function}
+     */
+    get passwordExtractor() {
+      return this.#passwordExtractor;
+    }
+    /**
+     * Throws an {@link Error} if the instance is invalid.
+     *
+     * @public
+     */
+    validate() {
+      if (!fn(this.usernameExtractor)) {
+        throw new Error("Credentials username extractor must be a function.");
+      }
+      if (!fn(this.passwordExtractor)) {
+        throw new Error("Credentials password extractor must be a function.");
+      }
+    }
+    /**
+     * Returns a string representation.
+     *
+     * @public
+     * @returns {string}
+     */
+    toString() {
+      return `[Credentials]`;
+    }
+  };
+
+  // ../../node_modules/@barchart/common-js/api/http/builders/CredentialsBuilder.js
+  var CredentialsBuilder = class {
+    #credentials;
+    constructor() {
+      this.#credentials = new Credentials();
+    }
+    /**
+     * The {@link Credentials} object, given all the information provided thus far.
+     *
+     * @public
+     * @returns {Credentials}
+     */
+    get credentials() {
+      return this.#credentials;
+    }
+    /**
+     * Sets a literal username.
+     *
+     * @public
+     * @param {string} username
+     * @returns {CredentialsBuilder}
+     */
+    withLiteralUsername(username) {
+      argumentIsOptional(username, "username", String);
+      return this.withDelegateUsername((ignored) => username);
+    }
+    /**
+     * Sets a function which returns a username.
+     *
+     * @public
+     * @param {Function} delegate
+     * @returns {CredentialsBuilder}
+     */
+    withDelegateUsername(delegate) {
+      this.#credentials = new Credentials(delegate, this.#credentials.passwordExtractor);
+      return this;
+    }
+    /**
+     * Sets a literal password.
+     *
+     * @public
+     * @param {string} password
+     * @returns {CredentialsBuilder}
+     */
+    withLiteralPassword(password) {
+      argumentIsOptional(password, "password", String);
+      return this.withDelegatePassword((ignored) => password);
+    }
+    /**
+     * Sets a function which returns a password.
+     *
+     * @public
+     * @param {Function} delegate
+     * @returns {CredentialsBuilder}
+     */
+    withDelegatePassword(delegate) {
+      this.#credentials = new Credentials(this.#credentials.usernameExtractor, delegate);
+      return this;
+    }
+    /**
+     * Returns a string representation.
+     *
+     * @public
+     * @returns {string}
+     */
+    toString() {
+      return "[CredentialsBuilder]";
+    }
+  };
+
+  // ../../node_modules/@barchart/common-js/api/http/builders/ParametersBuilder.js
+  var ParametersBuilder = class {
+    #parameters;
+    #required;
+    /**
+     * @param {boolean=} required - If true, all parameters will be marked as required.
+     */
+    constructor(required) {
+      this.#parameters = new Parameters();
+      this.#required = boolean(required) && required;
+    }
+    /**
+     * The {@link Parameters} collection, given all the information provided thus far.
+     *
+     * @public
+     * @returns {Parameters}
+     */
+    get parameters() {
+      return this.#parameters;
+    }
+    /**
+     * Adds a new parameter that extracts its value from a delegate.
+     *
+     * @param {string} description
+     * @param {string} key
+     * @param {Function} delegate
+     * @param {boolean=} optional
+     * @param {Function=} serializer
+     * @returns {ParametersBuilder}
+     */
+    withDelegateParameter(description, key, delegate, optional, serializer) {
+      this.#addParameter(new Parameter(description, key, buildDelegateExtractor(delegate, buildSerializer(serializer)), optional || this.#required));
+      return this;
+    }
+    /**
+     * Adds a new parameter with a literal value.
+     *
+     * @param {string} description
+     * @param {string} key
+     * @param {*=} value
+     * @param {boolean=} optional
+     * @returns {ParametersBuilder}
+     */
+    withLiteralParameter(description, key, value, optional) {
+      this.#addParameter(new Parameter(description, key, buildLiteralExtractor(value || key), optional || this.#required));
+      return this;
+    }
+    /**
+     * Adds a new parameter that reads its value from the variable
+     * on the request payload.
+     *
+     * @param {string} description
+     * @param {string} key
+     * @param {string} variable
+     * @param {boolean=} optional
+     * @param {Function=} serializer
+     * @returns {ParametersBuilder}
+     */
+    withVariableParameter(description, key, variable, optional, serializer) {
+      this.#addParameter(new Parameter(description, key, buildVariableExtractor(variable, buildSerializer(serializer)), optional || this.#required));
+      return this;
+    }
+    /**
+     * Returns a string representation.
+     *
+     * @public
+     * @returns {string}
+     */
+    toString() {
+      return "[ParametersBuilder]";
+    }
+    #addParameter(parameter) {
+      const items = this.#parameters.parameters.slice(0);
+      items.push(parameter);
+      this.#parameters = new Parameters(items);
+    }
+  };
+  function buildSerializer(serializer) {
+    let returnRef;
+    if (fn(serializer)) {
+      returnRef = serializer;
+    } else {
+      returnRef = (x) => x;
+    }
+    return returnRef;
+  }
+  function buildDelegateExtractor(fn2, serializer) {
+    argumentIsRequired(fn2, "fn", Function);
+    return async (payload) => {
+      return serializer(fn2(payload));
+    };
+  }
+  function buildLiteralExtractor(value) {
+    argumentIsRequired(value, "value", String);
+    return async () => value;
+  }
+  function buildVariableExtractor(variable, serializer) {
+    argumentIsRequired(variable, "variable", String);
+    return buildDelegateExtractor((payload) => {
+      if (object(payload) && has(payload, variable)) {
+        return read(payload, variable);
+      } else {
+        return null;
+      }
+    }, serializer);
+  }
+
   // ../../node_modules/@barchart/common-js/api/http/interceptors/CompositeErrorInterceptor.js
   var CompositeErrorInterceptor = class extends ErrorInterceptor {
     #a;
@@ -16971,4464 +19673,6 @@
     }
   };
 
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/bind.js
-  function bind(fn2, thisArg) {
-    return function wrap() {
-      return fn2.apply(thisArg, arguments);
-    };
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/utils.js
-  var { toString } = Object.prototype;
-  var { getPrototypeOf } = Object;
-  var { iterator, toStringTag } = Symbol;
-  var hasOwnProperty = (({ hasOwnProperty: hasOwnProperty2 }) => (obj, prop) => hasOwnProperty2.call(obj, prop))(Object.prototype);
-  var isUnsafeObjectKey = (prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype");
-  var isPrototypeBoundary = (obj, prototype2, source) => obj === Object.prototype || !source && prototype2 === null;
-  var isSafeAndFullyMutable = (obj) => {
-    if (!Object.isExtensible(obj)) {
-      return false;
-    }
-    const props = Object.getOwnPropertyNames(obj);
-    if (Object.getOwnPropertySymbols) {
-      props.push(...Object.getOwnPropertySymbols(obj));
-    }
-    return props.every((prop) => {
-      if (isUnsafeObjectKey(prop)) {
-        return false;
-      }
-      const descriptor = Object.getOwnPropertyDescriptor(obj, prop);
-      return !!descriptor && descriptor.configurable && descriptor.writable === true;
-    });
-  };
-  var hasOwnInPrototypeChain = (thing, prop) => {
-    let obj = thing;
-    const seen = [];
-    while (obj != null) {
-      if (seen.indexOf(obj) !== -1) {
-        return false;
-      }
-      seen.push(obj);
-      const prototype2 = getPrototypeOf(obj);
-      if (isPrototypeBoundary(obj, prototype2, obj === thing)) {
-        return false;
-      }
-      if (hasOwnProperty(obj, prop)) {
-        return true;
-      }
-      obj = prototype2;
-    }
-    return false;
-  };
-  var getSafeProp = (obj, prop) => obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : void 0;
-  var toSafeFlatObject = (thing) => {
-    if (thing == null || typeof thing !== "object" && typeof thing !== "function") {
-      return thing;
-    }
-    const sourcePrototype = getPrototypeOf(thing);
-    if (sourcePrototype === null && isSafeAndFullyMutable(thing)) {
-      return thing;
-    }
-    const result = /* @__PURE__ */ Object.create(null);
-    const merged = /* @__PURE__ */ Object.create(null);
-    const seen = [];
-    let current = thing;
-    while (current != null) {
-      if (seen.indexOf(current) !== -1) {
-        break;
-      }
-      seen.push(current);
-      const prototype2 = current === thing ? sourcePrototype : getPrototypeOf(current);
-      if (isPrototypeBoundary(current, prototype2, current === thing)) {
-        break;
-      }
-      const props = Object.getOwnPropertyNames(current);
-      if (Object.getOwnPropertySymbols) {
-        props.push(...Object.getOwnPropertySymbols(current));
-      }
-      for (const prop of props) {
-        if (isUnsafeObjectKey(prop)) {
-          continue;
-        }
-        if (!hasOwnProperty(merged, prop)) {
-          result[prop] = thing[prop];
-          merged[prop] = true;
-        }
-      }
-      current = prototype2;
-    }
-    return result;
-  };
-  var kindOf = /* @__PURE__ */ ((cache) => (thing) => {
-    const str = toString.call(thing);
-    return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
-  })(/* @__PURE__ */ Object.create(null));
-  var kindOfTest = (type) => {
-    type = type.toLowerCase();
-    return (thing) => kindOf(thing) === type;
-  };
-  var typeOfTest = (type) => (thing) => typeof thing === type;
-  var { isArray } = Array;
-  var isUndefined = typeOfTest("undefined");
-  function isBuffer(val) {
-    return val !== null && !isUndefined(val) && val.constructor !== null && !isUndefined(val.constructor) && isFunction(val.constructor.isBuffer) && val.constructor.isBuffer(val);
-  }
-  var isArrayBuffer = kindOfTest("ArrayBuffer");
-  function isArrayBufferView(val) {
-    let result;
-    if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView) {
-      result = ArrayBuffer.isView(val);
-    } else {
-      result = val && val.buffer && isArrayBuffer(val.buffer);
-    }
-    return result;
-  }
-  var isString = typeOfTest("string");
-  var isFunction = typeOfTest("function");
-  var isNumber = typeOfTest("number");
-  var isObject = (thing) => thing !== null && typeof thing === "object";
-  var isBoolean = (thing) => thing === true || thing === false;
-  var isPlainObject = (val) => {
-    if (!isObject(val)) {
-      return false;
-    }
-    const prototype2 = getPrototypeOf(val);
-    return (prototype2 === null || prototype2 === Object.prototype || getPrototypeOf(prototype2) === null) && // Treat own Symbol.toStringTag or Symbol.iterator members as evidence the
-    // value is tagged/iterable, ignoring members reachable only through shared
-    // or terminal prototype boundaries. This is exactly what
-    // hasOwnInPrototypeChain(val, prop) computes here: every prototype admitted
-    // above (null, Object.prototype, or a terminal null-prototype template) is
-    // a boundary, so the walk never inspects anything but `val`'s own members,
-    // and stops before even those when `val` is itself the boundary
-    // Object.prototype. Checking that inline avoids allocating the walker's
-    // `seen` list twice per call on the mergeConfig / merge hot path.
-    (isPrototypeBoundary(val, prototype2, true) || !hasOwnProperty(val, toStringTag) && !hasOwnProperty(val, iterator));
-  };
-  var isEmptyObject = (val) => {
-    if (!isObject(val) || isBuffer(val)) {
-      return false;
-    }
-    try {
-      return Object.keys(val).length === 0 && Object.getPrototypeOf(val) === Object.prototype;
-    } catch (e) {
-      return false;
-    }
-  };
-  var isDate = kindOfTest("Date");
-  var isFile = kindOfTest("File");
-  var isReactNativeBlob = (value) => {
-    return !!(value && typeof value.uri !== "undefined");
-  };
-  var isReactNative = (formData) => formData && typeof formData.getParts !== "undefined";
-  var isBlob = kindOfTest("Blob");
-  var isFileList = kindOfTest("FileList");
-  var isSet = kindOfTest("Set");
-  var isStream = (val) => isObject(val) && isFunction(val.pipe);
-  function getGlobal() {
-    if (typeof globalThis !== "undefined") return globalThis;
-    if (typeof self !== "undefined") return self;
-    if (typeof window !== "undefined") return window;
-    if (typeof global !== "undefined") return global;
-    return {};
-  }
-  var G = getGlobal();
-  var FormDataCtor = typeof G.FormData !== "undefined" ? G.FormData : void 0;
-  var isFormData = (thing) => {
-    if (!thing) return false;
-    if (FormDataCtor && thing instanceof FormDataCtor) return true;
-    const proto = getPrototypeOf(thing);
-    if (!proto || proto === Object.prototype) return false;
-    if (!isFunction(thing.append)) return false;
-    const kind = kindOf(thing);
-    return kind === "formdata" || // detect form-data instance
-    kind === "object" && isFunction(thing.toString) && thing.toString() === "[object FormData]";
-  };
-  var isURLSearchParams = kindOfTest("URLSearchParams");
-  var [isReadableStream, isRequest, isResponse, isHeaders] = [
-    "ReadableStream",
-    "Request",
-    "Response",
-    "Headers"
-  ].map(kindOfTest);
-  var trim = (str) => {
-    return str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
-  };
-  function forEach(obj, fn2, { allOwnKeys = false } = {}) {
-    if (obj === null || typeof obj === "undefined") {
-      return;
-    }
-    let i;
-    let l;
-    if (typeof obj !== "object") {
-      obj = [obj];
-    }
-    if (isArray(obj)) {
-      for (i = 0, l = obj.length; i < l; i++) {
-        fn2.call(null, obj[i], i, obj);
-      }
-    } else {
-      if (isBuffer(obj)) {
-        return;
-      }
-      const keys2 = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
-      const len = keys2.length;
-      let key;
-      for (i = 0; i < len; i++) {
-        key = keys2[i];
-        fn2.call(null, obj[key], key, obj);
-      }
-    }
-  }
-  function findKey(obj, key) {
-    if (isBuffer(obj)) {
-      return null;
-    }
-    key = key.toLowerCase();
-    const keys2 = Object.keys(obj);
-    let i = keys2.length;
-    let _key;
-    while (i-- > 0) {
-      _key = keys2[i];
-      if (key === _key.toLowerCase()) {
-        return _key;
-      }
-    }
-    return null;
-  }
-  var _global = (() => {
-    if (typeof globalThis !== "undefined") return globalThis;
-    return typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : global;
-  })();
-  var isContextDefined = (context) => !isUndefined(context) && context !== _global;
-  function merge(...objs) {
-    const { caseless, skipUndefined } = isContextDefined(this) && this || {};
-    const result = {};
-    const lowerCaseKeys = caseless ? /* @__PURE__ */ Object.create(null) : null;
-    const assignValue = (val, key) => {
-      if (key === "__proto__" || key === "constructor" || key === "prototype") {
-        return;
-      }
-      let targetKey = key;
-      if (lowerCaseKeys && typeof key === "string") {
-        const lowerKey = key.toLowerCase();
-        const knownKey = lowerCaseKeys[lowerKey];
-        if (knownKey !== void 0 && hasOwnProperty(result, knownKey)) {
-          targetKey = knownKey;
-        } else {
-          lowerCaseKeys[lowerKey] = key;
-        }
-      }
-      const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : void 0;
-      if (isPlainObject(existing) && isPlainObject(val)) {
-        result[targetKey] = merge(existing, val);
-      } else if (isPlainObject(val)) {
-        result[targetKey] = merge({}, val);
-      } else if (isArray(val)) {
-        result[targetKey] = val.slice();
-      } else if (!skipUndefined || !isUndefined(val)) {
-        result[targetKey] = val;
-      }
-    };
-    for (let i = 0, l = objs.length; i < l; i++) {
-      const source = objs[i];
-      if (!source || isBuffer(source)) {
-        continue;
-      }
-      forEach(source, assignValue);
-      if (typeof source !== "object" || isArray(source) || !Object.getOwnPropertySymbols) {
-        continue;
-      }
-      const symbols = Object.getOwnPropertySymbols(source);
-      for (let j = 0; j < symbols.length; j++) {
-        const symbol = symbols[j];
-        if (propertyIsEnumerable.call(source, symbol)) {
-          assignValue(source[symbol], symbol);
-        }
-      }
-    }
-    return result;
-  }
-  var extend = (a, b, thisArg, { allOwnKeys } = {}) => {
-    forEach(
-      b,
-      (val, key) => {
-        if (thisArg && isFunction(val)) {
-          Object.defineProperty(a, key, {
-            // Null-proto descriptor so a polluted Object.prototype.get cannot
-            // hijack defineProperty's accessor-vs-data resolution.
-            __proto__: null,
-            value: bind(val, thisArg),
-            writable: true,
-            enumerable: true,
-            configurable: true
-          });
-        } else {
-          Object.defineProperty(a, key, {
-            __proto__: null,
-            value: val,
-            writable: true,
-            enumerable: true,
-            configurable: true
-          });
-        }
-      },
-      { allOwnKeys }
-    );
-    return a;
-  };
-  var stripBOM = (content) => {
-    if (content.charCodeAt(0) === 65279) {
-      content = content.slice(1);
-    }
-    return content;
-  };
-  var inherits = (constructor, superConstructor, props, descriptors) => {
-    constructor.prototype = Object.create(superConstructor.prototype, descriptors);
-    Object.defineProperty(constructor.prototype, "constructor", {
-      __proto__: null,
-      value: constructor,
-      writable: true,
-      enumerable: false,
-      configurable: true
-    });
-    Object.defineProperty(constructor, "super", {
-      __proto__: null,
-      value: superConstructor.prototype
-    });
-    props && Object.assign(constructor.prototype, props);
-  };
-  var toFlatObject = (sourceObj, destObj, filter2, propFilter) => {
-    let props;
-    let i;
-    let prop;
-    const merged = {};
-    destObj = destObj || {};
-    if (sourceObj == null) return destObj;
-    do {
-      props = Object.getOwnPropertyNames(sourceObj);
-      i = props.length;
-      while (i-- > 0) {
-        prop = props[i];
-        if ((!propFilter || propFilter(prop, sourceObj, destObj)) && !merged[prop]) {
-          destObj[prop] = sourceObj[prop];
-          merged[prop] = true;
-        }
-      }
-      sourceObj = filter2 !== false && getPrototypeOf(sourceObj);
-    } while (sourceObj && (!filter2 || filter2(sourceObj, destObj)) && sourceObj !== Object.prototype);
-    return destObj;
-  };
-  var endsWith = (str, searchString, position2) => {
-    str = String(str);
-    if (position2 === void 0 || position2 > str.length) {
-      position2 = str.length;
-    }
-    position2 -= searchString.length;
-    const lastIndex = str.indexOf(searchString, position2);
-    return lastIndex !== -1 && lastIndex === position2;
-  };
-  var toArray = (thing) => {
-    if (!thing) return null;
-    if (isArray(thing)) return thing;
-    let i = thing.length;
-    if (!Number.isSafeInteger(i) || i < 0 || i > 4294967295) return null;
-    const indexes = /* @__PURE__ */ new Set();
-    const seen = /* @__PURE__ */ new Set();
-    let source = thing;
-    while (source != null && indexes.size < i) {
-      if (seen.has(source)) return null;
-      seen.add(source);
-      const prototype2 = getPrototypeOf(source);
-      if (isPrototypeBoundary(source, prototype2, source === thing)) break;
-      Object.getOwnPropertyNames(source).forEach((key) => {
-        const index = +key;
-        if (Number.isInteger(index) && index >= 0 && index < i && String(index) === key && hasOwnProperty(source, key)) {
-          indexes.add(index);
-        }
-      });
-      source = prototype2;
-    }
-    if (indexes.size !== i) return null;
-    const arr = new Array(i);
-    while (i-- > 0) {
-      arr[i] = thing[i];
-    }
-    return arr;
-  };
-  var isTypedArray = /* @__PURE__ */ ((TypedArray) => {
-    return (thing) => {
-      return TypedArray && thing instanceof TypedArray;
-    };
-  })(typeof Uint8Array !== "undefined" && getPrototypeOf(Uint8Array));
-  var forEachEntry = (obj, fn2) => {
-    const generator = obj && obj[iterator];
-    const _iterator = generator.call(obj);
-    let result;
-    while ((result = _iterator.next()) && !result.done) {
-      const pair = result.value;
-      fn2.call(obj, pair[0], pair[1]);
-    }
-  };
-  var matchAll = (regExp, str) => {
-    let matches;
-    const arr = [];
-    while ((matches = regExp.exec(str)) !== null) {
-      arr.push(matches);
-    }
-    return arr;
-  };
-  var isHTMLForm = kindOfTest("HTMLFormElement");
-  var toCamelCase = (str) => {
-    return str.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function replacer(m, p1, p2) {
-      return p1.toUpperCase() + p2;
-    });
-  };
-  var { propertyIsEnumerable } = Object.prototype;
-  var isRegExp = kindOfTest("RegExp");
-  var reduceDescriptors = (obj, reducer) => {
-    const descriptors = Object.getOwnPropertyDescriptors(obj);
-    const reducedDescriptors = {};
-    forEach(descriptors, (descriptor, name) => {
-      let ret;
-      if ((ret = reducer(descriptor, name, obj)) !== false) {
-        reducedDescriptors[name] = ret || descriptor;
-      }
-    });
-    Object.defineProperties(obj, reducedDescriptors);
-  };
-  var freezeMethods = (obj) => {
-    reduceDescriptors(obj, (descriptor, name) => {
-      if (isFunction(obj) && ["arguments", "caller", "callee"].includes(name)) {
-        return false;
-      }
-      const value = obj[name];
-      if (!isFunction(value)) return;
-      descriptor.enumerable = false;
-      if ("writable" in descriptor) {
-        descriptor.writable = false;
-        return;
-      }
-      if (!descriptor.set) {
-        descriptor.set = () => {
-          throw Error("Can not rewrite read-only method '" + name + "'");
-        };
-      }
-    });
-  };
-  var toObjectSet = (arrayOrString, delimiter) => {
-    const obj = {};
-    const define2 = (arr) => {
-      arr.forEach((value) => {
-        obj[value] = true;
-      });
-    };
-    isArray(arrayOrString) ? define2(arrayOrString) : define2(String(arrayOrString).split(delimiter));
-    return obj;
-  };
-  var noop = () => {
-  };
-  var toFiniteNumber = (value, defaultValue) => {
-    return value != null && Number.isFinite(value = +value) ? value : defaultValue;
-  };
-  function isSpecCompliantForm(thing) {
-    return !!(thing && isFunction(thing.append) && thing[toStringTag] === "FormData" && thing[iterator]);
-  }
-  var toJSONObject = (obj) => {
-    const visited = /* @__PURE__ */ new WeakSet();
-    const visit = (source) => {
-      if (isObject(source)) {
-        if (visited.has(source)) {
-          return;
-        }
-        if (isBuffer(source)) {
-          return source;
-        }
-        if (!("toJSON" in source)) {
-          visited.add(source);
-          let target;
-          if (isSet(source)) {
-            target = [];
-            for (const value of source) {
-              const reducedValue = visit(value);
-              !isUndefined(reducedValue) && target.push(reducedValue);
-            }
-          } else {
-            target = isArray(source) ? [] : {};
-            forEach(source, (value, key) => {
-              const reducedValue = visit(value);
-              !isUndefined(reducedValue) && (target[key] = reducedValue);
-            });
-          }
-          visited.delete(source);
-          return target;
-        }
-      }
-      return source;
-    };
-    return visit(obj);
-  };
-  var isAsyncFn = kindOfTest("AsyncFunction");
-  var isThenable = (thing) => thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
-  var _setImmediate = ((setImmediateSupported, postMessageSupported) => {
-    if (setImmediateSupported) {
-      return setImmediate;
-    }
-    return postMessageSupported ? ((token, callbacks) => {
-      _global.addEventListener(
-        "message",
-        ({ source, data }) => {
-          if (source === _global && data === token) {
-            callbacks.length && callbacks.shift()();
-          }
-        },
-        false
-      );
-      return (cb) => {
-        callbacks.push(cb);
-        _global.postMessage(token, "*");
-      };
-    })(`axios@${Math.random()}`, []) : (cb) => setTimeout(cb);
-  })(typeof setImmediate === "function", isFunction(_global.postMessage));
-  var asap = typeof queueMicrotask !== "undefined" ? queueMicrotask.bind(_global) : typeof process !== "undefined" && process.nextTick || _setImmediate;
-  var isIterable = (thing) => thing != null && isFunction(thing[iterator]);
-  var isSafeIterable = (thing) => thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing);
-  var utils_default = {
-    isArray,
-    isArrayBuffer,
-    isBuffer,
-    isFormData,
-    isArrayBufferView,
-    isString,
-    isNumber,
-    isBoolean,
-    isObject,
-    isPlainObject,
-    isEmptyObject,
-    isReadableStream,
-    isRequest,
-    isResponse,
-    isHeaders,
-    isUndefined,
-    isDate,
-    isFile,
-    isReactNativeBlob,
-    isReactNative,
-    isBlob,
-    isRegExp,
-    isFunction,
-    isStream,
-    isURLSearchParams,
-    isTypedArray,
-    isFileList,
-    forEach,
-    merge,
-    extend,
-    trim,
-    stripBOM,
-    inherits,
-    toFlatObject,
-    kindOf,
-    kindOfTest,
-    endsWith,
-    toArray,
-    forEachEntry,
-    matchAll,
-    isHTMLForm,
-    hasOwnProperty,
-    hasOwnProp: hasOwnProperty,
-    // an alias to avoid ESLint no-prototype-builtins detection
-    hasOwnInPrototypeChain,
-    getSafeProp,
-    toSafeFlatObject,
-    reduceDescriptors,
-    freezeMethods,
-    toObjectSet,
-    toCamelCase,
-    noop,
-    toFiniteNumber,
-    findKey,
-    global: _global,
-    isContextDefined,
-    isSpecCompliantForm,
-    toJSONObject,
-    isAsyncFn,
-    isThenable,
-    setImmediate: _setImmediate,
-    asap,
-    isIterable,
-    isSafeIterable
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/parseHeaders.js
-  var ignoreDuplicateOf = utils_default.toObjectSet([
-    "age",
-    "authorization",
-    "content-length",
-    "content-type",
-    "etag",
-    "expires",
-    "from",
-    "host",
-    "if-modified-since",
-    "if-unmodified-since",
-    "last-modified",
-    "location",
-    "max-forwards",
-    "proxy-authorization",
-    "referer",
-    "retry-after",
-    "user-agent"
-  ]);
-  var parseHeaders_default = (rawHeaders) => {
-    const parsed = /* @__PURE__ */ Object.create(null);
-    let key;
-    let val;
-    let i;
-    rawHeaders && rawHeaders.split("\n").forEach(function parser(line) {
-      i = line.indexOf(":");
-      key = line.substring(0, i).trim().toLowerCase();
-      val = line.substring(i + 1).trim();
-      const hasKey = utils_default.hasOwnProp(parsed, key);
-      if (!key || hasKey && utils_default.hasOwnProp(ignoreDuplicateOf, key)) {
-        return;
-      }
-      if (key === "set-cookie") {
-        if (hasKey) {
-          parsed[key].push(val);
-        } else {
-          parsed[key] = [val];
-        }
-      } else {
-        parsed[key] = hasKey ? parsed[key] + ", " + val : val;
-      }
-    });
-    return parsed;
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/sanitizeHeaderValue.js
-  function trimSPorHTAB(str) {
-    let start = 0;
-    let end = str.length;
-    while (start < end) {
-      const code = str.charCodeAt(start);
-      if (code !== 9 && code !== 32) {
-        break;
-      }
-      start += 1;
-    }
-    while (end > start) {
-      const code = str.charCodeAt(end - 1);
-      if (code !== 9 && code !== 32) {
-        break;
-      }
-      end -= 1;
-    }
-    return start === 0 && end === str.length ? str : str.slice(start, end);
-  }
-  var INVALID_UNICODE_HEADER_VALUE_CHARS = new RegExp("[\\u0000-\\u0008\\u000a-\\u001f\\u007f]+", "g");
-  var INVALID_BYTE_STRING_HEADER_VALUE_CHARS = new RegExp("[^\\u0009\\u0020-\\u007e\\u0080-\\u00ff]+", "g");
-  function sanitizeValue(value, invalidChars) {
-    if (utils_default.isArray(value)) {
-      return value.map((item) => sanitizeValue(item, invalidChars));
-    }
-    return trimSPorHTAB(String(value).replace(invalidChars, ""));
-  }
-  var sanitizeHeaderValue = (value) => sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS);
-  var sanitizeByteStringHeaderValue = (value) => sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS);
-  function toByteStringHeaderObject(headers) {
-    const byteStringHeaders = /* @__PURE__ */ Object.create(null);
-    utils_default.forEach(headers.toJSON(), (value, header) => {
-      byteStringHeaders[header] = sanitizeByteStringHeaderValue(value);
-    });
-    return byteStringHeaders;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/AxiosHeaders.js
-  var $internals = /* @__PURE__ */ Symbol("internals");
-  function normalizeHeader(header) {
-    return header && String(header).trim().toLowerCase();
-  }
-  function normalizeValue(value) {
-    if (value === false || value == null) {
-      return value;
-    }
-    return utils_default.isArray(value) ? value.map(normalizeValue) : sanitizeHeaderValue(String(value));
-  }
-  function parseTokens(str) {
-    const tokens = /* @__PURE__ */ Object.create(null);
-    const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
-    let match;
-    while (match = tokensRE.exec(str)) {
-      tokens[match[1]] = match[2];
-    }
-    return tokens;
-  }
-  var parameterNameRE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
-  function trimOWS(value) {
-    let start = 0;
-    let end = value.length;
-    while (start < end) {
-      const code = value.charCodeAt(start);
-      if (code !== 9 && code !== 32) {
-        break;
-      }
-      start += 1;
-    }
-    while (end > start) {
-      const code = value.charCodeAt(end - 1);
-      if (code !== 9 && code !== 32) {
-        break;
-      }
-      end -= 1;
-    }
-    return start === 0 && end === value.length ? value : value.slice(start, end);
-  }
-  function decodeQuotedString(value) {
-    const last3 = value.length - 1;
-    if (last3 < 1 || value.charCodeAt(0) !== 34 || value.charCodeAt(last3) !== 34) {
-      return value;
-    }
-    let decoded = "";
-    for (let i = 1; i < last3; i++) {
-      const code = value.charCodeAt(i);
-      if (code === 34) {
-        return value;
-      }
-      if (code === 92) {
-        i += 1;
-        if (i >= last3) {
-          return value;
-        }
-      }
-      decoded += value[i];
-    }
-    return decoded;
-  }
-  function parseParameters(value) {
-    const parameters = /* @__PURE__ */ Object.create(null);
-    const str = String(value);
-    let start = 0;
-    let quoted = false;
-    let escaped = false;
-    function parseParameter(end) {
-      const part = trimOWS(str.slice(start, end));
-      const equals = part.indexOf("=");
-      if (equals < 1) {
-        return;
-      }
-      const name = trimOWS(part.slice(0, equals));
-      if (!parameterNameRE.test(name)) {
-        return;
-      }
-      const normalizedName = name.toLowerCase();
-      if (normalizedName === "__proto__" || normalizedName === "constructor" || normalizedName === "prototype") {
-        return;
-      }
-      const parameterValue = trimOWS(part.slice(equals + 1));
-      parameters[normalizedName] = decodeQuotedString(parameterValue);
-    }
-    for (let i = 0; i < str.length; i++) {
-      const code = str.charCodeAt(i);
-      if (quoted) {
-        if (escaped) {
-          escaped = false;
-        } else if (code === 92) {
-          escaped = true;
-        } else if (code === 34) {
-          quoted = false;
-        }
-      } else if (code === 34) {
-        quoted = true;
-      } else if (code === 44 || code === 59) {
-        parseParameter(i);
-        start = i + 1;
-      }
-    }
-    parseParameter(str.length);
-    return parameters;
-  }
-  var isValidHeaderName = (str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
-  var PROTO_HEADER_SLOT = "__Proto__";
-  var headerSlot = (name) => name === "__proto__" ? PROTO_HEADER_SLOT : name;
-  function matchHeaderValue(context, value, header, filter2, isHeaderNameFilter) {
-    if (utils_default.isFunction(filter2)) {
-      return filter2.call(context, value, header);
-    }
-    if (isHeaderNameFilter) {
-      value = header;
-    }
-    if (!utils_default.isString(value)) return;
-    if (utils_default.isString(filter2)) {
-      return value.indexOf(filter2) !== -1;
-    }
-    if (utils_default.isRegExp(filter2)) {
-      return filter2.test(value);
-    }
-  }
-  function formatHeader(header) {
-    return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str) => {
-      return char.toUpperCase() + str;
-    });
-  }
-  function buildAccessors(obj, header) {
-    const accessorName = utils_default.toCamelCase(" " + header);
-    ["get", "set", "has"].forEach((methodName) => {
-      Object.defineProperty(obj, methodName + accessorName, {
-        // Null-proto descriptor so a polluted Object.prototype.get cannot turn
-        // this data descriptor into an accessor descriptor on the way in.
-        __proto__: null,
-        value: function(arg1, arg2, arg3) {
-          return this[methodName].call(this, header, arg1, arg2, arg3);
-        },
-        configurable: true
-      });
-    });
-  }
-  var AxiosHeaders = class {
-    constructor(headers) {
-      headers && this.set(headers);
-    }
-    set(header, valueOrRewrite, rewrite) {
-      const self2 = this;
-      function setHeader(_value, _header, _rewrite) {
-        const lHeader = normalizeHeader(_header);
-        if (!lHeader) {
-          return;
-        }
-        const key = utils_default.findKey(self2, lHeader);
-        if (!key || self2[key] === void 0 || _rewrite === true || _rewrite === void 0 && self2[key] !== false) {
-          self2[headerSlot(key || _header)] = normalizeValue(_value);
-        }
-      }
-      const setHeaders = (headers, _rewrite) => utils_default.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
-      if (utils_default.isPlainObject(header) || header instanceof this.constructor) {
-        setHeaders(header, valueOrRewrite);
-      } else if (utils_default.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
-        setHeaders(parseHeaders_default(header), valueOrRewrite);
-      } else if (utils_default.isObject(header) && utils_default.isSafeIterable(header)) {
-        let obj = /* @__PURE__ */ Object.create(null), dest, key;
-        for (const entry of header) {
-          if (!utils_default.isArray(entry)) {
-            throw new TypeError("Object iterator must return a key-value pair");
-          }
-          key = entry[0];
-          if (utils_default.hasOwnProp(obj, key)) {
-            dest = obj[key];
-            obj[key] = utils_default.isArray(dest) ? [...dest, entry[1]] : [dest, entry[1]];
-          } else {
-            obj[key] = entry[1];
-          }
-        }
-        setHeaders(obj, valueOrRewrite);
-      } else {
-        header != null && setHeader(valueOrRewrite, header, rewrite);
-      }
-      return this;
-    }
-    get(header, parser) {
-      header = normalizeHeader(header);
-      if (header) {
-        const key = utils_default.findKey(this, header);
-        if (key) {
-          const value = this[key];
-          if (!parser) {
-            return value;
-          }
-          if (parser === true) {
-            return parseTokens(value);
-          }
-          if (utils_default.isFunction(parser)) {
-            return parser.call(this, value, key);
-          }
-          if (utils_default.isRegExp(parser)) {
-            return parser.exec(value);
-          }
-          throw new TypeError("parser must be boolean|regexp|function");
-        }
-      }
-    }
-    has(header, matcher) {
-      header = normalizeHeader(header);
-      if (header) {
-        const key = utils_default.findKey(this, header);
-        return !!(key && this[key] !== void 0 && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
-      }
-      return false;
-    }
-    delete(header, matcher) {
-      const self2 = this;
-      let deleted = false;
-      function deleteHeader(_header) {
-        _header = normalizeHeader(_header);
-        if (_header) {
-          const key = utils_default.findKey(self2, _header);
-          if (key && (!matcher || matchHeaderValue(self2, self2[key], key, matcher))) {
-            delete self2[key];
-            deleted = true;
-          }
-        }
-      }
-      if (utils_default.isArray(header)) {
-        header.forEach(deleteHeader);
-      } else {
-        deleteHeader(header);
-      }
-      return deleted;
-    }
-    clear(matcher) {
-      const keys2 = Object.keys(this);
-      let i = keys2.length;
-      let deleted = false;
-      while (i--) {
-        const key = keys2[i];
-        if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
-          delete this[key];
-          deleted = true;
-        }
-      }
-      return deleted;
-    }
-    normalize(format) {
-      const self2 = this;
-      const headers = /* @__PURE__ */ Object.create(null);
-      utils_default.forEach(this, (value, header) => {
-        const key = utils_default.findKey(headers, header);
-        if (key) {
-          self2[key] = normalizeValue(value);
-          delete self2[header];
-          return;
-        }
-        const normalized = headerSlot(format ? formatHeader(header) : String(header).trim());
-        if (normalized !== header) {
-          delete self2[header];
-        }
-        self2[normalized] = normalizeValue(value);
-        headers[normalized] = true;
-      });
-      return this;
-    }
-    concat(...targets) {
-      return this.constructor.concat(this, ...targets);
-    }
-    toJSON(asStrings) {
-      const obj = /* @__PURE__ */ Object.create(null);
-      utils_default.forEach(this, (value, header) => {
-        value != null && value !== false && (obj[header] = asStrings && utils_default.isArray(value) ? value.join(", ") : value);
-      });
-      return obj;
-    }
-    [Symbol.iterator]() {
-      return Object.entries(this.toJSON())[Symbol.iterator]();
-    }
-    toString() {
-      return Object.entries(this.toJSON()).map(([header, value]) => header + ": " + value).join("\n");
-    }
-    getSetCookie() {
-      const value = this.get("set-cookie");
-      return utils_default.isArray(value) ? value : value == null || value === false ? [] : [value];
-    }
-    get [Symbol.toStringTag]() {
-      return "AxiosHeaders";
-    }
-    static from(thing) {
-      return thing instanceof this ? thing : new this(thing);
-    }
-    static parseParameters(value) {
-      return parseParameters(value);
-    }
-    static concat(first2, ...targets) {
-      const computed = new this(first2);
-      targets.forEach((target) => computed.set(target));
-      return computed;
-    }
-    static accessor(header) {
-      const internals = this[$internals] = this[$internals] = {
-        accessors: {}
-      };
-      const accessors = internals.accessors;
-      const prototype2 = this.prototype;
-      function defineAccessor(_header) {
-        const lHeader = normalizeHeader(_header);
-        if (!accessors[lHeader]) {
-          buildAccessors(prototype2, _header);
-          accessors[lHeader] = true;
-        }
-      }
-      utils_default.isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
-      return this;
-    }
-  };
-  AxiosHeaders.accessor([
-    "Content-Type",
-    "Content-Length",
-    "Content-Encoding",
-    "Accept",
-    "Accept-Encoding",
-    "User-Agent",
-    "Authorization"
-  ]);
-  utils_default.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
-    let mapped = key[0].toUpperCase() + key.slice(1);
-    return {
-      get: () => value,
-      set(headerValue) {
-        this[mapped] = headerValue;
-      }
-    };
-  });
-  utils_default.freezeMethods(AxiosHeaders);
-  var AxiosHeaders_default = AxiosHeaders;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/AxiosError.js
-  var REDACTED = "[REDACTED ****]";
-  function hasOwnOrPrototypeToJSON(source) {
-    if (utils_default.hasOwnProp(source, "toJSON")) {
-      return true;
-    }
-    let prototype2 = Object.getPrototypeOf(source);
-    while (prototype2 && prototype2 !== Object.prototype) {
-      if (utils_default.hasOwnProp(prototype2, "toJSON")) {
-        return true;
-      }
-      prototype2 = Object.getPrototypeOf(prototype2);
-    }
-    return false;
-  }
-  function redactConfig(config, redactKeys) {
-    const lowerKeys = new Set(redactKeys.map((k) => String(k).toLowerCase()));
-    const seen = [];
-    const visit = (source) => {
-      if (source === null || typeof source !== "object") return source;
-      if (utils_default.isBuffer(source)) return source;
-      if (seen.indexOf(source) !== -1) return void 0;
-      if (source instanceof AxiosHeaders_default) {
-        source = source.toJSON();
-      }
-      seen.push(source);
-      let result;
-      if (utils_default.isArray(source)) {
-        result = [];
-        source.forEach((v, i) => {
-          const reducedValue = visit(v);
-          if (!utils_default.isUndefined(reducedValue)) {
-            result[i] = reducedValue;
-          }
-        });
-      } else {
-        if (!utils_default.isPlainObject(source) && hasOwnOrPrototypeToJSON(source)) {
-          seen.pop();
-          return source;
-        }
-        result = /* @__PURE__ */ Object.create(null);
-        for (const [key, value] of Object.entries(source)) {
-          const reducedValue = lowerKeys.has(key.toLowerCase()) ? REDACTED : visit(value);
-          if (!utils_default.isUndefined(reducedValue)) {
-            result[key] = reducedValue;
-          }
-        }
-      }
-      seen.pop();
-      return result;
-    };
-    return visit(config);
-  }
-  function stringifySafely(value) {
-    try {
-      return String(value);
-    } catch (err) {
-      return "";
-    }
-  }
-  function aggregateErrorMessage(error) {
-    const message = error.errors.map((entry) => {
-      try {
-        return entry && entry.message ? stringifySafely(entry.message) : stringifySafely(entry);
-      } catch (err) {
-        return "";
-      }
-    }).filter(Boolean).join("; ");
-    return message || error.name || "AggregateError";
-  }
-  var CAUSED_BY_SEPARATOR = "\nCaused by: ";
-  var $causeStack = /* @__PURE__ */ Symbol("causeStack");
-  function getCauseStackIndex(error, stack) {
-    const causeStack = utils_default.hasOwnProp(error, $causeStack) && error[$causeStack];
-    return causeStack && stack.endsWith(causeStack) ? stack.length - causeStack.length : -1;
-  }
-  function appendCauseStack(target, source) {
-    try {
-      const sourceStack = source && source.stack;
-      if (typeof sourceStack !== "string" || !sourceStack) {
-        return;
-      }
-      const targetStack = target.stack;
-      if (typeof targetStack !== "string" || !targetStack) {
-        return;
-      }
-      const causeStack = CAUSED_BY_SEPARATOR + sourceStack;
-      target.stack = targetStack + causeStack;
-      Object.defineProperty(target, $causeStack, { __proto__: null, value: causeStack });
-    } catch (e) {
-    }
-  }
-  var AxiosError = class _AxiosError extends Error {
-    static from(error, code, config, request, response, customProps) {
-      let message = error.message;
-      if (!message && utils_default.isArray(error.errors) && error.errors.length) {
-        message = aggregateErrorMessage(error);
-      }
-      const axiosError = new _AxiosError(message, code || error.code, config, request, response);
-      Object.defineProperty(axiosError, "cause", {
-        __proto__: null,
-        value: error,
-        writable: true,
-        enumerable: false,
-        configurable: true
-      });
-      axiosError.name = error.name;
-      appendCauseStack(axiosError, error);
-      if (error.status != null && axiosError.status == null) {
-        axiosError.status = error.status;
-      }
-      customProps && Object.assign(axiosError, customProps);
-      return axiosError;
-    }
-    /**
-     * Create an Error with the specified message, config, error code, request and response.
-     *
-     * @param {string} message The error message.
-     * @param {string} [code] The error code (for example, 'ECONNABORTED').
-     * @param {Object} [config] The config.
-     * @param {Object} [request] The request.
-     * @param {Object} [response] The response.
-     *
-     * @returns {Error} The created error.
-     */
-    constructor(message, code, config, request, response) {
-      super(message);
-      Object.defineProperty(this, "message", {
-        // Null-proto descriptor so a polluted Object.prototype.get cannot turn
-        // this data descriptor into an accessor descriptor on the way in.
-        __proto__: null,
-        value: message,
-        enumerable: true,
-        writable: true,
-        configurable: true
-      });
-      this.name = "AxiosError";
-      this.isAxiosError = true;
-      code && (this.code = code);
-      config && (this.config = config);
-      request && (this.request = request);
-      if (response) {
-        this.response = response;
-        this.status = response.status;
-      }
-    }
-    toJSON() {
-      const config = this.config;
-      const redactKeys = config && utils_default.hasOwnProp(config, "redact") ? config.redact : void 0;
-      const serializedConfig = utils_default.isArray(redactKeys) && redactKeys.length > 0 ? redactConfig(config, redactKeys) : utils_default.toJSONObject(config);
-      return {
-        // Standard
-        message: this.message,
-        name: this.name,
-        // Microsoft
-        description: this.description,
-        number: this.number,
-        // Mozilla
-        fileName: this.fileName,
-        lineNumber: this.lineNumber,
-        columnNumber: this.columnNumber,
-        stack: this.stack,
-        // Axios
-        config: serializedConfig,
-        code: this.code,
-        status: this.status
-      };
-    }
-  };
-  AxiosError.ERR_BAD_OPTION_VALUE = "ERR_BAD_OPTION_VALUE";
-  AxiosError.ERR_BAD_OPTION = "ERR_BAD_OPTION";
-  AxiosError.ECONNABORTED = "ECONNABORTED";
-  AxiosError.ETIMEDOUT = "ETIMEDOUT";
-  AxiosError.ECONNREFUSED = "ECONNREFUSED";
-  AxiosError.ERR_NETWORK = "ERR_NETWORK";
-  AxiosError.ERR_FR_TOO_MANY_REDIRECTS = "ERR_FR_TOO_MANY_REDIRECTS";
-  AxiosError.ERR_DEPRECATED = "ERR_DEPRECATED";
-  AxiosError.ERR_BAD_RESPONSE = "ERR_BAD_RESPONSE";
-  AxiosError.ERR_BAD_REQUEST = "ERR_BAD_REQUEST";
-  AxiosError.ERR_CANCELED = "ERR_CANCELED";
-  AxiosError.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
-  AxiosError.ERR_INVALID_URL = "ERR_INVALID_URL";
-  AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED = "ERR_FORM_DATA_DEPTH_EXCEEDED";
-  var AxiosError_default = AxiosError;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/null.js
-  var null_default = null;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/toFormData.js
-  var DEFAULT_FORM_DATA_MAX_DEPTH = 100;
-  function isVisitable(thing) {
-    return utils_default.isPlainObject(thing) || utils_default.isArray(thing);
-  }
-  function removeBrackets(key) {
-    return utils_default.endsWith(key, "[]") ? key.slice(0, -2) : key;
-  }
-  function renderKey(path, key, dots) {
-    if (!path) return key;
-    return path.concat(key).map(function each(token, i) {
-      token = removeBrackets(token);
-      return !dots && i ? "[" + token + "]" : token;
-    }).join(dots ? "." : "");
-  }
-  function isFlatArray(arr) {
-    return utils_default.isArray(arr) && !arr.some(isVisitable);
-  }
-  var predicates = utils_default.toFlatObject(utils_default, {}, null, function filter(prop) {
-    return /^is[A-Z]/.test(prop);
-  });
-  function toFormData(obj, formData, options) {
-    if (!utils_default.isObject(obj)) {
-      throw new TypeError("target must be an object");
-    }
-    formData = formData || new (null_default || FormData)();
-    const option = (name, fallback) => {
-      const value = utils_default.getSafeProp(options, name);
-      return utils_default.isUndefined(value) ? fallback : value;
-    };
-    const metaTokens = option("metaTokens", true);
-    const visitor = option("visitor") || defaultVisitor;
-    const dots = option("dots", false);
-    const indexes = option("indexes", false);
-    const _Blob = option("Blob") || typeof Blob !== "undefined" && Blob;
-    const maxDepth = option("maxDepth", DEFAULT_FORM_DATA_MAX_DEPTH);
-    const useBlob = _Blob && utils_default.isSpecCompliantForm(formData);
-    const stack = [];
-    if (!utils_default.isFunction(visitor)) {
-      throw new TypeError("visitor must be a function");
-    }
-    function convertValue(value) {
-      if (value === null) return "";
-      if (utils_default.isDate(value)) {
-        return value.toISOString();
-      }
-      if (utils_default.isBoolean(value)) {
-        return value.toString();
-      }
-      if (!useBlob && utils_default.isBlob(value)) {
-        throw new AxiosError_default("Blob is not supported. Use a Buffer instead.");
-      }
-      if (utils_default.isArrayBuffer(value) || utils_default.isTypedArray(value)) {
-        if (useBlob && typeof _Blob === "function") {
-          return new _Blob([value]);
-        }
-        if (null_default && null_default.isBufferAvailable()) {
-          return null_default.from(value);
-        }
-        throw new AxiosError_default(
-          "Blob is not supported. Use a Buffer instead.",
-          AxiosError_default.ERR_NOT_SUPPORT
-        );
-      }
-      return value;
-    }
-    function throwIfMaxDepthExceeded(depth) {
-      if (depth > maxDepth) {
-        throw new AxiosError_default(
-          "Object is too deeply nested (" + depth + " levels). Max depth: " + maxDepth,
-          AxiosError_default.ERR_FORM_DATA_DEPTH_EXCEEDED
-        );
-      }
-    }
-    function stringifyWithDepthLimit(value, depth) {
-      if (maxDepth === Infinity) {
-        return JSON.stringify(value);
-      }
-      const ancestors = [];
-      return JSON.stringify(value, function limitDepth(_key, currentValue) {
-        if (!utils_default.isObject(currentValue)) {
-          return currentValue;
-        }
-        while (ancestors.length && ancestors[ancestors.length - 1] !== this) {
-          ancestors.pop();
-        }
-        ancestors.push(currentValue);
-        throwIfMaxDepthExceeded(depth + ancestors.length - 1);
-        return currentValue;
-      });
-    }
-    function defaultVisitor(value, key, path) {
-      let arr = value;
-      if (utils_default.isReactNative(formData) && utils_default.isReactNativeBlob(value)) {
-        formData.append(renderKey(path, key, dots), convertValue(value));
-        return false;
-      }
-      if (value && !path && typeof value === "object") {
-        if (utils_default.endsWith(key, "{}")) {
-          key = metaTokens ? key : key.slice(0, -2);
-          value = stringifyWithDepthLimit(value, 1);
-        } else if (utils_default.isArray(value) && isFlatArray(value) || (utils_default.isFileList(value) || utils_default.endsWith(key, "[]")) && (arr = utils_default.toArray(value))) {
-          key = removeBrackets(key);
-          arr.forEach(function each(el, index) {
-            !(utils_default.isUndefined(el) || el === null) && formData.append(
-              // eslint-disable-next-line no-nested-ternary
-              indexes === true ? renderKey([key], index, dots) : indexes === null ? key : key + "[]",
-              convertValue(el)
-            );
-          });
-          return false;
-        }
-      }
-      if (isVisitable(value)) {
-        return true;
-      }
-      formData.append(renderKey(path, key, dots), convertValue(value));
-      return false;
-    }
-    const exposedHelpers = Object.assign(predicates, {
-      defaultVisitor,
-      convertValue,
-      isVisitable
-    });
-    function build2(value, path, depth = 0) {
-      if (utils_default.isUndefined(value)) return;
-      throwIfMaxDepthExceeded(depth);
-      if (stack.indexOf(value) !== -1) {
-        throw new Error("Circular reference detected in " + path.join("."));
-      }
-      stack.push(value);
-      utils_default.forEach(value, function each(el, key) {
-        const result = !(utils_default.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default.isString(key) ? key.trim() : key, path, exposedHelpers);
-        if (result === true) {
-          build2(el, path ? path.concat(key) : [key], depth + 1);
-        }
-      });
-      stack.pop();
-    }
-    if (!utils_default.isObject(obj)) {
-      throw new TypeError("data must be an object");
-    }
-    build2(obj);
-    return formData;
-  }
-  var toFormData_default = toFormData;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/AxiosURLSearchParams.js
-  function encode(str) {
-    const charMap = {
-      "!": "%21",
-      "'": "%27",
-      "(": "%28",
-      ")": "%29",
-      "~": "%7E",
-      "%20": "+"
-    };
-    return encodeURIComponent(str).replace(/[!'()~]|%20/g, function replacer(match) {
-      return charMap[match];
-    });
-  }
-  function AxiosURLSearchParams(params, options) {
-    this._pairs = [];
-    params && toFormData_default(params, this, options);
-  }
-  var prototype = AxiosURLSearchParams.prototype;
-  prototype.append = function append(name, value) {
-    this._pairs.push([name, value]);
-  };
-  prototype.toString = function toString2(encoder) {
-    const _encode = encoder ? (value) => encoder.call(this, value, encode) : encode;
-    return this._pairs.map(function each(pair) {
-      return _encode(pair[0]) + "=" + _encode(pair[1]);
-    }, "").join("&");
-  };
-  var AxiosURLSearchParams_default = AxiosURLSearchParams;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/buildURL.js
-  function encode2(val) {
-    return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
-  }
-  function buildURL(url, params, options) {
-    if (!params) {
-      return url;
-    }
-    url = url || "";
-    const _options = utils_default.isFunction(options) ? {
-      serialize: options
-    } : options;
-    const _encode = utils_default.getSafeProp(_options, "encode") || encode2;
-    const serializeFn = utils_default.getSafeProp(_options, "serialize");
-    let serializedParams;
-    if (serializeFn) {
-      serializedParams = serializeFn(params, _options);
-    } else {
-      serializedParams = utils_default.isURLSearchParams(params) ? params.toString() : new AxiosURLSearchParams_default(params, _options).toString(_encode);
-    }
-    if (serializedParams) {
-      const hashmarkIndex = url.indexOf("#");
-      if (hashmarkIndex !== -1) {
-        url = url.slice(0, hashmarkIndex);
-      }
-      url += (url.indexOf("?") === -1 ? "?" : "&") + serializedParams;
-    }
-    return url;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/InterceptorManager.js
-  var $internals2 = /* @__PURE__ */ Symbol("internals");
-  function countHandlers(handlers) {
-    return handlers ? handlers.length : 0;
-  }
-  function trimHandlers(handlers) {
-    if (!handlers) {
-      return;
-    }
-    while (handlers.length && handlers[handlers.length - 1] === null) {
-      handlers.pop();
-    }
-  }
-  function normalizeHandlerId(id) {
-    if (typeof id === "string" && id !== "" && String(Number(id)) === id) {
-      return Number(id);
-    }
-    return id;
-  }
-  function syncHandlerEntries(manager, internals) {
-    const handlers = manager.handlers;
-    const length = countHandlers(handlers);
-    if (handlers !== internals.handlersRef) {
-      internals.handlersRef = handlers;
-      internals.handlerEntries.clear();
-    } else if (length !== internals.handlersLength) {
-      if (!length) {
-        internals.handlerEntries.clear();
-      } else {
-        internals.handlerEntries.forEach(function removeStaleEntry(entry, id) {
-          if (handlers[entry.index] !== entry.handler) {
-            internals.handlerEntries.delete(id);
-          }
-        });
-      }
-    }
-    internals.handlersLength = length;
-  }
-  var InterceptorManager = class {
-    constructor() {
-      this.handlers = [];
-      this[$internals2] = {
-        handlersRef: this.handlers,
-        handlersLength: this.handlers.length,
-        handlerEntries: /* @__PURE__ */ new Map(),
-        iterationDepth: 0,
-        nextId: 0
-      };
-    }
-    /**
-     * Add a new interceptor to the stack
-     *
-     * @param {Function} fulfilled The function to handle `then` for a `Promise`
-     * @param {Function} rejected The function to handle `reject` for a `Promise`
-     * @param {Object} options The options for the interceptor, synchronous and runWhen
-     *
-     * @return {Number} An ID used to remove interceptor later
-     */
-    use(fulfilled, rejected, options) {
-      const handler = {
-        fulfilled,
-        rejected,
-        // Options from a class or template object are read as usual; a value
-        // only inherited from Object.prototype is ignored.
-        synchronous: options && utils_default.hasOwnInPrototypeChain(options, "synchronous") ? options.synchronous : false,
-        runWhen: options && utils_default.hasOwnInPrototypeChain(options, "runWhen") ? options.runWhen : null
-      };
-      const internals = this[$internals2];
-      if (this.handlers == null) {
-        this.handlers = [];
-      }
-      syncHandlerEntries(this, internals);
-      const id = internals.nextId++;
-      this.handlers.push(handler);
-      internals.handlerEntries.set(id, {
-        handler,
-        index: this.handlers.length - 1
-      });
-      internals.handlersLength = this.handlers.length;
-      return id;
-    }
-    /**
-     * Remove an interceptor from the stack
-     *
-     * @param {Number} id The ID that was returned by `use`
-     *
-     * @returns {void}
-     */
-    eject(id) {
-      const internals = this[$internals2];
-      syncHandlerEntries(this, internals);
-      const handlerId = normalizeHandlerId(id);
-      const entry = internals.handlerEntries.get(handlerId);
-      if (entry) {
-        internals.handlerEntries.delete(handlerId);
-        if (this.handlers[entry.index] !== entry.handler) {
-          return;
-        }
-        this.handlers[entry.index] = null;
-        if (!internals.iterationDepth) {
-          trimHandlers(this.handlers);
-          internals.handlersLength = this.handlers.length;
-        }
-      }
-    }
-    /**
-     * Clear all interceptors from the stack
-     *
-     * @returns {void}
-     */
-    clear() {
-      if (this.handlers) {
-        this.handlers = [];
-        syncHandlerEntries(this, this[$internals2]);
-      }
-    }
-    /**
-     * Iterate over all the registered interceptors
-     *
-     * This method is particularly useful for skipping over any
-     * interceptors that may have become `null` calling `eject`.
-     *
-     * @param {Function} fn The function to call for each interceptor
-     *
-     * @returns {void}
-     */
-    forEach(fn2) {
-      const internals = this[$internals2];
-      syncHandlerEntries(this, internals);
-      internals.iterationDepth++;
-      try {
-        utils_default.forEach(this.handlers, function forEachHandler(h) {
-          if (h !== null) {
-            fn2(h);
-          }
-        });
-      } finally {
-        if (!--internals.iterationDepth) {
-          syncHandlerEntries(this, internals);
-          trimHandlers(this.handlers);
-          internals.handlersLength = countHandlers(this.handlers);
-        }
-      }
-    }
-  };
-  var InterceptorManager_default = InterceptorManager;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/defaults/transitional.js
-  var transitional_default = {
-    silentJSONParsing: true,
-    forcedJSONParsing: true,
-    clarifyTimeoutError: false,
-    legacyInterceptorReqResOrdering: true,
-    advertiseZstdAcceptEncoding: false,
-    validateStatusUndefinedResolves: true,
-    encodeBasicAuthUsername: false
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/browser/classes/URLSearchParams.js
-  var URLSearchParams_default = typeof URLSearchParams !== "undefined" ? URLSearchParams : AxiosURLSearchParams_default;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/browser/classes/FormData.js
-  var FormData_default = typeof FormData !== "undefined" ? FormData : null;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/browser/classes/Blob.js
-  var Blob_default = typeof Blob !== "undefined" ? Blob : null;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/browser/index.js
-  var browser_default = {
-    isBrowser: true,
-    classes: {
-      URLSearchParams: URLSearchParams_default,
-      FormData: FormData_default,
-      Blob: Blob_default
-    },
-    protocols: ["http", "https", "file", "blob", "url", "data"]
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/common/utils.js
-  var utils_exports = {};
-  __export(utils_exports, {
-    hasBrowserEnv: () => hasBrowserEnv,
-    hasStandardBrowserEnv: () => hasStandardBrowserEnv,
-    hasStandardBrowserWebWorkerEnv: () => hasStandardBrowserWebWorkerEnv,
-    navigator: () => _navigator,
-    origin: () => origin
-  });
-  var hasBrowserEnv = typeof window !== "undefined" && typeof document !== "undefined";
-  var _navigator = typeof navigator === "object" && navigator || void 0;
-  var hasStandardBrowserEnv = hasBrowserEnv && (!_navigator || ["ReactNative", "NativeScript", "NS"].indexOf(_navigator.product) < 0);
-  var hasStandardBrowserWebWorkerEnv = (() => {
-    return typeof WorkerGlobalScope !== "undefined" && // eslint-disable-next-line no-undef
-    self instanceof WorkerGlobalScope && typeof self.importScripts === "function";
-  })();
-  var origin = hasBrowserEnv && window.location.href || "http://localhost";
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/platform/index.js
-  var platform_default = {
-    ...utils_exports,
-    ...browser_default
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/toURLEncodedForm.js
-  function toURLEncodedForm(data, options) {
-    return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
-      visitor: function(value, key, path, helpers) {
-        if (platform_default.isNode && utils_default.isBuffer(value)) {
-          this.append(key, value.toString("base64"));
-          return false;
-        }
-        return helpers.defaultVisitor.apply(this, arguments);
-      },
-      ...options
-    });
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/formDataToJSON.js
-  var MAX_DEPTH = DEFAULT_FORM_DATA_MAX_DEPTH;
-  function throwIfDepthExceeded(index) {
-    if (index > MAX_DEPTH) {
-      throw new AxiosError_default(
-        "FormData field is too deeply nested (" + index + " levels). Max depth: " + MAX_DEPTH,
-        AxiosError_default.ERR_FORM_DATA_DEPTH_EXCEEDED
-      );
-    }
-  }
-  function parsePropPath(name) {
-    const path = [];
-    const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
-    let match;
-    while ((match = pattern.exec(name)) !== null) {
-      throwIfDepthExceeded(path.length);
-      path.push(match[0] === "[]" ? "" : match[1] || match[0]);
-    }
-    return path;
-  }
-  function arrayToObject(arr) {
-    const obj = {};
-    const keys2 = Object.keys(arr);
-    let i;
-    const len = keys2.length;
-    let key;
-    for (i = 0; i < len; i++) {
-      key = keys2[i];
-      obj[key] = arr[key];
-    }
-    return obj;
-  }
-  function normalizeArray(value) {
-    if (!utils_default.isArray(value)) return value;
-    const keys2 = Object.keys(value);
-    return keys2.length !== value.length || keys2.some((key, index) => key !== String(index)) ? arrayToObject(value) : value;
-  }
-  function normalizeArrays(obj) {
-    const pending = [obj];
-    while (pending.length) {
-      const target = pending.pop();
-      Object.keys(target).forEach((key) => {
-        const value = target[key] = normalizeArray(target[key]);
-        if (utils_default.isArray(value) || utils_default.isPlainObject(value)) {
-          pending.push(value);
-        }
-      });
-    }
-    return obj;
-  }
-  function formDataToJSON(formData) {
-    function buildPath(path, value, target, index) {
-      throwIfDepthExceeded(index);
-      let name = path[index++];
-      if (name === "__proto__") return true;
-      const isNumericKey = Number.isFinite(+name);
-      const isLast = index >= path.length;
-      name = !name && utils_default.isArray(target) ? target.length : name;
-      if (isLast) {
-        if (utils_default.hasOwnProp(target, name)) {
-          target[name] = normalizeArray(target[name]);
-          target[name] = utils_default.isArray(target[name]) ? target[name].concat(value) : [target[name], value];
-        } else {
-          target[name] = value;
-        }
-        return !isNumericKey;
-      }
-      if (!utils_default.hasOwnProp(target, name) || !utils_default.isObject(target[name])) {
-        target[name] = [];
-      }
-      const result = buildPath(path, value, target[name], index);
-      if (result && utils_default.isArray(target[name])) {
-        target[name] = arrayToObject(target[name]);
-      }
-      return !isNumericKey;
-    }
-    if (utils_default.isFormData(formData) && utils_default.isFunction(formData.entries)) {
-      const obj = {};
-      utils_default.forEachEntry(formData, (name, value) => {
-        buildPath(parsePropPath(name), value, obj, 0);
-      });
-      return normalizeArrays(obj);
-    }
-    return null;
-  }
-  var formDataToJSON_default = formDataToJSON;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/methodList.js
-  var methodList = Object.freeze([
-    "get",
-    "delete",
-    "head",
-    "options",
-    "post",
-    "put",
-    "patch",
-    "purge",
-    "link",
-    "unlink",
-    "query"
-  ]);
-  var methodList_default = methodList;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/defaults/index.js
-  var own = (obj, key) => obj != null && utils_default.hasOwnProp(obj, key) ? obj[key] : void 0;
-  function stringifySafely2(rawValue, parser, encoder) {
-    if (utils_default.isString(rawValue)) {
-      try {
-        (parser || JSON.parse)(rawValue);
-        return utils_default.trim(rawValue);
-      } catch (e) {
-        if (e.name !== "SyntaxError") {
-          throw e;
-        }
-      }
-    }
-    return (encoder || JSON.stringify)(rawValue);
-  }
-  var defaults = {
-    transitional: transitional_default,
-    adapter: ["xhr", "http", "fetch"],
-    transformRequest: [
-      function transformRequest(data, headers) {
-        const contentType = headers.getContentType() || "";
-        const hasJSONContentType = contentType.indexOf("application/json") > -1;
-        const isObjectPayload = utils_default.isObject(data);
-        if (isObjectPayload && utils_default.isHTMLForm(data)) {
-          data = new FormData(data);
-        }
-        const isFormData2 = utils_default.isFormData(data);
-        if (isFormData2) {
-          return hasJSONContentType ? JSON.stringify(formDataToJSON_default(data)) : data;
-        }
-        if (utils_default.isArrayBuffer(data) || utils_default.isBuffer(data) || utils_default.isStream(data) || utils_default.isFile(data) || utils_default.isBlob(data) || utils_default.isReadableStream(data)) {
-          return data;
-        }
-        if (utils_default.isArrayBufferView(data)) {
-          return data.buffer;
-        }
-        if (utils_default.isURLSearchParams(data)) {
-          headers.setContentType("application/x-www-form-urlencoded;charset=utf-8", false);
-          return data.toString();
-        }
-        let isFileList2;
-        if (isObjectPayload) {
-          const formSerializer = own(this, "formSerializer");
-          if (contentType.indexOf("application/x-www-form-urlencoded") > -1) {
-            return toURLEncodedForm(data, formSerializer).toString();
-          }
-          if ((isFileList2 = utils_default.isFileList(data)) || contentType.indexOf("multipart/form-data") > -1) {
-            const env = own(this, "env");
-            const _FormData = env && env.FormData;
-            return toFormData_default(
-              isFileList2 ? { "files[]": data } : data,
-              _FormData && new _FormData(),
-              formSerializer
-            );
-          }
-        }
-        if (isObjectPayload || hasJSONContentType) {
-          headers.setContentType("application/json", false);
-          return stringifySafely2(data);
-        }
-        return data;
-      }
-    ],
-    transformResponse: [
-      function transformResponse(data) {
-        const transitional2 = own(this, "transitional") || defaults.transitional;
-        const forcedJSONParsing = transitional2 && transitional2.forcedJSONParsing;
-        const responseType = own(this, "responseType");
-        const JSONRequested = responseType === "json";
-        if (utils_default.isResponse(data) || utils_default.isReadableStream(data)) {
-          return data;
-        }
-        if (data && utils_default.isString(data) && (forcedJSONParsing && !responseType || JSONRequested)) {
-          const silentJSONParsing = transitional2 && transitional2.silentJSONParsing;
-          const strictJSONParsing = !silentJSONParsing && JSONRequested;
-          try {
-            return JSON.parse(data, own(this, "parseReviver"));
-          } catch (e) {
-            if (strictJSONParsing) {
-              if (e.name === "SyntaxError") {
-                throw AxiosError_default.from(e, AxiosError_default.ERR_BAD_RESPONSE, this, null, own(this, "response"));
-              }
-              throw e;
-            }
-          }
-        }
-        return data;
-      }
-    ],
-    /**
-     * A timeout in milliseconds to abort a request. If set to 0 (default) a
-     * timeout is not created.
-     */
-    timeout: 0,
-    xsrfCookieName: "XSRF-TOKEN",
-    xsrfHeaderName: "X-XSRF-TOKEN",
-    maxContentLength: -1,
-    maxBodyLength: -1,
-    env: {
-      FormData: platform_default.classes.FormData,
-      Blob: platform_default.classes.Blob
-    },
-    validateStatus: function validateStatus(status) {
-      return status >= 200 && status < 300;
-    },
-    headers: {
-      common: {
-        Accept: "application/json, text/plain, */*",
-        "Content-Type": void 0
-      }
-    }
-  };
-  utils_default.forEach(methodList_default, (method) => {
-    defaults.headers[method] = {};
-  });
-  var defaults_default = defaults;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/transformData.js
-  function transformData(fns, response) {
-    const config = this || defaults_default;
-    const context = response || config;
-    const headers = AxiosHeaders_default.from(context.headers);
-    let data = context.data;
-    utils_default.forEach(fns, function transform(fn2) {
-      data = fn2.call(config, data, headers.normalize(), response ? response.status : void 0);
-    });
-    headers.normalize();
-    return data;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/cancel/isCancel.js
-  function isCancel(value) {
-    return !!(value && value.__CANCEL__);
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/cancel/CanceledError.js
-  var CanceledError = class extends AxiosError_default {
-    /**
-     * A `CanceledError` is an object that is thrown when an operation is canceled.
-     *
-     * @param {string=} message The message.
-     * @param {Object=} config The config.
-     * @param {Object=} request The request.
-     *
-     * @returns {CanceledError} The created error.
-     */
-    constructor(message, config, request) {
-      super(message == null ? "canceled" : message, AxiosError_default.ERR_CANCELED, config, request);
-      this.name = "CanceledError";
-      this.__CANCEL__ = true;
-    }
-  };
-  var CanceledError_default = CanceledError;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/settle.js
-  function settle(resolve, reject, response) {
-    const validateStatus2 = response.config.validateStatus;
-    if (!response.status || !validateStatus2 || validateStatus2(response.status)) {
-      resolve(response);
-    } else {
-      reject(new AxiosError_default(
-        "Request failed with status code " + response.status,
-        response.status >= 400 && response.status < 500 ? AxiosError_default.ERR_BAD_REQUEST : AxiosError_default.ERR_BAD_RESPONSE,
-        response.config,
-        response.request,
-        response
-      ));
-    }
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/normalizeURLForProtocolCheck.js
-  var urlParserControlCharacters = /[\t\n\r]/g;
-  function normalizeURLForProtocolCheck(url) {
-    if (typeof url !== "string") {
-      return url;
-    }
-    let start = 0;
-    while (start < url.length && url.charCodeAt(start) <= 32) {
-      start++;
-    }
-    return url.slice(start).replace(urlParserControlCharacters, "");
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/parseProtocol.js
-  function parseProtocol(url) {
-    const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
-    return match && match[1].toLowerCase() || "";
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/cookies.js
-  var decodeCookieValue = (value) => {
-    try {
-      return decodeURIComponent(value);
-    } catch (e) {
-      return value;
-    }
-  };
-  var cookies_default = platform_default.hasStandardBrowserEnv ? (
-    // Standard browser envs support document.cookie
-    {
-      write(name, value, expires, path, domain, secure, sameSite) {
-        if (typeof document === "undefined") return;
-        const cookie = [`${name}=${encodeURIComponent(value)}`];
-        if (utils_default.isNumber(expires)) {
-          cookie.push(`expires=${new Date(expires).toUTCString()}`);
-        }
-        if (utils_default.isString(path)) {
-          cookie.push(`path=${path}`);
-        }
-        if (utils_default.isString(domain)) {
-          cookie.push(`domain=${domain}`);
-        }
-        if (secure === true) {
-          cookie.push("secure");
-        }
-        if (utils_default.isString(sameSite)) {
-          cookie.push(`SameSite=${sameSite}`);
-        }
-        document.cookie = cookie.join("; ");
-      },
-      read(name) {
-        if (typeof document === "undefined") return null;
-        const cookieString = document.cookie;
-        if (!cookieString) return null;
-        const cookies = cookieString.split(";");
-        for (let i = 0; i < cookies.length; i++) {
-          const cookie = cookies[i].replace(/^\s+/, "");
-          const eq = cookie.indexOf("=");
-          if (eq !== -1 && cookie.slice(0, eq) === name) {
-            return decodeCookieValue(cookie.slice(eq + 1));
-          }
-        }
-        return null;
-      },
-      async readAsync(name) {
-        try {
-          const store = typeof window !== "undefined" && window.cookieStore;
-          if (store && utils_default.isFunction(store.get)) {
-            const cookie = await store.get(name);
-            return cookie ? decodeCookieValue(cookie.value) : null;
-          }
-        } catch (e) {
-        }
-        return this.read(name);
-      },
-      remove(name) {
-        this.write(name, "", Date.now() - 864e5, "/");
-      }
-    }
-  ) : (
-    // Non-standard browser env (web workers, react-native) lack needed support.
-    {
-      write() {
-      },
-      read() {
-        return null;
-      },
-      async readAsync() {
-        return null;
-      },
-      remove() {
-      }
-    }
-  );
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/speedometer.js
-  function speedometer(samplesCount, min) {
-    samplesCount = samplesCount || 10;
-    const bytes = new Array(samplesCount);
-    const timestamps = new Array(samplesCount);
-    let head = 0;
-    let tail = 0;
-    let firstSampleTS;
-    min = min !== void 0 ? min : 1e3;
-    return function push(chunkLength) {
-      const now = Date.now();
-      const startedAt = timestamps[tail];
-      if (!firstSampleTS) {
-        firstSampleTS = now;
-      }
-      bytes[head] = chunkLength;
-      timestamps[head] = now;
-      let i = tail;
-      let bytesCount = 0;
-      while (i !== head) {
-        bytesCount += bytes[i++];
-        i = i % samplesCount;
-      }
-      head = (head + 1) % samplesCount;
-      if (head === tail) {
-        tail = (tail + 1) % samplesCount;
-      }
-      if (now - firstSampleTS < min) {
-        return;
-      }
-      const passed = startedAt && now - startedAt;
-      return passed ? Math.round(bytesCount * 1e3 / passed) : void 0;
-    };
-  }
-  var speedometer_default = speedometer;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/throttle.js
-  function throttle(fn2, freq) {
-    let timestamp = 0;
-    let threshold = 1e3 / freq;
-    let lastArgs;
-    let timer;
-    const invoke = (args, now = Date.now()) => {
-      timestamp = now;
-      lastArgs = null;
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      fn2(...args);
-    };
-    const throttled = (...args) => {
-      const now = Date.now();
-      const passed = now - timestamp;
-      if (passed >= threshold) {
-        invoke(args, now);
-      } else {
-        lastArgs = args;
-        if (!timer) {
-          timer = setTimeout(() => {
-            timer = null;
-            invoke(lastArgs);
-          }, threshold - passed);
-        }
-      }
-    };
-    const flush = () => lastArgs && invoke(lastArgs);
-    const flushWith = (...args) => invoke(args);
-    return [throttled, flush, flushWith];
-  }
-  var throttle_default = throttle;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/progressEventReducer.js
-  var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
-    let bytesNotified = 0;
-    const _speedometer = speedometer_default(50, 250);
-    return throttle_default((e) => {
-      if (!e || !utils_default.isNumber(e.loaded)) {
-        return;
-      }
-      const rawLoaded = e.loaded;
-      const total = e.lengthComputable ? e.total : void 0;
-      const loaded = Math.max(0, total != null ? Math.min(rawLoaded, total) : rawLoaded);
-      const progressBytes = Math.max(0, loaded - bytesNotified);
-      const rate = _speedometer(progressBytes);
-      bytesNotified = Math.max(bytesNotified, loaded);
-      const data = {
-        loaded,
-        total,
-        progress: total ? loaded / total : void 0,
-        bytes: progressBytes,
-        rate: rate ? rate : void 0,
-        estimated: rate && total ? (total - loaded) / rate : void 0,
-        event: e,
-        lengthComputable: total != null,
-        [isDownloadStream ? "download" : "upload"]: true
-      };
-      listener(data);
-    }, freq);
-  };
-  var progressEventDecorator = (total, throttled) => {
-    const lengthComputable = total != null;
-    return [
-      (loaded) => throttled[0]({
-        lengthComputable,
-        total,
-        loaded
-      }),
-      throttled[1]
-    ];
-  };
-  var asyncDecorator = (fn2, scheduler = utils_default.asap) => (...args) => scheduler(() => fn2(...args));
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/isURLSameOrigin.js
-  var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2) => (url) => {
-    url = new URL(url, document.baseURI || platform_default.origin);
-    return origin2.protocol === url.protocol && origin2.host === url.host && origin2.port === url.port;
-  })(new URL(platform_default.origin)) : () => true;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/isAbsoluteURL.js
-  function isAbsoluteURL(url) {
-    if (typeof url !== "string") {
-      return false;
-    }
-    return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/combineURLs.js
-  function combineURLs(baseURL, relativeURL) {
-    if (!relativeURL) {
-      return baseURL;
-    }
-    let end = baseURL.length;
-    while (end > 0 && baseURL.charCodeAt(end - 1) === 47) {
-      end--;
-    }
-    if (end === 0) {
-      return "/" + relativeURL.replace(/^[/\\\t\n\r]+/, "");
-    }
-    return baseURL.slice(0, end) + "/" + relativeURL.replace(/^\/+/, "");
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/buildFullPath.js
-  var malformedHttpProtocol = /^https?:(?!\/\/)/i;
-  function redactFragment(fragment) {
-    if (!fragment) {
-      return fragment;
-    }
-    return fragment.replace(/(^|&)([^=&]*=)?[^&]+/g, (match, separator, parameterName = "") => {
-      return `${separator}${parameterName}${REDACTED}`;
-    });
-  }
-  function redactSensitiveURLParts(url) {
-    const redactedURL = url.replace(/^(https?:\/{0,2})[^/?#]*@/i, `$1${REDACTED}@`);
-    const fragmentIndex = redactedURL.indexOf("#");
-    const urlWithoutFragment = fragmentIndex === -1 ? redactedURL : redactedURL.slice(0, fragmentIndex);
-    const redactedURLWithoutFragment = urlWithoutFragment.replace(
-      /([?&][^=&#]*=)[^&#]*/g,
-      `$1${REDACTED}`
-    );
-    if (fragmentIndex === -1) {
-      return redactedURLWithoutFragment;
-    }
-    return `${redactedURLWithoutFragment}#${redactFragment(redactedURL.slice(fragmentIndex + 1))}`;
-  }
-  function assertValidHttpProtocolURL(url, config) {
-    if (typeof url === "string") {
-      const normalizedURL = normalizeURLForProtocolCheck(url);
-      if (malformedHttpProtocol.test(normalizedURL)) {
-        throw new AxiosError_default(
-          `Invalid URL ${JSON.stringify(redactSensitiveURLParts(normalizedURL))}: missing "//" after protocol`,
-          AxiosError_default.ERR_INVALID_URL,
-          config
-        );
-      }
-    }
-  }
-  function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
-    assertValidHttpProtocolURL(requestedURL, config);
-    let isRelativeUrl = !isAbsoluteURL(requestedURL);
-    if (baseURL && (isRelativeUrl || allowAbsoluteUrls === false)) {
-      assertValidHttpProtocolURL(baseURL, config);
-      return combineURLs(baseURL, requestedURL);
-    }
-    return requestedURL;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/assertParamsAcyclic.js
-  function assertParamsAcyclic(params) {
-    const pending = [{ value: params }];
-    const active = /* @__PURE__ */ new WeakSet();
-    const visited = /* @__PURE__ */ new WeakSet();
-    while (pending.length) {
-      const { value, done } = pending.pop();
-      if (!utils_default.isPlainObject(value) && !utils_default.isArray(value)) continue;
-      if (done) {
-        active.delete(value);
-        continue;
-      }
-      if (active.has(value)) {
-        throw new AxiosError_default(
-          "Circular reference detected in params",
-          AxiosError_default.ERR_BAD_OPTION_VALUE
-        );
-      }
-      if (visited.has(value)) continue;
-      visited.add(value);
-      active.add(value);
-      pending.push({ value, done: true });
-      const keys2 = Object.keys(value);
-      if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
-        Object.getOwnPropertySymbols(value).forEach((key) => {
-          const descriptor = Object.getOwnPropertyDescriptor(value, key);
-          if (descriptor && descriptor.enumerable) keys2.push(key);
-        });
-      }
-      keys2.forEach((key) => {
-        if (key === "__proto__" || key === "constructor" || key === "prototype") {
-          const descriptor = Object.getOwnPropertyDescriptor(value, key);
-          if (descriptor && utils_default.hasOwnProp(descriptor, "value")) {
-            pending.push({ value: descriptor.value });
-          }
-        } else {
-          pending.push({ value: value[key] });
-        }
-      });
-    }
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/mergeConfig.js
-  var headersToObject = (thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing;
-  var ownEnumerableKeys = (thing) => {
-    if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
-      return Object.keys(thing).concat(
-        Object.getOwnPropertySymbols(thing).filter((symbol) => {
-          const descriptor = Object.getOwnPropertyDescriptor(thing, symbol);
-          return descriptor && descriptor.enumerable;
-        })
-      );
-    }
-    return Object.keys(thing);
-  };
-  function mergeParams(a, b) {
-    const pending = [];
-    const copies = /* @__PURE__ */ new WeakMap();
-    const empty2 = {};
-    function copy(target, source) {
-      if (!utils_default.isPlainObject(source)) {
-        return utils_default.isArray(source) ? source.slice() : source;
-      }
-      const base = utils_default.isPlainObject(target) ? target : empty2;
-      let bases = copies.get(source);
-      if (!bases) {
-        bases = /* @__PURE__ */ new WeakMap();
-        copies.set(source, bases);
-      }
-      if (bases.has(base)) return bases.get(base);
-      const result2 = {};
-      bases.set(base, result2);
-      pending.push({ base, source, result: result2 });
-      return result2;
-    }
-    const result = utils_default.isUndefined(b) ? copy(void 0, a) : copy(a, b);
-    while (pending.length) {
-      const { base, source, result: target } = pending.pop();
-      const baseKeys = new Set(ownEnumerableKeys(base));
-      const sourceKeys = new Set(ownEnumerableKeys(source));
-      const keys2 = /* @__PURE__ */ new Set([...baseKeys, ...sourceKeys]);
-      keys2.forEach((key) => {
-        if (key === "__proto__" || key === "constructor" || key === "prototype") return;
-        const hasSource = sourceKeys.has(key);
-        const value = hasSource ? source[key] : void 0;
-        const previous = (!hasSource || utils_default.isPlainObject(value)) && baseKeys.has(key) ? base[key] : void 0;
-        target[key] = hasSource ? copy(previous, value) : copy(void 0, previous);
-      });
-    }
-    assertParamsAcyclic(result);
-    return result;
-  }
-  function getMergedValue(target, source, prop, caseless) {
-    if (utils_default.isPlainObject(target) && utils_default.isPlainObject(source)) {
-      return utils_default.merge.call({ caseless }, target, source);
-    } else if (utils_default.isPlainObject(source)) {
-      return utils_default.merge({}, source);
-    } else if (utils_default.isArray(source)) {
-      return source.slice();
-    }
-    return source;
-  }
-  function mergeDeepProperties(a, b, prop, caseless) {
-    if (!utils_default.isUndefined(b)) {
-      return getMergedValue(a, b, prop, caseless);
-    } else if (!utils_default.isUndefined(a)) {
-      return getMergedValue(void 0, a, prop, caseless);
-    }
-  }
-  function valueFromConfig2(a, b) {
-    if (!utils_default.isUndefined(b)) {
-      return getMergedValue(void 0, b);
-    }
-  }
-  function defaultToConfig2(a, b) {
-    if (!utils_default.isUndefined(b)) {
-      return getMergedValue(void 0, b);
-    } else if (!utils_default.isUndefined(a)) {
-      return getMergedValue(void 0, a);
-    }
-  }
-  function getMergedTransitionalOption(config1, config2, prop) {
-    const transitional2 = utils_default.hasOwnProp(config2, "transitional") ? config2.transitional : void 0;
-    if (!utils_default.isUndefined(transitional2)) {
-      if (utils_default.isPlainObject(transitional2)) {
-        if (utils_default.hasOwnProp(transitional2, prop)) {
-          return transitional2[prop];
-        }
-      } else {
-        return void 0;
-      }
-    }
-    const transitional1 = utils_default.hasOwnProp(config1, "transitional") ? config1.transitional : void 0;
-    if (utils_default.isPlainObject(transitional1) && utils_default.hasOwnProp(transitional1, prop)) {
-      return transitional1[prop];
-    }
-    return void 0;
-  }
-  function mergeDirectKeys(a, b, prop, config1, config2) {
-    if (utils_default.hasOwnProp(config2, prop)) {
-      return getMergedValue(a, b);
-    } else if (utils_default.hasOwnProp(config1, prop)) {
-      return getMergedValue(void 0, a);
-    }
-  }
-  function mergeHeaders(a, b, prop) {
-    return mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true);
-  }
-  var hasOwnPropertyDescriptor = Object.freeze({
-    __proto__: null,
-    value: Object.prototype.hasOwnProperty,
-    enumerable: false,
-    writable: true,
-    configurable: true
-  });
-  var mergeMap = {
-    url: valueFromConfig2,
-    method: valueFromConfig2,
-    data: valueFromConfig2,
-    baseURL: defaultToConfig2,
-    transformRequest: defaultToConfig2,
-    transformResponse: defaultToConfig2,
-    params: mergeParams,
-    paramsSerializer: defaultToConfig2,
-    timeout: defaultToConfig2,
-    timeoutErrorMessage: defaultToConfig2,
-    withCredentials: defaultToConfig2,
-    withXSRFToken: defaultToConfig2,
-    adapter: defaultToConfig2,
-    responseType: defaultToConfig2,
-    xsrfCookieName: defaultToConfig2,
-    xsrfHeaderName: defaultToConfig2,
-    onUploadProgress: defaultToConfig2,
-    onDownloadProgress: defaultToConfig2,
-    decompress: defaultToConfig2,
-    maxContentLength: defaultToConfig2,
-    maxBodyLength: defaultToConfig2,
-    beforeRedirect: defaultToConfig2,
-    transport: defaultToConfig2,
-    httpAgent: defaultToConfig2,
-    httpsAgent: defaultToConfig2,
-    cancelToken: defaultToConfig2,
-    socketPath: defaultToConfig2,
-    allowedSocketPaths: defaultToConfig2,
-    responseEncoding: defaultToConfig2,
-    validateStatus: mergeDirectKeys,
-    headers: mergeHeaders
-  };
-  function mergeConfig(config1, config2) {
-    config1 = config1 || {};
-    config2 = config2 || {};
-    const config = /* @__PURE__ */ Object.create(null);
-    Object.defineProperty(config, "hasOwnProperty", hasOwnPropertyDescriptor);
-    const keys2 = ownEnumerableKeys({ ...config1, ...config2 });
-    for (let i = 0, len = keys2.length; i < len; i++) {
-      const prop = keys2[i];
-      if (prop === "__proto__" || prop === "constructor" || prop === "prototype") continue;
-      const merge2 = utils_default.hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
-      const a = utils_default.hasOwnProp(config1, prop) ? config1[prop] : void 0;
-      const b = utils_default.hasOwnProp(config2, prop) ? config2[prop] : void 0;
-      const configValue = merge2 === mergeDirectKeys ? merge2(a, b, prop, config1, config2) : merge2(a, b, prop);
-      utils_default.isUndefined(configValue) && merge2 !== mergeDirectKeys || (config[prop] = configValue);
-    }
-    if (utils_default.hasOwnProp(config2, "validateStatus") && utils_default.isUndefined(config2.validateStatus) && getMergedTransitionalOption(config1, config2, "validateStatusUndefinedResolves") === false) {
-      if (utils_default.hasOwnProp(config1, "validateStatus")) {
-        config.validateStatus = getMergedValue(void 0, config1.validateStatus);
-      } else {
-        delete config.validateStatus;
-      }
-    }
-    return config;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/setFormDataHeaders.js
-  var FORM_DATA_CONTENT_HEADERS = ["content-type", "content-length"];
-  function setFormDataHeaders(headers, formHeaders, policy) {
-    if (policy !== "content-only") {
-      headers.set(formHeaders);
-      return;
-    }
-    Object.entries(formHeaders || {}).forEach(([key, val]) => {
-      if (FORM_DATA_CONTENT_HEADERS.includes(key.toLowerCase())) {
-        headers.set(key, val);
-      }
-    });
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/resolveConfig.js
-  var encodeUTF8 = (str) => encodeURIComponent(str).replace(
-    /%([0-9A-F]{2})/gi,
-    (_, hex) => String.fromCharCode(parseInt(hex, 16))
-  );
-  var readCookie = (name) => cookies_default.read(name);
-  function resolveConfig(config, readXsrfCookie = readCookie) {
-    const newConfig = mergeConfig({}, config);
-    const own2 = (key) => utils_default.hasOwnProp(newConfig, key) ? newConfig[key] : void 0;
-    const data = own2("data");
-    let withXSRFToken = own2("withXSRFToken");
-    const xsrfHeaderName = own2("xsrfHeaderName");
-    const xsrfCookieName = own2("xsrfCookieName");
-    let headers = own2("headers");
-    const auth = own2("auth");
-    const baseURL = own2("baseURL");
-    const allowAbsoluteUrls = own2("allowAbsoluteUrls");
-    const url = own2("url");
-    newConfig.headers = headers = AxiosHeaders_default.from(headers);
-    newConfig.url = buildURL(
-      buildFullPath(baseURL, url, allowAbsoluteUrls, newConfig),
-      own2("params"),
-      own2("paramsSerializer")
-    );
-    if (auth) {
-      const username = utils_default.getSafeProp(auth, "username") || "";
-      const password = utils_default.getSafeProp(auth, "password") || "";
-      const transitional2 = own2("transitional");
-      const encodeUsername = transitional2 && utils_default.hasOwnProp(transitional2, "encodeBasicAuthUsername") && transitional2.encodeBasicAuthUsername === true;
-      try {
-        headers.set(
-          "Authorization",
-          // Preserve legacy username bytes unless the caller opts in to UTF-8.
-          "Basic " + btoa(
-            (encodeUsername ? encodeUTF8(username) : username) + ":" + (password ? encodeUTF8(password) : "")
-          )
-        );
-      } catch (e) {
-        throw AxiosError_default.from(e, AxiosError_default.ERR_BAD_OPTION_VALUE, config);
-      }
-    }
-    if (utils_default.isFormData(data)) {
-      const getHeaders = utils_default.getSafeProp(data, "getHeaders");
-      if (platform_default.hasStandardBrowserEnv || platform_default.hasStandardBrowserWebWorkerEnv || utils_default.isReactNative(data)) {
-        headers.setContentType(void 0);
-      } else if (utils_default.isFunction(getHeaders)) {
-        setFormDataHeaders(headers, getHeaders.call(data), own2("formDataHeaderPolicy"));
-      }
-    }
-    if (platform_default.hasStandardBrowserEnv) {
-      if (utils_default.isFunction(withXSRFToken)) {
-        withXSRFToken = withXSRFToken(newConfig);
-      }
-      const shouldSendXSRF = withXSRFToken === true || withXSRFToken == null && isURLSameOrigin_default(newConfig.url);
-      if (shouldSendXSRF) {
-        const xsrfValue = xsrfHeaderName && xsrfCookieName && readXsrfCookie(xsrfCookieName);
-        if (xsrfValue) {
-          headers.set(xsrfHeaderName, xsrfValue);
-        }
-      }
-    }
-    return newConfig;
-  }
-  var resolveConfig_default = resolveConfig;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/adapters/xhr.js
-  var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
-  var xhr_default = isXHRAdapterSupported && function(config) {
-    return new Promise(function dispatchXhrRequest(resolve, reject) {
-      let useAsyncXsrf;
-      try {
-        const store = platform_default.hasStandardBrowserEnv && typeof window !== "undefined" && window.cookieStore;
-        useAsyncXsrf = store && utils_default.isFunction(store.get);
-      } catch (e) {
-      }
-      let xsrfCookieName;
-      const _config = resolveConfig_default(
-        config,
-        useAsyncXsrf ? (name) => {
-          xsrfCookieName = name;
-          return null;
-        } : void 0
-      );
-      let requestData = _config.data;
-      const requestHeaders = AxiosHeaders_default.from(_config.headers).normalize();
-      let { responseType, onUploadProgress, onDownloadProgress } = _config;
-      let onCanceled;
-      let timeoutId;
-      let uploadThrottled, downloadThrottled;
-      let flushUpload, flushDownload, flushDownloadWithEvent;
-      function done() {
-        clearTimeout(timeoutId);
-        try {
-          flushUpload && flushUpload();
-        } catch (err) {
-          setTimeout(() => {
-            throw err;
-          });
-        }
-        try {
-          flushDownload && flushDownload();
-        } catch (err) {
-          setTimeout(() => {
-            throw err;
-          });
-        }
-        if (request) {
-          downloadThrottled && request.removeEventListener("progress", downloadThrottled);
-          if (request.upload) {
-            uploadThrottled && request.upload.removeEventListener("progress", uploadThrottled);
-            flushUpload && request.upload.removeEventListener("loadend", flushUpload);
-          }
-        }
-        _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
-        _config.signal && _config.signal.removeEventListener("abort", onCanceled);
-      }
-      let request = new XMLHttpRequest();
-      request.open(_config.method.toUpperCase(), _config.url, true);
-      request.timeout = _config.timeout;
-      function onloadend(event) {
-        if (!request) {
-          return;
-        }
-        if (request.status === 0 && (parseProtocol(normalizeURLForProtocolCheck(_config.url)) || parseProtocol(platform_default.origin)) !== "file" && !(request.responseURL && request.responseURL.startsWith("file:"))) {
-          reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config, request));
-          done();
-          request = null;
-          return;
-        }
-        try {
-          if (event) {
-            flushDownloadWithEvent && flushDownloadWithEvent(event);
-          } else {
-            flushDownload && flushDownload();
-          }
-        } catch (err) {
-          setTimeout(() => {
-            throw err;
-          });
-        }
-        if (!request) {
-          return;
-        }
-        const responseHeaders = AxiosHeaders_default.from(
-          "getAllResponseHeaders" in request && request.getAllResponseHeaders()
-        );
-        const responseData = !responseType || responseType === "text" || responseType === "json" ? request.responseText : request.response;
-        const response = {
-          data: responseData,
-          status: request.status,
-          statusText: request.statusText,
-          headers: responseHeaders,
-          config,
-          request
-        };
-        settle(
-          function _resolve(value) {
-            resolve(value);
-            done();
-          },
-          function _reject(err) {
-            reject(err);
-            done();
-          },
-          response
-        );
-        request = null;
-      }
-      if ("onloadend" in request) {
-        request.onloadend = onloadend;
-      } else {
-        request.onreadystatechange = function handleLoad() {
-          if (!request || request.readyState !== 4) {
-            return;
-          }
-          if (request.status === 0 && !(request.responseURL && request.responseURL.startsWith("file:"))) {
-            return;
-          }
-          setTimeout(onloadend);
-        };
-      }
-      request.onabort = function handleAbort() {
-        if (!request) {
-          return;
-        }
-        reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config, request));
-        done();
-        request = null;
-      };
-      request.onerror = function handleError(event) {
-        const msg = event && event.message ? event.message : "Network Error";
-        const err = new AxiosError_default(msg, AxiosError_default.ERR_NETWORK, config, request);
-        err.event = event || null;
-        reject(err);
-        done();
-        request = null;
-      };
-      request.ontimeout = function handleTimeout() {
-        if (!request) return;
-        let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
-        const transitional2 = _config.transitional || transitional_default;
-        if (_config.timeoutErrorMessage) {
-          timeoutErrorMessage = _config.timeoutErrorMessage;
-        }
-        reject(
-          new AxiosError_default(
-            timeoutErrorMessage,
-            transitional2.clarifyTimeoutError ? AxiosError_default.ETIMEDOUT : AxiosError_default.ECONNABORTED,
-            config,
-            request
-          )
-        );
-        done();
-        request = null;
-      };
-      requestData === void 0 && requestHeaders.setContentType(null);
-      if (!utils_default.isUndefined(_config.withCredentials)) {
-        request.withCredentials = !!_config.withCredentials;
-      }
-      if (responseType && responseType !== "json") {
-        request.responseType = _config.responseType;
-      }
-      if (onDownloadProgress) {
-        [downloadThrottled, flushDownload, flushDownloadWithEvent] = progressEventReducer(
-          onDownloadProgress,
-          true
-        );
-        request.addEventListener("progress", downloadThrottled);
-      }
-      if (onUploadProgress && request.upload) {
-        [uploadThrottled, flushUpload] = progressEventReducer(onUploadProgress);
-        request.upload.addEventListener("progress", uploadThrottled);
-        request.upload.addEventListener("loadend", flushUpload);
-      }
-      if (_config.cancelToken || _config.signal) {
-        onCanceled = (cancel) => {
-          if (!request) {
-            return;
-          }
-          reject(!cancel || cancel.type ? new CanceledError_default(null, config, request) : cancel);
-          const xhr = request;
-          done();
-          request = null;
-          xhr.abort();
-        };
-        _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
-        if (!request) return;
-        if (_config.signal) {
-          _config.signal.aborted ? onCanceled() : _config.signal.addEventListener("abort", onCanceled);
-        }
-      }
-      if (!request) return;
-      const protocol = parseProtocol(_config.url);
-      if (protocol && !platform_default.protocols.includes(protocol)) {
-        reject(
-          new AxiosError_default(
-            "Unsupported protocol " + protocol + ":",
-            AxiosError_default.ERR_BAD_REQUEST,
-            config
-          )
-        );
-        done();
-        return;
-      }
-      const sendRequest = () => {
-        if (!request) return;
-        if ("setRequestHeader" in request) {
-          utils_default.forEach(
-            toByteStringHeaderObject(requestHeaders),
-            function setRequestHeader(val, key) {
-              request.setRequestHeader(key, val);
-            }
-          );
-        }
-        request.send(requestData || null);
-      };
-      if (xsrfCookieName) {
-        const now = typeof performance !== "undefined" && utils_default.isFunction(performance.now) ? () => performance.now() : Date.now;
-        const deadline = request.timeout > 0 ? now() + Number(request.timeout) : void 0;
-        const abortOnTimeout = () => {
-          if (!request) return;
-          const xhr = request;
-          xhr.ontimeout();
-          xhr.abort();
-        };
-        if (deadline !== void 0) {
-          const scheduleTimeout = () => {
-            const remaining = deadline - now();
-            if (remaining > 0) {
-              timeoutId = setTimeout(scheduleTimeout, Math.min(remaining, 2147483647));
-            } else {
-              abortOnTimeout();
-            }
-          };
-          scheduleTimeout();
-        }
-        cookies_default.readAsync(xsrfCookieName).then((value) => {
-          if (!request) return;
-          if (deadline !== void 0 && now() >= deadline) {
-            abortOnTimeout();
-            return;
-          }
-          if (value) {
-            const headerName = utils_default.hasOwnProp(_config, "xsrfHeaderName") && _config.xsrfHeaderName;
-            requestHeaders.set(headerName, value);
-          }
-          sendRequest();
-        }).catch((error) => {
-          if (!request) return;
-          reject(AxiosError_default.from(error, null, config, request));
-          done();
-          request = null;
-        });
-      } else {
-        sendRequest();
-      }
-    });
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/composeSignals.js
-  var composeSignals = (signals, timeout2) => {
-    signals = signals ? signals.filter(Boolean) : [];
-    if (!timeout2 && !signals.length) {
-      return;
-    }
-    const controller = new AbortController();
-    let aborted = false;
-    const onabort = function(reason) {
-      if (!aborted) {
-        aborted = true;
-        unsubscribe();
-        const err = reason instanceof Error ? reason : this.reason;
-        controller.abort(
-          err instanceof AxiosError_default ? err : new CanceledError_default(err instanceof Error ? err.message : err)
-        );
-      }
-    };
-    let timer = timeout2 && setTimeout(() => {
-      timer = null;
-      onabort(new AxiosError_default(`timeout of ${timeout2}ms exceeded`, AxiosError_default.ETIMEDOUT));
-    }, timeout2);
-    const unsubscribe = () => {
-      if (!signals) {
-        return;
-      }
-      timer && clearTimeout(timer);
-      timer = null;
-      signals.forEach((signal2) => {
-        const unsubscribeSignal = utils_default.getSafeProp(signal2, "unsubscribe");
-        utils_default.isFunction(unsubscribeSignal) ? unsubscribeSignal.call(signal2, onabort) : signal2.removeEventListener("abort", onabort);
-      });
-      signals = null;
-    };
-    signals.forEach((signal2) => {
-      if (aborted) {
-        return;
-      }
-      if (signal2.aborted) {
-        onabort.call(signal2);
-        return;
-      }
-      signal2.addEventListener("abort", onabort, { once: true });
-    });
-    const { signal } = controller;
-    signal.unsubscribe = () => utils_default.asap(unsubscribe);
-    return signal;
-  };
-  var composeSignals_default = composeSignals;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/trackStream.js
-  var streamChunk = function* (chunk, chunkSize) {
-    let len = chunk.byteLength;
-    if (!chunkSize || len < chunkSize) {
-      yield chunk;
-      return;
-    }
-    let pos = 0;
-    let end;
-    while (pos < len) {
-      end = pos + chunkSize;
-      yield chunk.slice(pos, end);
-      pos = end;
-    }
-  };
-  var readBytes = async function* (iterable, chunkSize) {
-    for await (const chunk of readStream(iterable)) {
-      yield* streamChunk(chunk, chunkSize);
-    }
-  };
-  var readStream = async function* (stream) {
-    if (stream[Symbol.asyncIterator]) {
-      yield* stream;
-      return;
-    }
-    const reader = stream.getReader();
-    try {
-      for (; ; ) {
-        const { done, value } = await reader.read();
-        if (done) {
-          break;
-        }
-        yield value;
-      }
-    } finally {
-      await reader.cancel();
-    }
-  };
-  var trackStream = (stream, chunkSize, onProgress, onFinish) => {
-    const iterator2 = readBytes(stream, chunkSize);
-    let bytes = 0;
-    let done;
-    let _onFinish = (e) => {
-      if (!done) {
-        done = true;
-        onFinish && onFinish(e);
-      }
-    };
-    return new ReadableStream(
-      {
-        async pull(controller) {
-          try {
-            const { done: done2, value } = await iterator2.next();
-            if (done2) {
-              _onFinish();
-              controller.close();
-              return;
-            }
-            let len = value.byteLength;
-            if (onProgress) {
-              let loadedBytes = bytes += len;
-              onProgress(loadedBytes);
-            }
-            controller.enqueue(new Uint8Array(value));
-          } catch (err) {
-            iterator2.return().catch(() => {
-            });
-            _onFinish(err);
-            throw err;
-          }
-        },
-        cancel(reason) {
-          _onFinish(reason);
-          return iterator2.return();
-        }
-      },
-      {
-        highWaterMark: 2
-      }
-    );
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/formDataToBlob.js
-  var CRLF = "\r\n";
-  var normalizeLines = (value) => String(value).replace(/\r\n|\r|\n/g, CRLF);
-  var escapeName = (value) => String(value).replace(
-    /[\r\n"]/g,
-    (char) => char === "\r" ? "%0D" : char === "\n" ? "%0A" : "%22"
-  );
-  var stringBytes = (value, normalize) => {
-    let length = 0;
-    for (let i = 0; i < value.length; i++) {
-      const code = value.charCodeAt(i);
-      if (normalize && (code === 13 || code === 10)) {
-        if (code === 13 && value.charCodeAt(i + 1) === 10) i++;
-        length += 2;
-      } else if (code < 128) {
-        length++;
-      } else if (code < 2048) {
-        length += 2;
-      } else if (code >= 55296 && code <= 56319 && value.charCodeAt(i + 1) >= 56320 && value.charCodeAt(i + 1) <= 57343) {
-        length += 4;
-        i++;
-      } else {
-        length += 3;
-      }
-    }
-    return length;
-  };
-  var FormDataError = class extends TypeError {
-    constructor(message, reason) {
-      super(message);
-      this.name = "FormDataError";
-      this.reason = reason;
-    }
-  };
-  function formDataToBlob(form, Blob2, limit, limitError, boundary) {
-    if (!utils_default.isFunction(Blob2)) {
-      throw new FormDataError("Blob is not supported", "blob");
-    }
-    if (!utils_default.isString(boundary) || !/^[A-Za-z0-9'()+_,./:=? -]{1,70}$/.test(boundary) || / $/.test(boundary)) {
-      throw new FormDataError("Invalid multipart boundary", "boundary");
-    }
-    const footer = "--" + boundary + "--" + CRLF;
-    let length = footer.length;
-    const parts = [];
-    const checkLength = (extra) => {
-      if (length + extra > limit) throw limitError();
-    };
-    checkLength(0);
-    for (const [name, value] of form) {
-      const isString2 = utils_default.isString(value);
-      const valueLength = isString2 ? stringBytes(value, true) : value.size;
-      if (!Number.isFinite(valueLength) || valueLength < 0) {
-        throw new FormDataError("Unsupported FormData part size", "part");
-      }
-      checkLength(
-        valueLength + stringBytes(name, true) + (!isString2 && value.name ? stringBytes(value.name, false) : 0) + (!isString2 && value.type ? stringBytes(value.type, false) : 0)
-      );
-      let header = "--" + boundary + CRLF + 'Content-Disposition: form-data; name="' + escapeName(normalizeLines(name)) + '"';
-      if (!isString2) {
-        header += '; filename="' + escapeName(utils_default.isString(value.name) ? value.name : "blob") + '"' + CRLF + "Content-Type: " + String(value.type || "application/octet-stream").replace(/[\r\n]/g, "");
-      }
-      header += CRLF + CRLF;
-      const partLength = stringBytes(header, false) + valueLength + CRLF.length;
-      checkLength(partLength);
-      length += partLength;
-      parts.push({ header, value, isString: isString2 });
-    }
-    const blobParts = [];
-    for (const part of parts) {
-      blobParts.push(part.header, part.isString ? normalizeLines(part.value) : part.value, CRLF);
-    }
-    blobParts.push(footer);
-    return new Blob2(blobParts, { type: "multipart/form-data; boundary=" + boundary });
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/createMultipartBody.js
-  function createMultipartBody(form, Blob2, limit, limitError, boundary) {
-    if (!utils_default.isFunction(Blob2)) {
-      throw new AxiosError_default("Blob is not supported", AxiosError_default.ERR_NOT_SUPPORT);
-    }
-    if (boundary === void 0) {
-      if (utils_default.isFunction(platform_default.generateString)) {
-        boundary = "axios-" + platform_default.generateString(36, "0123456789abcdef");
-      } else {
-        const crypto3 = utils_default.global.crypto;
-        if (!crypto3 || !utils_default.isFunction(crypto3.getRandomValues)) {
-          throw new AxiosError_default("Random byte generation is not supported", AxiosError_default.ERR_NOT_SUPPORT);
-        }
-        const random = new Uint8Array(18);
-        crypto3.getRandomValues(random);
-        boundary = "axios-" + Array.from(random, (value) => ("0" + value.toString(16)).slice(-2)).join("");
-      }
-    }
-    try {
-      return formDataToBlob(form, Blob2, limit, limitError, boundary);
-    } catch (error) {
-      if (error instanceof FormDataError) {
-        const code = error.reason === "boundary" ? AxiosError_default.ERR_BAD_OPTION_VALUE : AxiosError_default.ERR_BAD_REQUEST;
-        throw new AxiosError_default(error.message, code);
-      }
-      throw error;
-    }
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
-  var isHexDigit = (charCode) => charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102;
-  var isPercentEncodedByte = (str, i, len) => i + 2 < len && isHexDigit(str.charCodeAt(i + 1)) && isHexDigit(str.charCodeAt(i + 2));
-  var hexValue = (charCode) => charCode <= 57 ? charCode - 48 : (charCode & 223) - 55;
-  var isBase64Char = (charCode) => charCode >= 65 && charCode <= 90 || // A-Z
-  charCode >= 97 && charCode <= 122 || // a-z
-  charCode >= 48 && charCode <= 57 || // 0-9
-  charCode === 43 || // +
-  charCode === 47 || // /
-  charCode === 45 || // - (base64url)
-  charCode === 95;
-  var isBase64Whitespace = (charCode) => charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32;
-  var base64Bytes = (significant) => {
-    const groups = Math.floor(significant / 4);
-    const remainder = significant % 4;
-    return groups * 3 + (remainder === 2 ? 1 : remainder === 3 ? 2 : 0);
-  };
-  var estimateBase64BufferAllocation = (body) => {
-    const len = body.length;
-    let padding = 0;
-    if (len > 0 && body.charCodeAt(len - 1) === 61) {
-      padding++;
-      if (len > 1 && body.charCodeAt(len - 2) === 61) {
-        padding++;
-      }
-    }
-    return Math.floor((len - padding) * 3 / 4);
-  };
-  var estimatePercentDecodedBase64Bytes = (body) => {
-    const len = body.length;
-    let significant = 0;
-    let padding = 0;
-    let invalid = false;
-    for (let i = 0; i < len; i++) {
-      let code = body.charCodeAt(i);
-      if (code === 37 && isPercentEncodedByte(body, i, len)) {
-        code = hexValue(body.charCodeAt(i + 1)) * 16 + hexValue(body.charCodeAt(i + 2));
-        i += 2;
-      }
-      if (isBase64Whitespace(code)) {
-        continue;
-      }
-      if (code === 61) {
-        padding++;
-        continue;
-      }
-      if (!isBase64Char(code) || padding > 0) {
-        invalid = true;
-        continue;
-      }
-      significant++;
-    }
-    if (invalid || padding > 2 || padding > 0 && (significant + padding) % 4 !== 0 || significant % 4 === 1) {
-      return estimateBase64BufferAllocation(body);
-    }
-    return base64Bytes(significant);
-  };
-  var estimateDataURLBytes = (url, estimateBase64, base64Pattern) => {
-    if (!url || typeof url !== "string") return 0;
-    if (!/^data:/i.test(url)) return 0;
-    const comma = url.indexOf(",");
-    if (comma < 0) return 0;
-    const meta = url.slice(5, comma);
-    const body = url.slice(comma + 1);
-    const isBase64 = base64Pattern.test(meta);
-    if (isBase64) {
-      return estimateBase64(body);
-    }
-    let bytes = 0;
-    for (let i = 0, len = body.length; i < len; i++) {
-      const c = body.charCodeAt(i);
-      if (c === 37 && isPercentEncodedByte(body, i, len)) {
-        bytes += 1;
-        i += 2;
-      } else if (c < 128) {
-        bytes += 1;
-      } else if (c < 2048) {
-        bytes += 2;
-      } else if (c >= 55296 && c <= 56319 && i + 1 < len) {
-        const next = body.charCodeAt(i + 1);
-        if (next >= 56320 && next <= 57343) {
-          bytes += 4;
-          i++;
-        } else {
-          bytes += 3;
-        }
-      } else {
-        bytes += 3;
-      }
-    }
-    return bytes;
-  };
-  function estimateDataURLDecodedBytes(url) {
-    const fragmentIndex = typeof url === "string" ? url.indexOf("#") : -1;
-    return estimateDataURLBytes(
-      fragmentIndex === -1 ? url : url.slice(0, fragmentIndex),
-      estimatePercentDecodedBase64Bytes,
-      /; *base64[\t\n\f\r ]*$/i
-    );
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/env/data.js
-  var VERSION = "1.22.0";
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/adapters/fetch.js
-  var DEFAULT_CHUNK_SIZE = 64 * 1024;
-  var DEFAULT_REQUEST_OPTIONS = {
-    cache: "default",
-    redirect: "follow",
-    referrer: "about:client",
-    referrerPolicy: "",
-    mode: "cors",
-    integrity: "",
-    keepalive: false,
-    priority: "auto",
-    window: null
-  };
-  var { isFunction: isFunction2 } = utils_default;
-  var encodeUTF82 = (str) => encodeURIComponent(str).replace(
-    /%([0-9A-F]{2})/gi,
-    (_, hex) => String.fromCharCode(parseInt(hex, 16))
-  );
-  var decodeURIComponentSafe = (value) => {
-    if (!utils_default.isString(value)) {
-      return value;
-    }
-    try {
-      return decodeURIComponent(value);
-    } catch (error) {
-      return value;
-    }
-  };
-  var test = (fn2, ...args) => {
-    try {
-      return !!fn2(...args);
-    } catch (e) {
-      return false;
-    }
-  };
-  var ignoreRejection = (result) => {
-    try {
-      if (result !== null && (typeof result === "object" || typeof result === "function")) {
-        const then = result.then;
-        if (isFunction2(then)) {
-          then.call(result, void 0, utils_default.noop);
-        }
-      }
-    } catch (e) {
-    }
-  };
-  var cancelProbeBody = (body) => {
-    if (body == null) {
-      return;
-    }
-    try {
-      const cancel = body.cancel;
-      if (isFunction2(cancel)) {
-        ignoreRejection(cancel.call(body));
-      }
-    } catch (e) {
-    }
-  };
-  var maybeWithAuthCredentials = (url) => {
-    const protocolIndex = url.indexOf("://");
-    let urlToCheck = url;
-    if (protocolIndex !== -1) {
-      urlToCheck = urlToCheck.slice(protocolIndex + 3);
-    }
-    return urlToCheck.includes("@") || urlToCheck.includes(":");
-  };
-  var factory = (env) => {
-    const globalObject = utils_default.global !== void 0 && utils_default.global !== null ? utils_default.global : globalThis;
-    const { ReadableStream: ReadableStream2, TextEncoder } = globalObject;
-    env = utils_default.merge.call(
-      {
-        skipUndefined: true
-      },
-      {
-        Request: globalObject.Request,
-        Response: globalObject.Response,
-        Blob: globalObject.Blob
-      },
-      env
-    );
-    const envFetch = utils_default.hasOwnProp(env, "fetch") ? env.fetch : void 0;
-    const { Request, Response, Blob: Blob2 } = env;
-    const isFetchSupported = envFetch ? isFunction2(envFetch) : typeof fetch === "function";
-    const isRequestSupported = isFunction2(Request);
-    const isResponseSupported = isFunction2(Response);
-    if (!isFetchSupported) {
-      return false;
-    }
-    const isReadableStreamSupported = isFetchSupported && isFunction2(ReadableStream2);
-    const encodeText = isFetchSupported && (typeof TextEncoder === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
-    const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(() => {
-      let duplexAccessed = false;
-      const request = new Request(platform_default.origin, {
-        body: new ReadableStream2(),
-        method: "POST",
-        get duplex() {
-          duplexAccessed = true;
-          return "half";
-        }
-      });
-      const hasContentType = request.headers.has("Content-Type");
-      if (request.body != null) {
-        ignoreRejection(request.body.cancel());
-      }
-      return duplexAccessed && !hasContentType;
-    });
-    const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(() => {
-      const probeBody = new Response("").body;
-      try {
-        return utils_default.isReadableStream(probeBody);
-      } finally {
-        cancelProbeBody(probeBody);
-      }
-    });
-    const requestDefaults = Object.assign(/* @__PURE__ */ Object.create(null), DEFAULT_REQUEST_OPTIONS);
-    if (isRequestSupported && !test(() => new Request(platform_default.origin, requestDefaults))) {
-      delete requestDefaults.cache;
-      if (!test(() => new Request(platform_default.origin, requestDefaults))) {
-        requestDefaults.cache = DEFAULT_REQUEST_OPTIONS.cache;
-      }
-    }
-    const resolvers = {
-      stream: supportsResponseStream && ((res) => res.body)
-    };
-    isFetchSupported && (() => {
-      ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((type) => {
-        !resolvers[type] && (resolvers[type] = (res, config) => {
-          let method = res && res[type];
-          if (method) {
-            return method.call(res);
-          }
-          throw new AxiosError_default(
-            `Response type '${type}' is not supported`,
-            AxiosError_default.ERR_NOT_SUPPORT,
-            config
-          );
-        });
-      });
-    })();
-    const getBodyLength = async (body) => {
-      if (body == null) {
-        return 0;
-      }
-      if (utils_default.isBlob(body)) {
-        return body.size;
-      }
-      if (utils_default.isArrayBufferView(body) || utils_default.isArrayBuffer(body)) {
-        return body.byteLength;
-      }
-      if (utils_default.isURLSearchParams(body)) {
-        body = body + "";
-      }
-      if (utils_default.isString(body)) {
-        return (await encodeText(body)).byteLength;
-      }
-    };
-    const resolveBodyLength = async (headers, body) => {
-      const length = utils_default.toFiniteNumber(headers.getContentLength());
-      return length == null ? getBodyLength(body) : length;
-    };
-    return async (config) => {
-      let {
-        url,
-        method,
-        data,
-        signal,
-        cancelToken,
-        timeout: timeout2,
-        onDownloadProgress,
-        onUploadProgress,
-        responseType,
-        headers,
-        withCredentials = "same-origin",
-        fetchOptions,
-        maxContentLength,
-        maxBodyLength,
-        maxRedirects
-      } = resolveConfig_default(config);
-      const hasMaxContentLength = utils_default.isNumber(maxContentLength) && maxContentLength > -1;
-      const hasMaxBodyLength = utils_default.isNumber(maxBodyLength) && maxBodyLength > -1;
-      const own2 = (key) => utils_default.hasOwnProp(config, key) ? config[key] : void 0;
-      let _fetch = envFetch || fetch;
-      responseType = responseType ? (responseType + "").toLowerCase() : "text";
-      let composedSignal = composeSignals_default(
-        [signal, cancelToken && cancelToken.toAbortSignal()],
-        timeout2
-      );
-      let request = null;
-      const unsubscribe = composedSignal && composedSignal.unsubscribe && (() => {
-        composedSignal.unsubscribe();
-      });
-      let requestContentLength;
-      let pendingBodyError = null;
-      let pendingResponseError = null;
-      const maxBodyLengthError = () => new AxiosError_default(
-        "Request body larger than maxBodyLength limit",
-        AxiosError_default.ERR_BAD_REQUEST,
-        config,
-        request
-      );
-      try {
-        let auth = void 0;
-        const configAuth = own2("auth");
-        if (configAuth) {
-          const username = utils_default.getSafeProp(configAuth, "username") || "";
-          const password = utils_default.getSafeProp(configAuth, "password") || "";
-          auth = {
-            username,
-            password
-          };
-        }
-        let parsedURL;
-        if (maybeWithAuthCredentials(url)) {
-          parsedURL = new URL(url, platform_default.origin);
-          if (!auth && (parsedURL.username || parsedURL.password)) {
-            const urlUsername = decodeURIComponentSafe(parsedURL.username);
-            const urlPassword = decodeURIComponentSafe(parsedURL.password);
-            auth = {
-              username: urlUsername,
-              password: urlPassword
-            };
-          }
-          if (parsedURL.username || parsedURL.password) {
-            parsedURL.username = "";
-            parsedURL.password = "";
-            url = parsedURL.href;
-          }
-        }
-        if (auth) {
-          headers.delete("authorization");
-          headers.set(
-            "Authorization",
-            "Basic " + btoa(encodeUTF82((auth.username || "") + ":" + (auth.password || "")))
-          );
-        }
-        if (hasMaxContentLength && parsedURL && parsedURL.protocol === "data:") {
-          const estimated = estimateDataURLDecodedBytes(parsedURL.href);
-          if (estimated > maxContentLength) {
-            throw new AxiosError_default(
-              "maxContentLength size of " + maxContentLength + " exceeded",
-              AxiosError_default.ERR_BAD_RESPONSE,
-              config,
-              request
-            );
-          }
-        }
-        const formContentType = utils_default.isSpecCompliantForm(data) && AxiosHeaders_default.from(own2("headers")).getContentType();
-        let formBoundary;
-        if (utils_default.isString(formContentType) && /^multipart\/form-data(?:\s*;|$)/i.test(formContentType.trim())) {
-          const parameters = AxiosHeaders_default.parseParameters(formContentType);
-          if (utils_default.hasOwnProp(parameters, "boundary")) formBoundary = parameters.boundary;
-        }
-        if (utils_default.isSpecCompliantForm(data) && method !== "get" && method !== "head" && (hasMaxBodyLength || onUploadProgress && supportsRequestStream || formBoundary !== void 0)) {
-          data = createMultipartBody(
-            data,
-            Blob2,
-            hasMaxBodyLength ? maxBodyLength : Infinity,
-            maxBodyLengthError,
-            formBoundary
-          );
-          headers.setContentType(formBoundary === void 0 ? data.type : formContentType);
-          requestContentLength = data.size;
-        }
-        if (hasMaxBodyLength && method !== "get" && method !== "head") {
-          const outboundLength = await getBodyLength(data);
-          if (typeof outboundLength === "number" && isFinite(outboundLength)) {
-            requestContentLength = outboundLength;
-            if (outboundLength > maxBodyLength) {
-              throw maxBodyLengthError();
-            }
-          }
-        }
-        const mustEnforceStreamBody = hasMaxBodyLength && (utils_default.isReadableStream(data) || utils_default.isStream(data));
-        const trackRequestStream = (stream, onProgress, flush) => trackStream(
-          stream,
-          DEFAULT_CHUNK_SIZE,
-          (loadedBytes) => {
-            if (hasMaxBodyLength && loadedBytes > maxBodyLength) {
-              throw pendingBodyError = maxBodyLengthError();
-            }
-            onProgress && onProgress(loadedBytes);
-          },
-          flush
-        );
-        if (supportsRequestStream && method !== "get" && method !== "head" && (onUploadProgress || mustEnforceStreamBody)) {
-          requestContentLength = requestContentLength == null ? await resolveBodyLength(headers, data) : requestContentLength;
-          if (requestContentLength !== 0 || mustEnforceStreamBody) {
-            let _request = new Request(url, {
-              method: "POST",
-              body: data,
-              duplex: "half"
-            });
-            let contentTypeHeader;
-            if (utils_default.isFormData(data) && (contentTypeHeader = _request.headers.get("content-type"))) {
-              headers.setContentType(contentTypeHeader);
-            }
-            if (_request.body) {
-              const [onProgress, flush] = onUploadProgress && progressEventDecorator(
-                requestContentLength,
-                progressEventReducer(asyncDecorator(onUploadProgress))
-              ) || [];
-              data = trackRequestStream(_request.body, onProgress, flush);
-            }
-          }
-        } else if (mustEnforceStreamBody && !isRequestSupported && isReadableStreamSupported && method !== "get" && method !== "head") {
-          data = trackRequestStream(data);
-        } else if (mustEnforceStreamBody && isRequestSupported && !supportsRequestStream && method !== "get" && method !== "head") {
-          throw new AxiosError_default(
-            "Stream request bodies are not supported by the current fetch implementation",
-            AxiosError_default.ERR_NOT_SUPPORT,
-            config,
-            request
-          );
-        }
-        if (!utils_default.isString(withCredentials)) {
-          withCredentials = withCredentials ? "include" : "omit";
-        }
-        const isCredentialsSupported = isRequestSupported && "credentials" in Request.prototype;
-        if (utils_default.isFormData(data)) {
-          const contentType = headers.getContentType();
-          if (contentType && /^multipart\/form-data/i.test(contentType) && !/boundary=/i.test(contentType)) {
-            headers.delete("content-type");
-          }
-        }
-        headers.set("User-Agent", "axios/" + VERSION, false);
-        const safeFetchOptions = fetchOptions == null ? fetchOptions : Object.assign(/* @__PURE__ */ Object.create(null), fetchOptions);
-        if (safeFetchOptions) {
-          delete safeFetchOptions.body;
-          delete safeFetchOptions.headers;
-          delete safeFetchOptions.method;
-          delete safeFetchOptions.signal;
-          delete safeFetchOptions.duplex;
-          delete safeFetchOptions.credentials;
-        }
-        const resolvedOptions = Object.assign(/* @__PURE__ */ Object.create(null), safeFetchOptions, {
-          signal: composedSignal,
-          method: method.toUpperCase(),
-          headers: toByteStringHeaderObject(headers.normalize()),
-          body: data,
-          duplex: "half",
-          credentials: isCredentialsSupported ? withCredentials : void 0
-        });
-        if (isRequestSupported) {
-          utils_default.forEach(requestDefaults, (value, key) => {
-            if (resolvedOptions[key] === void 0) {
-              resolvedOptions[key] = value;
-            }
-          });
-          if (resolvedOptions.signal === void 0) {
-            resolvedOptions.signal = null;
-          }
-          if (resolvedOptions.body === void 0) {
-            resolvedOptions.body = null;
-          }
-        }
-        if (maxRedirects === 0) {
-          resolvedOptions.redirect = "manual";
-          if (safeFetchOptions) {
-            safeFetchOptions.redirect = "manual";
-          }
-        }
-        request = isRequestSupported && new Request(url, resolvedOptions);
-        let response = await (isRequestSupported ? _fetch(request, safeFetchOptions) : _fetch(url, resolvedOptions));
-        const responseHeaders = AxiosHeaders_default.from(response.headers);
-        if (hasMaxContentLength) {
-          const declaredLength = utils_default.toFiniteNumber(responseHeaders.getContentLength());
-          if (declaredLength != null && declaredLength > maxContentLength) {
-            throw new AxiosError_default(
-              "maxContentLength size of " + maxContentLength + " exceeded",
-              AxiosError_default.ERR_BAD_RESPONSE,
-              config,
-              request
-            );
-          }
-        }
-        const isStreamResponse = supportsResponseStream && (responseType === "stream" || responseType === "response");
-        if (supportsResponseStream && response.body && (onDownloadProgress || hasMaxContentLength || isStreamResponse && unsubscribe)) {
-          const options = {};
-          ["status", "statusText", "headers"].forEach((prop) => {
-            options[prop] = response[prop];
-          });
-          const responseContentLength = utils_default.toFiniteNumber(responseHeaders.getContentLength());
-          const [onProgress, flush] = onDownloadProgress && progressEventDecorator(
-            responseContentLength,
-            progressEventReducer(asyncDecorator(onDownloadProgress), true)
-          ) || [];
-          let bytesRead = 0;
-          const onChunkProgress = (loadedBytes) => {
-            if (hasMaxContentLength) {
-              bytesRead = loadedBytes;
-              if (bytesRead > maxContentLength) {
-                throw pendingResponseError = new AxiosError_default(
-                  "maxContentLength size of " + maxContentLength + " exceeded",
-                  AxiosError_default.ERR_BAD_RESPONSE,
-                  config,
-                  request
-                );
-              }
-            }
-            onProgress && onProgress(loadedBytes);
-          };
-          response = new Response(
-            trackStream(response.body, DEFAULT_CHUNK_SIZE, onChunkProgress, () => {
-              flush && flush();
-              unsubscribe && unsubscribe();
-            }),
-            options
-          );
-        }
-        responseType = responseType || "text";
-        let responseData = await resolvers[utils_default.findKey(resolvers, responseType) || "text"](
-          response,
-          config
-        );
-        if (hasMaxContentLength && !supportsResponseStream && !isStreamResponse) {
-          let materializedSize;
-          if (responseData != null) {
-            if (typeof responseData.byteLength === "number") {
-              materializedSize = responseData.byteLength;
-            } else if (typeof responseData.size === "number") {
-              materializedSize = responseData.size;
-            } else if (typeof responseData === "string") {
-              materializedSize = typeof TextEncoder === "function" ? new TextEncoder().encode(responseData).byteLength : responseData.length;
-            }
-          }
-          if (typeof materializedSize === "number" && materializedSize > maxContentLength) {
-            throw new AxiosError_default(
-              "maxContentLength size of " + maxContentLength + " exceeded",
-              AxiosError_default.ERR_BAD_RESPONSE,
-              config,
-              request
-            );
-          }
-        }
-        !isStreamResponse && unsubscribe && unsubscribe();
-        return await new Promise((resolve, reject) => {
-          settle(resolve, reject, {
-            data: responseData,
-            headers: AxiosHeaders_default.from(response.headers),
-            status: response.status,
-            statusText: response.statusText,
-            config,
-            request
-          });
-        });
-      } catch (err) {
-        unsubscribe && unsubscribe();
-        if (composedSignal && composedSignal.aborted && composedSignal.reason instanceof AxiosError_default) {
-          const canceledError = composedSignal.reason;
-          canceledError.config = config;
-          request && (canceledError.request = request);
-          if (err !== canceledError) {
-            Object.defineProperty(canceledError, "cause", {
-              __proto__: null,
-              value: err,
-              writable: true,
-              enumerable: false,
-              configurable: true
-            });
-          }
-          throw canceledError;
-        }
-        if (pendingBodyError) {
-          request && !pendingBodyError.request && (pendingBodyError.request = request);
-          throw pendingBodyError;
-        }
-        if (pendingResponseError) {
-          throw pendingResponseError;
-        }
-        if (err instanceof AxiosError_default) {
-          request && !err.request && (err.request = request);
-          throw err;
-        }
-        if (err && err.name === "TypeError" && /Load failed|fetch/i.test(err.message)) {
-          const networkError = new AxiosError_default(
-            "Network Error",
-            AxiosError_default.ERR_NETWORK,
-            config,
-            request,
-            err && err.response
-          );
-          Object.defineProperty(networkError, "cause", {
-            __proto__: null,
-            value: err.cause || err,
-            writable: true,
-            enumerable: false,
-            configurable: true
-          });
-          throw networkError;
-        }
-        throw AxiosError_default.from(err, err && err.code, config, request, err && err.response);
-      }
-    };
-  };
-  var seedCache = /* @__PURE__ */ new Map();
-  var createdAdapters = /* @__PURE__ */ new WeakSet();
-  var createAdapter = (env) => {
-    const adapter2 = factory(env);
-    adapter2 && createdAdapters.add(adapter2);
-    return adapter2;
-  };
-  var isFetchAdapter = (adapter2) => createdAdapters.has(adapter2);
-  var getFetch = (config) => {
-    const env = /* @__PURE__ */ Object.create(null);
-    const configuredEnv = config && utils_default.hasOwnProp(config, "env") && config.env;
-    ["fetch", "Request", "Response", "Blob"].forEach((key) => {
-      if (configuredEnv && utils_default.hasOwnProp(configuredEnv, key)) {
-        env[key] = configuredEnv[key];
-      }
-    });
-    const { fetch: fetch2, Request, Response, Blob: Blob2 } = env;
-    const seeds = [Request, Response, fetch2, Blob2];
-    let len = seeds.length, i = len, seed, target, map2 = seedCache;
-    while (i--) {
-      seed = seeds[i];
-      target = map2.get(seed);
-      target === void 0 && map2.set(seed, target = i ? /* @__PURE__ */ new Map() : createAdapter(env));
-      map2 = target;
-    }
-    return target;
-  };
-  var adapter = getFetch();
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/adapters/adapters.js
-  var knownAdapters = {
-    http: null_default,
-    xhr: xhr_default,
-    fetch: {
-      get: getFetch
-    }
-  };
-  utils_default.forEach(knownAdapters, (fn2, value) => {
-    if (fn2) {
-      try {
-        Object.defineProperty(fn2, "name", { __proto__: null, value });
-      } catch (e) {
-      }
-      Object.defineProperty(fn2, "adapterName", { __proto__: null, value });
-    }
-  });
-  var renderReason = (reason) => `- ${reason}`;
-  var isResolvedHandle = (adapter2) => utils_default.isFunction(adapter2) || adapter2 === null || adapter2 === false;
-  function getAdapter(adapters, config) {
-    adapters = utils_default.isArray(adapters) ? adapters : [adapters];
-    const { length } = adapters;
-    let nameOrAdapter;
-    let adapter2;
-    const rejectedReasons = {};
-    for (let i = 0; i < length; i++) {
-      nameOrAdapter = adapters[i];
-      let id;
-      adapter2 = nameOrAdapter;
-      if (!isResolvedHandle(nameOrAdapter)) {
-        adapter2 = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
-        if (adapter2 === void 0) {
-          throw new AxiosError_default(`Unknown adapter '${id}'`);
-        }
-      }
-      if (adapter2 && (utils_default.isFunction(adapter2) || (adapter2 = adapter2.get(config)))) {
-        break;
-      }
-      rejectedReasons[id || "#" + i] = adapter2;
-    }
-    if (!adapter2) {
-      const reasons = Object.entries(rejectedReasons).map(
-        ([id, state]) => `adapter ${id} ` + (state === false ? "is not supported by the environment" : "is not available in the build")
-      );
-      let s = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
-      throw new AxiosError_default(
-        `There is no suitable adapter to dispatch the request ` + s,
-        AxiosError_default.ERR_NOT_SUPPORT
-      );
-    }
-    return adapter2;
-  }
-  function isBuiltinAdapter(adapter2) {
-    return !!adapter2 && (adapter2 === knownAdapters.xhr || adapter2 === knownAdapters.http || isFetchAdapter(adapter2));
-  }
-  var adapters_default = {
-    /**
-     * Resolve an adapter from a list of adapter names or functions.
-     * @type {Function}
-     */
-    getAdapter,
-    /**
-     * Check whether a resolved adapter is a built-in one.
-     * @type {Function}
-     */
-    isBuiltinAdapter,
-    /**
-     * Exposes all known adapters
-     * @type {Object<string, Function|Object>}
-     */
-    adapters: knownAdapters
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/assertValidRequestUrl.js
-  function assertValidRequestUrl(config, resolveAdapter) {
-    const url = utils_default.getSafeProp(config, "url");
-    if (url !== null && url !== void 0) {
-      return;
-    }
-    if (utils_default.getSafeProp(config, "baseURL")) {
-      return;
-    }
-    const adapter2 = resolveAdapter();
-    const httpAdapter = adapters_default.adapters.http;
-    if (httpAdapter && adapter2 === httpAdapter && utils_default.getSafeProp(config, "socketPath")) {
-      return;
-    }
-    if (!adapters_default.isBuiltinAdapter(adapter2)) {
-      return;
-    }
-    throw new AxiosError_default(
-      `Invalid URL: url cannot be ${url === null ? "null" : "undefined"} when baseURL is not set`,
-      AxiosError_default.ERR_INVALID_URL,
-      config
-    );
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/dispatchRequest.js
-  function throwIfCancellationRequested(config) {
-    if (config.cancelToken) {
-      config.cancelToken.throwIfRequested();
-    }
-    if (config.signal && config.signal.aborted) {
-      throw new CanceledError_default(null, config);
-    }
-  }
-  function resolveClock() {
-    return typeof performance !== "undefined" && utils_default.isFunction(performance.now) ? () => performance.now() : Date.now;
-  }
-  function elapsedSince(now, start) {
-    return Math.max(0, Math.round(now() - start));
-  }
-  function dispatchRequest(_config) {
-    const config = utils_default.toSafeFlatObject(_config);
-    throwIfCancellationRequested(config);
-    config.headers = AxiosHeaders_default.from(utils_default.getSafeProp(config, "headers"));
-    config.data = transformData.call(config, config.transformRequest);
-    if (["post", "put", "patch"].indexOf(config.method) !== -1) {
-      config.headers.setContentType("application/x-www-form-urlencoded", false);
-    }
-    const adapter2 = adapters_default.getAdapter(config.adapter || defaults_default.adapter, config);
-    assertValidRequestUrl(config, () => adapter2);
-    const now = resolveClock();
-    const start = now();
-    return adapter2(config).then(
-      function onAdapterResolution(response) {
-        throwIfCancellationRequested(config);
-        response.duration = elapsedSince(now, start);
-        config.response = response;
-        try {
-          response.data = transformData.call(config, config.transformResponse, response);
-        } finally {
-          delete config.response;
-        }
-        response.headers = AxiosHeaders_default.from(response.headers);
-        return response;
-      },
-      function onAdapterRejection(reason) {
-        if (!isCancel(reason)) {
-          throwIfCancellationRequested(config);
-          if (reason && reason.response) {
-            reason.response.duration = elapsedSince(now, start);
-            config.response = reason.response;
-            try {
-              reason.response.data = transformData.call(
-                config,
-                config.transformResponse,
-                reason.response
-              );
-            } finally {
-              delete config.response;
-            }
-            reason.response.headers = AxiosHeaders_default.from(reason.response.headers);
-          }
-        }
-        return Promise.reject(reason);
-      }
-    );
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/validator.js
-  var validators = {};
-  ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
-    validators[type] = function validator(thing) {
-      return typeof thing === type || "a" + (i < 1 ? "n " : " ") + type;
-    };
-  });
-  var deprecatedWarnings = {};
-  validators.transitional = function transitional(validator, version, message) {
-    function formatMessage(opt, desc) {
-      return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
-    }
-    return (value, opt, opts) => {
-      if (validator === false) {
-        throw new AxiosError_default(
-          formatMessage(opt, " has been removed" + (version ? " in " + version : "")),
-          AxiosError_default.ERR_DEPRECATED
-        );
-      }
-      if (version && !deprecatedWarnings[opt]) {
-        deprecatedWarnings[opt] = true;
-        console.warn(
-          formatMessage(
-            opt,
-            " has been deprecated since v" + version + " and will be removed in the near future"
-          )
-        );
-      }
-      return validator ? validator(value, opt, opts) : true;
-    };
-  };
-  validators.spelling = function spelling(correctSpelling) {
-    return (value, opt) => {
-      console.warn(`${opt} is likely a misspelling of ${correctSpelling}`);
-      return true;
-    };
-  };
-  function assertOptions(options, schema, allowUnknown) {
-    if (typeof options !== "object" || options === null) {
-      throw new AxiosError_default("options must be an object", AxiosError_default.ERR_BAD_OPTION_VALUE);
-    }
-    const keys2 = Object.keys(options);
-    let i = keys2.length;
-    while (i-- > 0) {
-      const opt = keys2[i];
-      const validator = Object.prototype.hasOwnProperty.call(schema, opt) ? schema[opt] : void 0;
-      if (validator) {
-        const value = options[opt];
-        const result = value === void 0 || validator(value, opt, options);
-        if (result !== true) {
-          throw new AxiosError_default(
-            "option " + opt + " must be " + result,
-            AxiosError_default.ERR_BAD_OPTION_VALUE
-          );
-        }
-        continue;
-      }
-      if (allowUnknown !== true) {
-        throw new AxiosError_default("Unknown option " + opt, AxiosError_default.ERR_BAD_OPTION);
-      }
-    }
-  }
-  var validator_default = {
-    assertOptions,
-    validators
-  };
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/core/Axios.js
-  var validators2 = validator_default.validators;
-  var isHeadersBucket = (value) => {
-    if (value == null || utils_default.isPlainObject(value) || value instanceof AxiosHeaders_default) {
-      return true;
-    }
-    try {
-      return utils_default.isObject(value) && utils_default.getSafeProp(value, Symbol.toStringTag) === "AxiosHeaders" && [
-        "toJSON",
-        "set",
-        "get",
-        "has",
-        "delete",
-        "clear",
-        "normalize",
-        "concat",
-        "toString",
-        Symbol.iterator
-      ].every((method) => utils_default.isFunction(utils_default.getSafeProp(value, method)));
-    } catch (e) {
-      return false;
-    }
-  };
-  var Axios = class {
-    constructor(instanceConfig) {
-      this.defaults = instanceConfig || {};
-      this.interceptors = {
-        request: new InterceptorManager_default(),
-        response: new InterceptorManager_default()
-      };
-    }
-    /**
-     * Dispatch a request
-     *
-     * @param {String|Object} configOrUrl The config specific for this request (merged with this.defaults)
-     * @param {?Object} config
-     *
-     * @returns {Promise} The Promise to be fulfilled
-     */
-    async request(configOrUrl, config) {
-      try {
-        return await this._request(configOrUrl, config);
-      } catch (err) {
-        if (err instanceof Error) {
-          try {
-            let dummy = {};
-            Error.captureStackTrace ? Error.captureStackTrace(dummy) : dummy = new Error();
-            const dummyStack = dummy.stack;
-            let stack = "";
-            if (typeof dummyStack === "string") {
-              const firstNewlineIndex = dummyStack.indexOf("\n");
-              stack = firstNewlineIndex === -1 ? "" : dummyStack.slice(firstNewlineIndex + 1);
-            }
-            if (!err.stack) {
-              err.stack = stack;
-            } else if (stack) {
-              const firstNewlineIndex = stack.indexOf("\n");
-              const secondNewlineIndex = firstNewlineIndex === -1 ? -1 : stack.indexOf("\n", firstNewlineIndex + 1);
-              const duplicateCheckSuffix = secondNewlineIndex === -1 ? stack : stack.slice(secondNewlineIndex + 1);
-              const currentStack = String(err.stack);
-              const causeIndex = getCauseStackIndex(err, currentStack);
-              const stackHead = causeIndex === -1 ? currentStack : currentStack.slice(0, causeIndex);
-              const causeSection = causeIndex === -1 ? "" : currentStack.slice(causeIndex);
-              if (!stackHead.endsWith(duplicateCheckSuffix)) {
-                err.stack = stackHead + "\n" + stack + causeSection;
-              }
-            }
-          } catch (e) {
-          }
-        }
-        throw err;
-      }
-    }
-    _request(configOrUrl, config) {
-      if (typeof configOrUrl === "string") {
-        config = config || {};
-        config.url = configOrUrl;
-      } else {
-        config = configOrUrl || {};
-      }
-      config = mergeConfig(this.defaults, config);
-      const { transitional: transitional2, paramsSerializer, headers } = config;
-      if (transitional2 !== void 0) {
-        validator_default.assertOptions(
-          transitional2,
-          {
-            silentJSONParsing: validators2.transitional(validators2.boolean),
-            forcedJSONParsing: validators2.transitional(validators2.boolean),
-            clarifyTimeoutError: validators2.transitional(validators2.boolean),
-            legacyInterceptorReqResOrdering: validators2.transitional(validators2.boolean),
-            advertiseZstdAcceptEncoding: validators2.transitional(validators2.boolean),
-            validateStatusUndefinedResolves: validators2.transitional(validators2.boolean),
-            encodeBasicAuthUsername: validators2.transitional(validators2.boolean)
-          },
-          false
-        );
-      }
-      if (paramsSerializer != null) {
-        if (utils_default.isFunction(paramsSerializer)) {
-          config.paramsSerializer = {
-            serialize: paramsSerializer
-          };
-        } else {
-          validator_default.assertOptions(
-            paramsSerializer,
-            {
-              encode: validators2.function,
-              serialize: validators2.function
-            },
-            true
-          );
-        }
-      }
-      if (config.allowAbsoluteUrls !== void 0) {
-      } else if (utils_default.hasOwnProp(this.defaults, "allowAbsoluteUrls") && this.defaults.allowAbsoluteUrls !== void 0) {
-        config.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls;
-      } else {
-        config.allowAbsoluteUrls = true;
-      }
-      validator_default.assertOptions(
-        config,
-        {
-          baseUrl: validators2.spelling("baseURL"),
-          withXsrfToken: validators2.spelling("withXSRFToken")
-        },
-        true
-      );
-      config.method = (utils_default.getSafeProp(config, "method") || utils_default.getSafeProp(this.defaults, "method") || "get").toLowerCase();
-      const commonHeaders = utils_default.getSafeProp(headers, "common");
-      const methodHeaders = utils_default.getSafeProp(headers, config.method);
-      const contextHeaders = headers && utils_default.merge(
-        isHeadersBucket(commonHeaders) ? commonHeaders : void 0,
-        isHeadersBucket(methodHeaders) ? methodHeaders : void 0
-      );
-      headers && utils_default.forEach(methodList_default.concat("common"), (method) => {
-        if (isHeadersBucket(utils_default.getSafeProp(headers, method))) {
-          delete headers[method];
-        }
-      });
-      config.headers = AxiosHeaders_default.concat(contextHeaders, headers);
-      const requestInterceptorChain = [];
-      let synchronousRequestInterceptors = true;
-      this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
-        if (typeof interceptor.runWhen === "function" && interceptor.runWhen(config) === false) {
-          return;
-        }
-        synchronousRequestInterceptors = synchronousRequestInterceptors && interceptor.synchronous;
-        const transitional3 = config.transitional || transitional_default;
-        const legacyInterceptorReqResOrdering = transitional3 && transitional3.legacyInterceptorReqResOrdering;
-        if (legacyInterceptorReqResOrdering) {
-          requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
-        } else {
-          requestInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
-        }
-      });
-      const responseInterceptorChain = [];
-      this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
-        responseInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
-      });
-      let promise;
-      let i = 0;
-      let len;
-      if (!synchronousRequestInterceptors) {
-        const chain = [dispatchRequest.bind(this), void 0];
-        chain.unshift(...requestInterceptorChain);
-        chain.push(...responseInterceptorChain);
-        len = chain.length;
-        promise = Promise.resolve(config);
-        while (i < len) {
-          promise = promise.then(chain[i++], chain[i++]);
-        }
-        return promise;
-      }
-      len = requestInterceptorChain.length;
-      let newConfig = config;
-      while (i < len) {
-        const onFulfilled = requestInterceptorChain[i++];
-        const onRejected = requestInterceptorChain[i++];
-        try {
-          newConfig = onFulfilled ? onFulfilled(newConfig) : newConfig;
-        } catch (error) {
-          if (!onRejected) {
-            promise = Promise.reject(error);
-            break;
-          }
-          try {
-            const rejectedResult = onRejected.call(this, error);
-            if (utils_default.isThenable(rejectedResult)) {
-              promise = Promise.resolve(rejectedResult).then(
-                () => dispatchRequest.call(this, newConfig)
-              );
-            }
-          } catch (rejectedError) {
-            promise = Promise.reject(rejectedError);
-          }
-          break;
-        }
-      }
-      if (!promise) {
-        try {
-          promise = dispatchRequest.call(this, newConfig);
-        } catch (error) {
-          promise = Promise.reject(error);
-        }
-      }
-      i = 0;
-      len = responseInterceptorChain.length;
-      while (i < len) {
-        promise = promise.then(responseInterceptorChain[i++], responseInterceptorChain[i++]);
-      }
-      return promise;
-    }
-    getUri(config) {
-      config = mergeConfig(this.defaults, config);
-      assertValidRequestUrl(
-        config,
-        () => adapters_default.getAdapter(config.adapter || defaults_default.adapter, config)
-      );
-      const fullPath = buildFullPath(config.baseURL, config.url, config.allowAbsoluteUrls, config);
-      return buildURL(fullPath, config.params, config.paramsSerializer);
-    }
-  };
-  utils_default.forEach(["delete", "get", "head", "options"], function forEachMethodNoData(method) {
-    Axios.prototype[method] = async function(url, config) {
-      return this.request(
-        mergeConfig(config || {}, {
-          method,
-          url,
-          data: config && utils_default.hasOwnProp(config, "data") ? config.data : void 0
-        })
-      );
-    };
-  });
-  utils_default.forEach(["post", "put", "patch", "query"], function forEachMethodWithData(method) {
-    function generateHTTPMethod(isForm) {
-      return async function httpMethod(url, data, config) {
-        return this.request(
-          mergeConfig(config || {}, {
-            method,
-            headers: isForm ? {
-              "Content-Type": "multipart/form-data"
-            } : {},
-            url,
-            data
-          })
-        );
-      };
-    }
-    Axios.prototype[method] = generateHTTPMethod();
-    if (method !== "query") {
-      Axios.prototype[method + "Form"] = generateHTTPMethod(true);
-    }
-  });
-  var Axios_default = Axios;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/cancel/CancelToken.js
-  var CancelToken = class _CancelToken {
-    constructor(executor) {
-      if (typeof executor !== "function") {
-        throw new TypeError("executor must be a function.");
-      }
-      let resolvePromise;
-      this.promise = new Promise(function promiseExecutor(resolve) {
-        resolvePromise = resolve;
-      });
-      const token = this;
-      this.promise.then((cancel) => {
-        if (!token._listeners) return;
-        let i = token._listeners.length;
-        while (i-- > 0) {
-          token._listeners[i](cancel);
-        }
-        token._listeners = null;
-      });
-      this.promise.then = (onfulfilled) => {
-        let _resolve;
-        const promise = new Promise((resolve) => {
-          token.subscribe(resolve);
-          _resolve = resolve;
-        }).then(onfulfilled);
-        promise.cancel = function reject() {
-          token.unsubscribe(_resolve);
-        };
-        return promise;
-      };
-      executor(function cancel(message, config, request) {
-        if (token.reason) {
-          return;
-        }
-        token.reason = new CanceledError_default(message, config, request);
-        resolvePromise(token.reason);
-      });
-    }
-    /**
-     * Throws a `CanceledError` if cancellation has been requested.
-     */
-    throwIfRequested() {
-      if (this.reason) {
-        throw this.reason;
-      }
-    }
-    /**
-     * Subscribe to the cancel signal
-     */
-    subscribe(listener) {
-      if (this.reason) {
-        listener(this.reason);
-        return;
-      }
-      if (this._listeners) {
-        this._listeners.push(listener);
-      } else {
-        this._listeners = [listener];
-      }
-    }
-    /**
-     * Unsubscribe from the cancel signal
-     */
-    unsubscribe(listener) {
-      if (!this._listeners) {
-        return;
-      }
-      const index = this._listeners.indexOf(listener);
-      if (index !== -1) {
-        this._listeners.splice(index, 1);
-      }
-    }
-    toAbortSignal() {
-      const controller = new AbortController();
-      const abort = (err) => {
-        controller.abort(err);
-      };
-      this.subscribe(abort);
-      controller.signal.unsubscribe = () => this.unsubscribe(abort);
-      return controller.signal;
-    }
-    /**
-     * Returns an object that contains a new `CancelToken` and a function that, when called,
-     * cancels the `CancelToken`.
-     */
-    static source() {
-      let cancel;
-      const token = new _CancelToken(function executor(c) {
-        cancel = c;
-      });
-      return {
-        token,
-        cancel
-      };
-    }
-  };
-  var CancelToken_default = CancelToken;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/spread.js
-  function spread(callback) {
-    return function wrap(arr) {
-      return callback.apply(null, arr);
-    };
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/isAxiosError.js
-  function isAxiosError(payload) {
-    return utils_default.isObject(payload) && payload.isAxiosError === true;
-  }
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/helpers/HttpStatusCode.js
-  var HttpStatusCode = {
-    Continue: 100,
-    SwitchingProtocols: 101,
-    Processing: 102,
-    EarlyHints: 103,
-    Ok: 200,
-    Created: 201,
-    Accepted: 202,
-    NonAuthoritativeInformation: 203,
-    NoContent: 204,
-    ResetContent: 205,
-    PartialContent: 206,
-    MultiStatus: 207,
-    AlreadyReported: 208,
-    ImUsed: 226,
-    MultipleChoices: 300,
-    MovedPermanently: 301,
-    Found: 302,
-    SeeOther: 303,
-    NotModified: 304,
-    UseProxy: 305,
-    Unused: 306,
-    TemporaryRedirect: 307,
-    PermanentRedirect: 308,
-    BadRequest: 400,
-    Unauthorized: 401,
-    PaymentRequired: 402,
-    Forbidden: 403,
-    NotFound: 404,
-    MethodNotAllowed: 405,
-    NotAcceptable: 406,
-    ProxyAuthenticationRequired: 407,
-    RequestTimeout: 408,
-    Conflict: 409,
-    Gone: 410,
-    LengthRequired: 411,
-    PreconditionFailed: 412,
-    /**
-     * @deprecated Use `ContentTooLarge` instead.
-     */
-    PayloadTooLarge: 413,
-    ContentTooLarge: 413,
-    UriTooLong: 414,
-    UnsupportedMediaType: 415,
-    RangeNotSatisfiable: 416,
-    ExpectationFailed: 417,
-    ImATeapot: 418,
-    MisdirectedRequest: 421,
-    /**
-     * @deprecated Use `UnprocessableContent` instead.
-     */
-    UnprocessableEntity: 422,
-    UnprocessableContent: 422,
-    Locked: 423,
-    FailedDependency: 424,
-    TooEarly: 425,
-    UpgradeRequired: 426,
-    PreconditionRequired: 428,
-    TooManyRequests: 429,
-    RequestHeaderFieldsTooLarge: 431,
-    UnavailableForLegalReasons: 451,
-    InternalServerError: 500,
-    NotImplemented: 501,
-    BadGateway: 502,
-    ServiceUnavailable: 503,
-    GatewayTimeout: 504,
-    HttpVersionNotSupported: 505,
-    VariantAlsoNegotiates: 506,
-    InsufficientStorage: 507,
-    LoopDetected: 508,
-    NotExtended: 510,
-    NetworkAuthenticationRequired: 511,
-    WebServerReturnsAnUnknownError: 520,
-    WebServerIsDown: 521,
-    ConnectionTimedOut: 522,
-    OriginIsUnreachable: 523,
-    TimeoutOccurred: 524,
-    SslHandshakeFailed: 525,
-    InvalidSslCertificate: 526
-  };
-  Object.entries(HttpStatusCode).forEach(([key, value]) => {
-    if (HttpStatusCode[value] === void 0) {
-      HttpStatusCode[value] = key;
-    }
-  });
-  var HttpStatusCode_default = HttpStatusCode;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/lib/axios.js
-  function createInstance(defaultConfig) {
-    const context = new Axios_default(defaultConfig);
-    const instance = bind(Axios_default.prototype.request, context);
-    utils_default.extend(instance, Axios_default.prototype, context, { allOwnKeys: true });
-    utils_default.extend(instance, context, null, { allOwnKeys: true });
-    instance.create = function create2(instanceConfig) {
-      return createInstance(mergeConfig(defaultConfig, instanceConfig));
-    };
-    return instance;
-  }
-  var axios = createInstance(defaults_default);
-  axios.Axios = Axios_default;
-  axios.CanceledError = CanceledError_default;
-  axios.CancelToken = CancelToken_default;
-  axios.isCancel = isCancel;
-  axios.VERSION = VERSION;
-  axios.toFormData = toFormData_default;
-  axios.AxiosError = AxiosError_default;
-  axios.Cancel = axios.CanceledError;
-  axios.all = function all2(promises) {
-    return Promise.all(promises);
-  };
-  axios.spread = spread;
-  axios.isAxiosError = isAxiosError;
-  axios.mergeConfig = mergeConfig;
-  axios.AxiosHeaders = AxiosHeaders_default;
-  axios.formToJSON = (thing) => formDataToJSON_default(utils_default.isHTMLForm(thing) ? new FormData(thing) : thing);
-  axios.getAdapter = adapters_default.getAdapter;
-  axios.HttpStatusCode = HttpStatusCode_default;
-  axios.default = axios;
-  var axios_default = axios;
-
-  // ../../node_modules/@barchart/common-js/node_modules/axios/index.js
-  var {
-    Axios: Axios2,
-    AxiosError: AxiosError2,
-    CanceledError: CanceledError2,
-    isCancel: isCancel2,
-    CancelToken: CancelToken2,
-    VERSION: VERSION2,
-    all: all3,
-    Cancel,
-    isAxiosError: isAxiosError2,
-    spread: spread2,
-    toFormData: toFormData2,
-    AxiosHeaders: AxiosHeaders2,
-    HttpStatusCode: HttpStatusCode2,
-    formToJSON,
-    getAdapter: getAdapter2,
-    mergeConfig: mergeConfig2,
-    create
-  } = axios_default;
-
-  // ../../node_modules/@barchart/common-js/api/http/Gateway.js
-  var Gateway = class {
-    constructor() {
-    }
-    /**
-     * Invokes a web service endpoint, given the payload supplied.
-     *
-     * @public
-     * @static
-     * @async
-     * @param {Endpoint} endpoint
-     * @param {*=} payload
-     * @returns {Promise<object>}
-     */
-    static async invoke(endpoint, payload) {
-      argumentIsRequired(endpoint, "endpoint", Endpoint, "Endpoint");
-      const pathParameters = endpoint.path.parameters;
-      const headerParameters = endpoint.headers.parameters;
-      const queryParameters = endpoint.query.parameters;
-      const bodyParameters = endpoint.body.parameters;
-      const extractParameter = async (parameter) => {
-        try {
-          const value = await parameter.extractor(payload);
-          return value;
-        } catch {
-          return null;
-        }
-      };
-      const groups = await Promise.all([
-        map(pathParameters, extractParameter),
-        map(headerParameters, extractParameter),
-        map(queryParameters, extractParameter),
-        map(bodyParameters, extractParameter)
-      ]);
-      const pathValues = groups[0];
-      const headerValues = groups[1];
-      const queryValues = groups[2];
-      const bodyValues = groups[3];
-      const parameters = flatten([pathParameters, headerParameters, queryParameters, bodyParameters]);
-      const values = flatten([pathValues, headerValues, queryValues, bodyValues]);
-      const failure = values.reduce((accumulator, value, index) => {
-        let updatedFailure = accumulator;
-        const parameter = parameters[index];
-        if (value === null && !parameter.optional) {
-          if (accumulator === null) {
-            updatedFailure = FailureReason.forRequest({ endpoint }).addItem(FailureType.REQUEST_CONSTRUCTION_FAILURE, null, true);
-          }
-          updatedFailure.addItem(FailureType.REQUEST_PARAMETER_MISSING, { name: parameter.description });
-        }
-        return updatedFailure;
-      }, null);
-      if (failure !== null) {
-        throw failure.format();
-      }
-      const options = {};
-      const url = [];
-      url.push(endpoint.protocol.prefix);
-      url.push(endpoint.host);
-      if (endpoint.port !== endpoint.protocol.defaultPort) {
-        url.push(":");
-        url.push(endpoint.port);
-      }
-      url.push("/");
-      const paths = await pipeline(pathValues.map((value) => (previous) => {
-        let encodedValue;
-        if (nil(value) || undef(value)) {
-          encodedValue = value;
-        } else {
-          encodedValue = value.toString().replace(/\//g, "%2F");
-        }
-        previous.push(encodedValue);
-        return previous;
-      }), []);
-      url.push(paths.join("/"));
-      options.method = verbs.get(endpoint.verb);
-      options.url = url.join("");
-      if (headerParameters.length !== 0) {
-        const headers = await pipeline(headerValues.map((value, i) => (accumulator) => {
-          const parameter = headerParameters[i];
-          accumulator[parameter.key] = value;
-          return accumulator;
-        }), {});
-        options.headers = headers;
-      }
-      if (queryParameters.length !== 0) {
-        const query = await pipeline(queryValues.map((value, i) => (accumulator) => {
-          const parameter = queryParameters[i];
-          accumulator[parameter.key] = value;
-          return accumulator;
-        }), {});
-        options.params = query;
-      }
-      if (bodyParameters.length !== 0) {
-        const body = await pipeline(bodyValues.map((value, i) => (accumulator) => {
-          const parameter = bodyParameters[i];
-          write(accumulator, parameter.key, value);
-          return accumulator;
-        }), {});
-        options.data = body.body;
-      }
-      if (endpoint.credentials) {
-        const credentials = await Promise.all([
-          endpoint.credentials.usernameExtractor(payload),
-          endpoint.credentials.passwordExtractor(payload)
-        ]);
-        options.auth = {
-          username: credentials[0],
-          password: credentials[1]
-        };
-      }
-      const request = endpoint.requestInterceptor ? await endpoint.requestInterceptor.process(options, endpoint) : options;
-      try {
-        const response = await axios_default.request(request);
-        if (endpoint.responseInterceptor) {
-          return await endpoint.responseInterceptor.process(response, endpoint);
-        }
-        return response;
-      } catch (error) {
-        if (endpoint.errorInterceptor) {
-          return await endpoint.errorInterceptor.process(error, endpoint);
-        }
-        throw error;
-      }
-    }
-    /**
-     * Returns a string representation.
-     *
-     * @public
-     * @returns {string}
-     */
-    toString() {
-      return "[Gateway]";
-    }
-  };
-  var verbs = /* @__PURE__ */ new Map();
-  verbs.set(VerbType.GET, "get");
-  verbs.set(VerbType.DELETE, "delete");
-  verbs.set(VerbType.POST, "post");
-  verbs.set(VerbType.PUT, "put");
-  verbs.set(VerbType.PATCH, "patch");
-
   // lib/providers/InstrumentProvider.js
   var DEFAULT_MAXIMUM_WAIT_BEFORE_TIMEOUT_IN_MILLISECONDS = 3 * 1e3;
   var regex = {};
@@ -21466,12 +19710,13 @@
       return result;
     }
     /**
-     * Returns a promise for metadata for multiple instruments.
+     * Returns metadata for multiple instruments. Each requested symbol has a result,
+     * with a null instrument when the symbol is not found.
      *
      * @public
      * @async
      * @param {String[]} symbols
-     * @returns {Promise<Object>}
+     * @returns {Promise<Array<{symbol: String, instrument: Object|null}>>}
      */
     async getInstruments(symbols) {
       argumentIsArray(symbols, "symbols", String);
@@ -21485,12 +19730,10 @@
         const reason = e === "timeout" ? "timed out" : "an unspecified error";
         throw `Instrument lookup for [ ${symbolList} ] failed due to ${reason}`;
       }
-      if (result.instruments === null) {
+      if (!array(result)) {
         throw `Instrument lookup for [ ${symbolList} ] failed, no instruments were returned`;
       }
-      if (array(result.instruments)) {
-        result.instruments.forEach(normalizeInstrument);
-      }
+      result.forEach((row) => normalizeInstrument(row.instrument));
       return result;
     }
     toString() {
@@ -21515,183 +19758,6 @@
       }
     }
   }
-
-  // ../../node_modules/@barchart/common-js/collections/specialized/TimeMap.js
-  var TimeMap = class {
-    #duration;
-    #map;
-    /**
-     * @param {number} duration - The time to live, in milliseconds.
-     */
-    constructor(duration) {
-      argumentIsValid(duration, "duration", (x) => positive(x), "is positive");
-      this.#duration = duration;
-      this.#map = {};
-    }
-    /**
-     * Returns true, if the map contains the item; otherwise false.
-     *
-     * @public
-     * @param {string} key
-     * @returns {boolean}
-     */
-    has(key) {
-      argumentIsRequired(key, "key", String);
-      let exists = Object.prototype.hasOwnProperty.call(this.#map, key);
-      if (exists) {
-        const item = this.#map[key];
-        if (!item.valid) {
-          this.remove(key);
-          exists = false;
-        }
-      }
-      return exists;
-    }
-    /**
-     * Puts an item into the map.
-     *
-     * @public
-     * @param {string} key
-     * @param {*} value
-     */
-    put(key, value) {
-      argumentIsRequired(key, "key", String);
-      this.#map[key] = new Item(key, value, (/* @__PURE__ */ new Date()).getTime() + this.#duration);
-    }
-    /**
-     * Puts an item into the map.
-     *
-     * @public
-     * @param {string} key
-     * @param {*} value
-     */
-    set(key, value) {
-      this.put(key, value);
-    }
-    /**
-     * Gets an item from the map, returning a null value if the no item
-     * for the given key exists.
-     *
-     * @public
-     * @param {string} key
-     * @returns {*|null}
-     */
-    get(key) {
-      argumentIsRequired(key, "key", String);
-      let returnRef = null;
-      if (this.has(key)) {
-        returnRef = this.#map[key].value;
-      }
-      return returnRef;
-    }
-    /**
-     * Removes an item from the map.
-     *
-     * @public
-     * @param {string} key
-     */
-    remove(key) {
-      argumentIsRequired(key, "key", String);
-      delete this.#map[key];
-    }
-    /**
-     * Removes an item from the map.
-     *
-     * @public
-     * @param {string} key
-     */
-    delete(key) {
-      this.remove(key);
-    }
-    /**
-     * Returns a string representation.
-     *
-     * @public
-     * @returns {string}
-     */
-    toString() {
-      return "[TimeMap]";
-    }
-  };
-  var Item = class {
-    #key;
-    #value;
-    #expiration;
-    constructor(key, value, expiration) {
-      this.#key = key;
-      this.#value = value;
-      this.#expiration = expiration;
-    }
-    get key() {
-      return this.#key;
-    }
-    get value() {
-      return this.#value;
-    }
-    get valid() {
-      return this.#expiration > (/* @__PURE__ */ new Date()).getTime();
-    }
-  };
-
-  // lib/providers/InstrumentProviderCache.js
-  var MAXIMUM_CACHE_AGE_IN_MILLISECONDS = 15 * 60 * 1e3;
-  var InstrumentProviderCache = class {
-    #provider;
-    #cache;
-    constructor(provider, cacheDuration) {
-      argumentIsRequired(provider, "provider", InstrumentProvider, "InstrumentProvider");
-      this.#provider = provider;
-      this.#cache = new TimeMap(cacheDuration || MAXIMUM_CACHE_AGE_IN_MILLISECONDS);
-    }
-    /**
-     * Returns a promise for instrument metadata from an internal cache. If the instrument
-     * does not exist in the cache, or the data has expired, then a new request for the
-     * instrument is made using the {@link InstrumentProvider}.
-     *
-     * @public
-     * @async
-     * @param {String} symbol
-     * @returns {Promise<Object>}
-     */
-    async getInstrument(symbol) {
-      argumentIsRequired(symbol, "symbol", String);
-      const cached = this.#cache.get(symbol);
-      if (cached !== null) {
-        return cached;
-      }
-      const profile = await this.#provider.getInstrument(symbol);
-      if (profile) {
-        this.#cache.put(symbol, profile);
-        return profile;
-      }
-    }
-    toString() {
-      return "[InstrumentProviderCache]";
-    }
-  };
-
-  // test/specs/providers/InstrumentProviderCacheSpec.js
-  describe("When reading through the instrument cache", () => {
-    "use strict";
-    it("reuses a successfully resolved profile", async () => {
-      const provider = new InstrumentProvider();
-      const cache = new InstrumentProviderCache(provider);
-      const profile = { instrument: { symbol: "AAPL" } };
-      spyOn(provider, "getInstrument").and.resolveTo(profile);
-      await cache.getInstrument("AAPL");
-      expect(await cache.getInstrument("AAPL")).toBe(profile);
-      expect(provider.getInstrument).toHaveBeenCalledTimes(1);
-    });
-    it("returns undefined for an empty result and retries the next lookup", async () => {
-      const provider = new InstrumentProvider();
-      const cache = new InstrumentProviderCache(provider);
-      const profile = { instrument: { symbol: "AAPL" } };
-      spyOn(provider, "getInstrument").and.resolveTo(null);
-      expect(await cache.getInstrument("AAPL")).toBeUndefined();
-      provider.getInstrument.and.resolveTo(profile);
-      expect(await cache.getInstrument("AAPL")).toBe(profile);
-    });
-  });
 
   // test/specs/providers/InstrumentProviderSpec.js
   describe("After the InstrumentProvider utility is initialized", () => {
@@ -21735,19 +19801,29 @@
       let result;
       beforeEach(async () => {
         provider = new InstrumentProvider();
-        spyOn(Gateway, "invoke").and.resolveTo({
-          instruments: [
-            {
+        spyOn(Gateway, "invoke").and.resolveTo([
+          {
+            symbol: "^BTCUSD",
+            instrument: {
               name: "Bitcoin - USD",
-              symbolType: 18
-            },
-            {
-              name: "Tesla Inc.",
-              symbolType: 1
+              symbolType: 18,
+              currency: null
             }
-          ]
-        });
-        result = await provider.getInstruments(["XDTE", "TSLA", "OIY00"]);
+          },
+          {
+            symbol: "TSLA",
+            instrument: {
+              name: "Tesla Inc",
+              symbolType: 1,
+              currency: "USD"
+            }
+          },
+          {
+            symbol: "MISSING",
+            instrument: null
+          }
+        ]);
+        result = await provider.getInstruments(["^BTCUSD", "TSLA", "MISSING"]);
       });
       it("should call the instruments endpoint with a comma-separated symbols query parameter", () => {
         const endpoint = Gateway.invoke.calls.argsFor(0)[0];
@@ -21759,19 +19835,30 @@
         }).toEqual({
           pathKeys: ["instruments"],
           queryKeys: ["symbols"],
-          symbols: "XDTE,TSLA,OIY00"
+          symbols: "^BTCUSD,TSLA,MISSING"
         });
       });
       it("should normalize crypto instrument metadata in batch responses", () => {
-        expect(result.instruments).toEqual([
+        expect(result).toEqual([
           {
-            currency: "USD",
-            name: "Bitcoin",
-            symbolType: 999
+            symbol: "^BTCUSD",
+            instrument: {
+              currency: "USD",
+              name: "Bitcoin",
+              symbolType: 999
+            }
           },
           {
-            name: "Tesla Inc.",
-            symbolType: 1
+            symbol: "TSLA",
+            instrument: {
+              name: "Tesla Inc",
+              symbolType: 1,
+              currency: "USD"
+            }
+          },
+          {
+            symbol: "MISSING",
+            instrument: null
           }
         ]);
       });
@@ -21780,9 +19867,9 @@
       spyOn(Gateway, "invoke").and.resolveTo({ instrument: null });
       await expectAsync(new InstrumentProvider().getInstrument("MISSING")).toBeRejectedWith("Instrument lookup for [ MISSING ] failed, the instrument does not exist");
     });
-    it("rejects with the original message when a batch response has no instruments", async () => {
-      spyOn(Gateway, "invoke").and.resolveTo({ instruments: null });
-      await expectAsync(new InstrumentProvider().getInstruments(["AAPL", "TSLA"])).toBeRejectedWith("Instrument lookup for [ AAPL,TSLA ] failed, no instruments were returned");
+    it("rejects when the batch endpoint returns an error object", async () => {
+      spyOn(Gateway, "invoke").and.resolveTo({ error: "No symbols specified" });
+      await expectAsync(new InstrumentProvider().getInstruments([""])).toBeRejectedWith("Instrument lookup for [  ] failed, no instruments were returned");
     });
     it("maps a timeout rejection to the existing timeout message", async () => {
       spyOn(Gateway, "invoke").and.rejectWith("timeout");
@@ -21794,8 +19881,249 @@
     });
   });
 
-  // test/specs/serialization/PositionSchemaSpec.js
-  var import_UnitCode2 = __toESM(require_UnitCode(), 1);
+  // ../../node_modules/@barchart/common-market-js/data/UnitCode.js
+  var UnitCode = class _UnitCode extends Enum {
+    #baseCode;
+    #decimalDigits;
+    #supportsFractions;
+    #fractionFactor;
+    #fractionDigits;
+    #fractionFactorSpecial;
+    #fractionDigitsSpecial;
+    /**
+     * @param {string} code
+     * @param {number} baseCode
+     * @param {number} decimalDigits - When formatting a price as a decimal value, the number of decimal places to display.
+     * @param {boolean} supportsFractions - As an alternative to decimal-formatted prices, some instruments support fractional representations.
+     * @param {number=} fractionFactor - The count of discrete prices which a unit can be divided into (e.g. a US dollar can be divided into 100 cents). By default, this is also the implied denominator in fractional notation (e.g. 3.6875 equals 3 and 22/32 — which is represented in fractional notation as "3-22", where the denominator of 32 is implied).
+     * @param {number=} fractionDigits - The number of digits of the fraction's numerator to display (e.g. using two digits, the fraction 22/32 is shown as "0-22"; using three digits, the fraction 22.375/32 is shown as "0-223").
+     * @param {number=} fractionFactorSpecial - Special fraction factors refer to the CME tick notation scheme (read more [here](https://www.cmegroup.com/confluence/display/EPICSANDBOX/Fractional+Pricing+-+Tick+and+Decimal+Conversions)). For example, the CME notation for 0.51171875 (in 1/8ths of 1/32nds) is "0-163", where the numerator of "163" means 16 thirty-seconds and 3 eighths of a thirty-second, where the actual fraction is 16.3[75] / 32, which equals 0.51171875.
+     * @param {number=} fractionDigitsSpecial - The number of digits of the fraction's numerator to display, when formatting in CME tick notation. For example, the notation "0-163" (in 1/8ths of 1/32nds) equates to the fraction of 16.375/32. This notation is limited to three digits (163) and omits the trailing two digits (75).
+     */
+    constructor(code, baseCode, decimalDigits, supportsFractions, fractionFactor, fractionDigits, fractionFactorSpecial, fractionDigitsSpecial) {
+      super(code, code);
+      this.#baseCode = baseCode;
+      this.#decimalDigits = decimalDigits;
+      this.#supportsFractions = supportsFractions;
+      if (supportsFractions) {
+        this.#fractionFactor = fractionFactor;
+        this.#fractionDigits = fractionDigits;
+        this.#fractionFactorSpecial = fractionFactorSpecial || fractionFactor;
+        this.#fractionDigitsSpecial = fractionDigitsSpecial || fractionDigits;
+      } else {
+        this.#fractionFactor = void 0;
+        this.#fractionDigits = void 0;
+        this.#fractionFactorSpecial = void 0;
+        this.#fractionDigitsSpecial = void 0;
+      }
+    }
+    /**
+     * The numeric counterpart of a "unit" code.
+     *
+     * @public
+     * @returns {number}
+     */
+    get baseCode() {
+      return this.#baseCode;
+    }
+    /**
+     * The single character "unit" code.
+     *
+     * @public
+     * @returns {string}
+     */
+    get unitCode() {
+      return this.code;
+    }
+    /**
+     * When formatting in decimal mode, the number of digits to show after the
+     * decimal point.
+     *
+     * @public
+     * @returns {number}
+     */
+    get decimalDigits() {
+      return this.#decimalDigits;
+    }
+    /**
+     * Indicates if formatting can use the alternative to decimal notation -- that
+     * is, fractional notation.
+     *
+     * @public
+     * @returns {boolean}
+     */
+    get supportsFractions() {
+      return this.#supportsFractions;
+    }
+    /**
+     * The count of discrete prices which a unit can be divided into (e.g. a US dollar can be divided
+     * into 100 cents). By default, this is also the implied denominator in fractional notation (e.g. 3.6875
+     * equals 3 and 22/32 — which is represented in fractional notation as "3-22", where the denominator of 32
+     * is implied).
+     *
+     * @public
+     * @returns {number|undefined}
+     */
+    get fractionFactor() {
+      return this.#fractionFactor;
+    }
+    /**
+     * The number of digits of the fraction's numerator to display (e.g. using two digits, the fraction 22/32 is
+     * shown as "0-22"; using three digits, the fraction 22.375/32 is shown as "0-223").
+     *
+     * @public
+     * @returns {number|undefined}
+     */
+    get fractionDigits() {
+      return this.#fractionDigits;
+    }
+    /**
+     * Special fraction factors refer to the CME tick notation scheme (read more [here](https://www.cmegroup.com/confluence/display/EPICSANDBOX/Fractional+Pricing+-+Tick+and+Decimal+Conversions)).
+     *
+     * @public
+     * @returns {number|undefined}
+     */
+    get fractionFactorSpecial() {
+      return this.#fractionFactorSpecial;
+    }
+    /**
+     * Same as {@link UnitCode#fractionDigits} for "special" fractions.
+     *
+     * @public
+     * @returns {number|undefined}
+     */
+    get fractionDigitsSpecial() {
+      return this.#fractionDigitsSpecial;
+    }
+    /**
+     * The number of digits of the fraction's numerator to display, when formatting
+     * in CME tick notation. For example, the notation "0-163" (in 1/8ths of 1/32nds) equates
+     * to the fraction of 16.375/32. This notation is limited to three digits (163)
+     * and omits the trailing two digits (75).
+     *
+     * @public
+     * @param {boolean=} special
+     * @returns {number|undefined}
+     */
+    getFractionFactor(special) {
+      return special === true ? this.#fractionFactorSpecial : this.#fractionFactor;
+    }
+    /**
+     * Returns the {@link UnitCode#fractionDigits} or {@link UnitCode#fractionDigitsSpecial} value.
+     *
+     * @public
+     * @param {boolean=} special
+     * @returns {number|undefined}
+     */
+    getFractionDigits(special) {
+      return special === true ? this.#fractionDigitsSpecial : this.#fractionDigits;
+    }
+    /**
+     * Determines the minimum price fluctuation. In other words, multiples
+     * of this value determine the set of valid quote and trade prices
+     * for an instrument.
+     *
+     * @public
+     * @param {number} tickIncrement - The instrument tick increment.
+     * @returns {number}
+     */
+    getMinimumTick(tickIncrement) {
+      argumentIsValid(tickIncrement, "tickIncrement", integer, "must be an integer");
+      const one = new Decimal(1);
+      const ten = new Decimal(10);
+      let discretePrice;
+      if (this.supportsFractions) {
+        discretePrice = one.divide(this.#fractionFactor);
+      } else {
+        discretePrice = one.divide(ten.raise(this.#decimalDigits));
+      }
+      const minimumTick = discretePrice.multiply(tickIncrement);
+      return minimumTick.toFloat();
+    }
+    /**
+     * Returns the change in value of a position when the instrument's price moves
+     * up by the minimum tick.
+     *
+     * @public
+     * @param {number} tickIncrement - The instrument tick increment.
+     * @param {number} pointValue - The value of a one-point price change.
+     * @returns {number}
+     */
+    getMinimumTickValue(tickIncrement, pointValue) {
+      argumentIsValid(tickIncrement, "tickIncrement", integer, "must be an integer");
+      argumentIsValid(pointValue, "pointValue", number, "must be a number");
+      const minimumTick = new Decimal(this.getMinimumTick(tickIncrement));
+      const minimumTickValue = minimumTick.multiply(pointValue);
+      return minimumTickValue.toFloat();
+    }
+    /**
+     * Rounds a value to the nearest valid tick.
+     *
+     * @param {number|Decimal} value - The price to round.
+     * @param {number|Decimal} minimumTick - The minimum tick size (see {@link UnitCode#getMinimumTick})
+     * @param {boolean=} roundToZero - When true, the rounding will always go towards zero.
+     * @returns {number}
+     */
+    roundToNearestTick(value, minimumTick, roundToZero) {
+      argumentIsValid(value, "value", (x) => number(x) || x instanceof Decimal, "must be a number primitive or a Decimal instance");
+      argumentIsValid(minimumTick, "minimumTick", (x) => number(x) || x instanceof Decimal, "must be a number primitive or a Decimal instance");
+      argumentIsOptional(roundToZero, "roundToZero", Boolean);
+      let valueToUse;
+      if (value instanceof Decimal) {
+        valueToUse = value;
+      } else {
+        valueToUse = new Decimal(value);
+      }
+      let ticks = valueToUse.divide(minimumTick);
+      let remainder = valueToUse.mod(minimumTick);
+      if (!remainder.getIsZero()) {
+        ticks = ticks.round(0, boolean(roundToZero) && roundToZero ? Decimal.ROUNDING_MODE.DOWN : Decimal.ROUNDING_MODE.NORMAL);
+      }
+      return ticks.multiply(minimumTick).toFloat();
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+      return `[UnitCode (code=${this.code})]`;
+    }
+    /**
+     * Converts a unit code character into a {@link UnitCode} enumeration item.
+     *
+     * @public
+     * @static
+     * @param {string} code
+     * @returns {UnitCode|null}
+     */
+    static parse(code) {
+      return Enum.fromCode(_UnitCode, code);
+    }
+    /**
+     * Converts a numeric "base" code into a {@link UnitCode} item.
+     *
+     * @public
+     * @static
+     * @param {number} code
+     * @returns {UnitCode|null}
+     */
+    static fromBaseCode(code) {
+      return Enum.getItems(_UnitCode).find((x) => x.baseCode === code) || null;
+    }
+  };
+  var TWO = new UnitCode("2", -1, 3, true, 8, 1);
+  var THREE = new UnitCode("3", -2, 4, true, 16, 2);
+  var FOUR = new UnitCode("4", -3, 5, true, 32, 2);
+  var FIVE = new UnitCode("5", -4, 6, true, 64, 2, 320, 3);
+  var SIX = new UnitCode("6", -5, 7, true, 128, 3, 320, 3);
+  var SEVEN = new UnitCode("7", -6, 8, true, 256, 3, 320, 3);
+  var EIGHT = new UnitCode("8", 0, 0, false);
+  var NINE = new UnitCode("9", 1, 1, false);
+  var A = new UnitCode("A", 2, 2, false);
+  var B = new UnitCode("B", 3, 3, false);
+  var C = new UnitCode("C", 4, 4, false);
+  var D = new UnitCode("D", 5, 5, false);
+  var E = new UnitCode("E", 6, 6, false);
+  var F = new UnitCode("F", 7, 7, false);
 
   // ../../node_modules/@barchart/common-js/lang/AdHoc.js
   var AdHoc = class _AdHoc {
@@ -22665,9 +20993,6 @@
     }
   };
 
-  // lib/serialization/PositionSchema.js
-  var import_UnitCode = __toESM(require_UnitCode(), 1);
-
   // lib/data/OptionSide.js
   var OptionSide = class _OptionSide extends Enum {
     constructor(code, description) {
@@ -22809,26 +21134,11 @@
       return "[PositionSchema]";
     }
   };
-  var UnitCodeDataType = class extends DataType {
-    constructor() {
-      super(
-        "UnitCode",
-        null,
-        import_UnitCode.default.parse,
-        (value) => value instanceof import_UnitCode.default,
-        (value) => typeof value === "string" ? import_UnitCode.default.parse(value) : value
-      );
-    }
-    get enumerationType() {
-      return import_UnitCode.default;
-    }
-  };
-  var unitCodeDataType = new UnitCodeDataType();
   var complete = new PositionSchema(
-    SchemaBuilder.withName("complete").withField("user", DataType.STRING).withField("portfolio", DataType.STRING).withField("instrument.id", DataType.STRING).withField("instrument.name", DataType.STRING).withField("instrument.type", DataType.forEnum(InstrumentType, "InstrumentType")).withField("instrument.code", unitCodeDataType, true).withField("instrument.currency", DataType.forEnum(Currency, "Currency")).withField("instrument.exchange", DataType.STRING, true).withField("instrument.delist", DataType.DAY, true).withField("instrument.future.expiration", DataType.DAY, true).withField("instrument.future.tick", DataType.DECIMAL, true).withField("instrument.future.value", DataType.DECIMAL, true).withField("instrument.option.underlying", DataType.STRING, true).withField("instrument.option.expiration", DataType.DAY, true).withField("instrument.option.side", DataType.forEnum(OptionSide, "OptionSide"), true).withField("instrument.option.strike", DataType.DECIMAL, true).withField("instrument.option.multiplier", DataType.DECIMAL, true).withField("instrument.option.tick", DataType.DECIMAL, true).withField("instrument.option.value", DataType.DECIMAL, true).withField("instrument.symbol.barchart", DataType.STRING, true).withField("instrument.symbol.display", DataType.STRING, true).withField("position", DataType.STRING).withField("transaction", DataType.NUMBER).withField("opening.date", DataType.DAY, true).withField("closing.date", DataType.DAY, true).withField("cash", DataType.BOOLEAN, true).withField("reinvest", DataType.BOOLEAN, true).withField("valuation", DataType.forEnum(ValuationType, "ValuationType")).withField("snapshot.date", DataType.DAY).withField("snapshot.open", DataType.DECIMAL).withField("snapshot.direction", DataType.forEnum(PositionDirection, "PositionDirection")).withField("snapshot.buys", DataType.DECIMAL).withField("snapshot.sells", DataType.DECIMAL).withField("snapshot.gain", DataType.DECIMAL).withField("snapshot.basis", DataType.DECIMAL).withField("snapshot.income", DataType.DECIMAL).withField("snapshot.dividends", DataType.DECIMAL, true).withField("snapshot.value", DataType.DECIMAL).withField("snapshot.initial", DataType.forEnum(PositionDirection, "PositionDirection"), true).withField("latest.date", DataType.DAY).withField("latest.gain", DataType.DECIMAL).withField("legacy.system", DataType.STRING, true).withField("legacy.user", DataType.STRING, true).withField("legacy.portfolio", DataType.STRING, true).withField("legacy.position", DataType.STRING, true).withField("system.version", DataType.NUMBER, true).withField("system.calculate.processors", DataType.NUMBER, true).withField("system.locked", DataType.BOOLEAN, true).withField("root", DataType.STRING, true).schema
+    SchemaBuilder.withName("complete").withField("user", DataType.STRING).withField("portfolio", DataType.STRING).withField("instrument.id", DataType.STRING).withField("instrument.name", DataType.STRING).withField("instrument.type", DataType.forEnum(InstrumentType, "InstrumentType")).withField("instrument.code", DataType.forEnum(UnitCode, "UnitCode"), true).withField("instrument.currency", DataType.forEnum(Currency, "Currency")).withField("instrument.exchange", DataType.STRING, true).withField("instrument.delist", DataType.DAY, true).withField("instrument.future.expiration", DataType.DAY, true).withField("instrument.future.tick", DataType.DECIMAL, true).withField("instrument.future.value", DataType.DECIMAL, true).withField("instrument.option.underlying", DataType.STRING, true).withField("instrument.option.expiration", DataType.DAY, true).withField("instrument.option.side", DataType.forEnum(OptionSide, "OptionSide"), true).withField("instrument.option.strike", DataType.DECIMAL, true).withField("instrument.option.multiplier", DataType.DECIMAL, true).withField("instrument.option.tick", DataType.DECIMAL, true).withField("instrument.option.value", DataType.DECIMAL, true).withField("instrument.symbol.barchart", DataType.STRING, true).withField("instrument.symbol.display", DataType.STRING, true).withField("position", DataType.STRING).withField("transaction", DataType.NUMBER).withField("opening.date", DataType.DAY, true).withField("closing.date", DataType.DAY, true).withField("cash", DataType.BOOLEAN, true).withField("reinvest", DataType.BOOLEAN, true).withField("valuation", DataType.forEnum(ValuationType, "ValuationType")).withField("snapshot.date", DataType.DAY).withField("snapshot.open", DataType.DECIMAL).withField("snapshot.direction", DataType.forEnum(PositionDirection, "PositionDirection")).withField("snapshot.buys", DataType.DECIMAL).withField("snapshot.sells", DataType.DECIMAL).withField("snapshot.gain", DataType.DECIMAL).withField("snapshot.basis", DataType.DECIMAL).withField("snapshot.income", DataType.DECIMAL).withField("snapshot.dividends", DataType.DECIMAL, true).withField("snapshot.value", DataType.DECIMAL).withField("snapshot.initial", DataType.forEnum(PositionDirection, "PositionDirection"), true).withField("latest.date", DataType.DAY).withField("latest.gain", DataType.DECIMAL).withField("legacy.system", DataType.STRING, true).withField("legacy.user", DataType.STRING, true).withField("legacy.portfolio", DataType.STRING, true).withField("legacy.position", DataType.STRING, true).withField("system.version", DataType.NUMBER, true).withField("system.calculate.processors", DataType.NUMBER, true).withField("system.locked", DataType.BOOLEAN, true).withField("root", DataType.STRING, true).schema
   );
   var client = new PositionSchema(
-    SchemaBuilder.withName("client").withField("user", DataType.STRING).withField("portfolio", DataType.STRING).withField("instrument.id", DataType.STRING).withField("instrument.name", DataType.STRING).withField("instrument.type", DataType.forEnum(InstrumentType, "InstrumentType")).withField("instrument.code", unitCodeDataType, true).withField("instrument.currency", DataType.forEnum(Currency, "Currency")).withField("instrument.exchange", DataType.STRING, true).withField("instrument.delist", DataType.DAY, true).withField("instrument.future.expiration", DataType.DAY, true).withField("instrument.future.tick", DataType.DECIMAL, true).withField("instrument.future.value", DataType.DECIMAL, true).withField("instrument.option.underlying", DataType.STRING, true).withField("instrument.option.expiration", DataType.DAY, true).withField("instrument.option.side", DataType.forEnum(OptionSide, "OptionSide"), true).withField("instrument.option.strike", DataType.DECIMAL, true).withField("instrument.option.multiplier", DataType.DECIMAL, true).withField("instrument.option.tick", DataType.DECIMAL, true).withField("instrument.option.value", DataType.DECIMAL, true).withField("instrument.symbol.barchart", DataType.STRING, true).withField("instrument.symbol.display", DataType.STRING, true).withField("position", DataType.STRING).withField("transaction", DataType.NUMBER).withField("opening.date", DataType.DAY, true).withField("closing.date", DataType.DAY, true).withField("cash", DataType.BOOLEAN, true).withField("reinvest", DataType.BOOLEAN, true).withField("valuation", DataType.forEnum(ValuationType, "ValuationType")).withField("snapshot.date", DataType.DAY).withField("snapshot.open", DataType.DECIMAL).withField("snapshot.direction", DataType.forEnum(PositionDirection, "PositionDirection")).withField("snapshot.buys", DataType.DECIMAL).withField("snapshot.sells", DataType.DECIMAL).withField("snapshot.gain", DataType.DECIMAL).withField("snapshot.basis", DataType.DECIMAL).withField("snapshot.income", DataType.DECIMAL).withField("snapshot.dividends", DataType.DECIMAL, true).withField("snapshot.value", DataType.DECIMAL).withField("snapshot.initial", DataType.forEnum(PositionDirection, "PositionDirection"), true).withField("latest.date", DataType.DAY).withField("latest.gain", DataType.DECIMAL).withField("system.calculate.processors", DataType.NUMBER, true).withField("system.locked", DataType.BOOLEAN, true).withField("previous", DataType.NUMBER, true).schema
+    SchemaBuilder.withName("client").withField("user", DataType.STRING).withField("portfolio", DataType.STRING).withField("instrument.id", DataType.STRING).withField("instrument.name", DataType.STRING).withField("instrument.type", DataType.forEnum(InstrumentType, "InstrumentType")).withField("instrument.code", DataType.forEnum(UnitCode, "UnitCode"), true).withField("instrument.currency", DataType.forEnum(Currency, "Currency")).withField("instrument.exchange", DataType.STRING, true).withField("instrument.delist", DataType.DAY, true).withField("instrument.future.expiration", DataType.DAY, true).withField("instrument.future.tick", DataType.DECIMAL, true).withField("instrument.future.value", DataType.DECIMAL, true).withField("instrument.option.underlying", DataType.STRING, true).withField("instrument.option.expiration", DataType.DAY, true).withField("instrument.option.side", DataType.forEnum(OptionSide, "OptionSide"), true).withField("instrument.option.strike", DataType.DECIMAL, true).withField("instrument.option.multiplier", DataType.DECIMAL, true).withField("instrument.option.tick", DataType.DECIMAL, true).withField("instrument.option.value", DataType.DECIMAL, true).withField("instrument.symbol.barchart", DataType.STRING, true).withField("instrument.symbol.display", DataType.STRING, true).withField("position", DataType.STRING).withField("transaction", DataType.NUMBER).withField("opening.date", DataType.DAY, true).withField("closing.date", DataType.DAY, true).withField("cash", DataType.BOOLEAN, true).withField("reinvest", DataType.BOOLEAN, true).withField("valuation", DataType.forEnum(ValuationType, "ValuationType")).withField("snapshot.date", DataType.DAY).withField("snapshot.open", DataType.DECIMAL).withField("snapshot.direction", DataType.forEnum(PositionDirection, "PositionDirection")).withField("snapshot.buys", DataType.DECIMAL).withField("snapshot.sells", DataType.DECIMAL).withField("snapshot.gain", DataType.DECIMAL).withField("snapshot.basis", DataType.DECIMAL).withField("snapshot.income", DataType.DECIMAL).withField("snapshot.dividends", DataType.DECIMAL, true).withField("snapshot.value", DataType.DECIMAL).withField("snapshot.initial", DataType.forEnum(PositionDirection, "PositionDirection"), true).withField("latest.date", DataType.DAY).withField("latest.gain", DataType.DECIMAL).withField("system.calculate.processors", DataType.NUMBER, true).withField("system.locked", DataType.BOOLEAN, true).withField("previous", DataType.NUMBER, true).schema
   );
   var update = new PositionSchema(
     SchemaBuilder.withName("update").withField("portfolio", DataType.STRING).withField("position", DataType.STRING).withField("mapping.name", DataType.STRING, true).withField("mapping.type", DataType.forEnum(InstrumentType, "InstrumentType"), true).withField("mapping.currency", DataType.forEnum(Currency, "Currency"), true).withField("mapping.symbol.barchart", DataType.STRING, true).withField("mapping.symbol.display", DataType.STRING, true).withField("cash", DataType.BOOLEAN, true).withField("reinvest", DataType.BOOLEAN, true).schema
@@ -22889,15 +21199,24 @@
         serialized = JSON.stringify(position2);
       });
       [PositionSchema.COMPLETE, PositionSchema.CLIENT].forEach((schema) => {
+        it(`should expose the market data unit code type through the ${schema.code} schema`, () => {
+          const field = schema.schema.fields.find((field2) => field2.name === "instrument.code");
+          expect(field.dataType.enumerationType).toBe(UnitCode);
+        });
         it(`should restore a market data unit code through the ${schema.code} schema`, () => {
           const { currency, ...instrument2 } = position2.instrument;
           const futurePosition = { ...position2, instrument: { ...instrument2, type: "FUTURE", code: "2", currency } };
           const restored = JSON.parse(JSON.stringify(futurePosition), schema.schema.getReviver());
           const formatted = schema.schema.format(futurePosition);
-          const expected = import_UnitCode2.default.parse("2");
-          expect(expected).toBeInstanceOf(import_UnitCode2.default);
+          const expected = UnitCode.parse("2");
+          expect(expected).toBeInstanceOf(UnitCode);
           expect(restored.instrument.code).toBe(expected);
           expect(formatted.instrument.code).toBe(expected);
+        });
+        it(`should serialize a market data unit code as a string through the ${schema.code} schema`, () => {
+          const futurePosition = { ...position2, instrument: { ...position2.instrument, type: InstrumentType.FUTURE, code: UnitCode.parse("2") } };
+          const serialized2 = JSON.stringify(schema.schema.format(futurePosition));
+          expect(JSON.parse(serialized2).instrument.code).toBe("2");
         });
         it(`should preserve the option underlying through the ${schema.code} schema`, () => {
           const optionPosition = JSON.parse(serialized, PositionSchema.CLIENT.schema.getReviver());
