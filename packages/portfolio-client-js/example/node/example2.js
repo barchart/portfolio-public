@@ -1,10 +1,10 @@
-const process = require('process');
+import process from 'node:process';
 
-const PortfolioGateway = require('./../../lib/gateway/PortfolioGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import PortfolioGateway from '../../lib/gateway/PortfolioGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
-const Currency = require('@barchart/common-js/lang/Currency'),
-	Timezones = require('@barchart/common-js/lang/Timezones');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Timezones from '@barchart/common-js/lang/Timezones.js';
 
 console.info(`Example: Starting Node.js example script #2 (create a new portfolio)`);
 
@@ -43,43 +43,46 @@ if (typeof(contextId) !== 'string' || contextId.length === 0) {
 
 console.info(`Example: Initializing PortfolioGateway and connecting to test environment as [ ${userId}@${contextId} ].`);
 
-PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId)).then((pg) => {
-	portfolioGateway = pg;
+async function main() {
+	try {
+		portfolioGateway = await PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId));
 
-	console.info(`Example: Creating a new portfolio.`);
+		console.info(`Example: Creating a new portfolio.`);
 
-	const data = {
-		name: 'My First Portfolio',
-		timezone: Timezones.AMERICA_NEW_YORK,
-		defaults: {
-			cash: false,
-			currency: Currency.USD,
-			reinvest: false
-		},
-		miscellany: {
-			hello: 'Bryan'
-		},
-		email: {
-			times: [ '03:00', '16:45' ],
-			format: 'My Portfolio',
-			csv: true
+		const data = {
+			name: 'My First Portfolio',
+			timezone: Timezones.AMERICA_NEW_YORK,
+			defaults: {
+				cash: false,
+				currency: Currency.USD,
+				reinvest: false
+			},
+			miscellany: {
+				hello: 'Bryan'
+			},
+			email: {
+				times: [ '03:00', '16:45' ],
+				format: 'My Portfolio',
+				csv: true
+			}
+		};
+
+		const portfolio = await portfolioGateway.createPortfolio(data);
+
+		console.info(`Example: Created portfolio [ ${portfolio.portfolio} ].`);
+
+		console.info(`Example: Node.js example script #2 completed normally.`);
+	} catch (e) {
+		console.info(`Example: Node.js example script #2 failed.`, e);
+	} finally {
+		if (portfolioGateway !== null) {
+			console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+
+			portfolioGateway.dispose();
 		}
-	};
 
-	return portfolioGateway.createPortfolio(data)
-		.then((portfolio) => {
-			console.info(`Example: Created portfolio [ ${portfolio.portfolio} ].`);
-		});
-}).then(() => {
-	console.info(`Example: Node.js example script #2 completed normally.`);
-}).catch((e) => {
-	console.info(`Example: Node.js example script #2 failed.`, e);
-}).then(() => {
-	if (portfolioGateway !== null) {
-		console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
-
-		portfolioGateway.dispose();
+		console.info(`Example: Node.js example script #2 terminating.`);
 	}
+}
 
-	console.info(`Example: Node.js example script #2 terminating.`);
-});
+main();

@@ -1,7 +1,7 @@
-const process = require('process');
+import process from 'node:process';
 
-const PortfolioGateway = require('./../../lib/gateway/PortfolioGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import PortfolioGateway from '../../lib/gateway/PortfolioGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
 console.info(`Example: Starting Node.js example script #7 (query value-of-time statistics)`);
 
@@ -40,44 +40,40 @@ if (typeof(contextId) !== 'string' || contextId.length === 0) {
 
 console.info(`Example: Initializing PortfolioGateway and connecting to test environment as [ ${userId}@${contextId} ].`);
 
-PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId)).then((pg) => {
-	portfolioGateway = pg;
+async function main() {
+	try {
+		portfolioGateway = await PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId));
 
-	console.info(`Example: Querying all portfolios for user [ ${userId}@${contextId} ].`);
+		console.info(`Example: Querying all portfolios for user [ ${userId}@${contextId} ].`);
 
-	return portfolioGateway.readPortfolios()
-		.then((portfolios) => {
-			console.info(`Example: Successfully queried [ ${portfolios.length} ] portfolio(s).`);
+		const portfolios = await portfolioGateway.readPortfolios();
 
-			if (portfolios.length !== 0) {
-				return portfolios[0];
-			} else {
-				return null;
-			}
-		}).then((portfolio) => {
-			if (portfolio === null) {
-				console.warn(`Example: User [ ${userId}@${contextId} ] has no portfolios, unable to query portfolio value-over-time.`);
+		console.info(`Example: Successfully queried [ ${portfolios.length} ] portfolio(s).`);
 
-				return;
-			}
+		if (portfolios.length === 0) {
+			console.warn(`Example: User [ ${userId}@${contextId} ] has no portfolios, unable to query portfolio value-over-time.`);
+		} else {
+			const portfolio = portfolios[0];
 
 			console.info(`Example: Querying valuation history for portfolio [ ${portfolio.portfolio} ].`);
 
-			return portfolioGateway.readValuations(portfolio.portfolio)
-				.then((data) => {
-					console.info(`Example: Completed valuation history query for portfolio [ ${data.portfolio} ] with [ ${data.valuations.length} ] daily valuation(s).`);
-				});
-		});
-}).then(() => {
-	console.info(`Example: Node.js example script #7 completing normally.`);
-}).catch((e) => {
-	console.info(`Example: Node.js example script #7 failed.`, e);
-}).then(() => {
-	if (portfolioGateway !== null) {
-		console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+			const data = await portfolioGateway.readValuations(portfolio.portfolio);
 
-		portfolioGateway.dispose();
+			console.info(`Example: Completed valuation history query for portfolio [ ${data.portfolio} ] with [ ${data.valuations.length} ] daily valuation(s).`);
+		}
+
+		console.info(`Example: Node.js example script #7 completing normally.`);
+	} catch (e) {
+		console.info(`Example: Node.js example script #7 failed.`, e);
+	} finally {
+		if (portfolioGateway !== null) {
+			console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+
+			portfolioGateway.dispose();
+		}
+
+		console.info(`Example: Node.js example script #7 terminating.`);
 	}
+}
 
-	console.info(`Example: Node.js example script #7 terminating.`);
-});
+main();

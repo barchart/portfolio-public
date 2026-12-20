@@ -1,7 +1,7 @@
-const process = require('process');
+import process from 'node:process';
 
-const PortfolioGateway = require('./../../lib/gateway/PortfolioGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import PortfolioGateway from '../../lib/gateway/PortfolioGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
 console.info(`Example: Starting Node.js example script #1 (build a PortfolioGateway)`);
 
@@ -44,29 +44,29 @@ const jwtProvider = JwtProvider.forTest(userId, contextId);
 
 console.info(`Example: Startup a new PortfolioGateway, passing the JwtProvider (active user will be [ ${userId}@${contextId} ]).`);
 
-const gatewayStartPromise = PortfolioGateway.forTest(jwtProvider, 'example script #1');
+async function main() {
+	try {
+		portfolioGateway = await PortfolioGateway.forTest(jwtProvider, 'example script #1');
 
-gatewayStartPromise.then((pg) => {
-	console.info(`Example: Portfolio Gateway started and ready for use.`);
+		console.info(`Example: Portfolio Gateway started and ready for use.`);
+		console.info(`Example: Querying Barchart Portfolio Service.`);
 
-	portfolioGateway = pg;
+		const result = await portfolioGateway.readVersion();
 
-	console.info(`Example: Querying Barchart Portfolio Service.`);
+		console.info(`Example: Queried Barchart Portfolio Service - connected to [ ${result.environment} ] environment, running version [ ${result.version} ].`);
 
-	return portfolioGateway.readVersion()
-		.then((result) => {
-			console.info(`Example: Queried Barchart Portfolio Service - connected to [ ${result.environment} ] environment, running version [ ${result.version} ].`);
-		});
-}).then(() => {
-	console.info(`Example: Node.js example script #1 completing normally.`);
-}).catch((e) => {
-	console.info(`Example: Node.js example script #1 failed.`, e);
-}).then(() => {
-	if (portfolioGateway !== null) {
-		console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+		console.info(`Example: Node.js example script #1 completing normally.`);
+	} catch (e) {
+		console.info(`Example: Node.js example script #1 failed.`, e);
+	} finally {
+		if (portfolioGateway !== null) {
+			console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
 
-		portfolioGateway.dispose();
+			portfolioGateway.dispose();
+		}
+
+		console.info(`Example: Node.js example script #1 terminating.`);
 	}
+}
 
-	console.info(`Example: Node.js example script #1 terminating.`);
-});
+main();

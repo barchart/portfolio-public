@@ -1,7 +1,7 @@
-const process = require('process');
+import process from 'node:process';
 
-const PortfolioGateway = require('./../../lib/gateway/PortfolioGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import PortfolioGateway from '../../lib/gateway/PortfolioGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
 console.info(`Example: Starting Node.js example script #5 (query positions)`);
 
@@ -40,27 +40,29 @@ if (typeof(contextId) !== 'string' || contextId.length === 0) {
 
 console.info(`Example: Initializing PortfolioGateway and connecting to test environment as [ ${userId}@${contextId} ].`);
 
-PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId)).then((pg) => {
-	portfolioGateway = pg;
+async function main() {
+	try {
+		portfolioGateway = await PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId));
 
-	console.info(`Example: Querying all positions for user [ ${userId}@${contextId} ].`);
+		console.info(`Example: Querying all positions for user [ ${userId}@${contextId} ].`);
 
-	return portfolioGateway.readPositions()
-		.then((positions) => {
-			const portfolios = positions.reduce((a, p) => a.add(p.portfolio), new Set());
+		const positions = await portfolioGateway.readPositions();
+		const portfolios = positions.reduce((a, p) => a.add(p.portfolio), new Set());
 
-			console.info(`Example: Successfully queried [ ${positions.length} ] position(s) in [ ${portfolios.size} ] portfolio(s).`);
-		});
-}).then(() => {
-	console.info(`Example: Node.js example script #5 completing normally.`);
-}).catch((e) => {
-	console.info(`Example: Node.js example script #5 failed.`, e);
-}).then(() => {
-	if (portfolioGateway !== null) {
-		console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+		console.info(`Example: Successfully queried [ ${positions.length} ] position(s) in [ ${portfolios.size} ] portfolio(s).`);
 
-		portfolioGateway.dispose();
+		console.info(`Example: Node.js example script #5 completing normally.`);
+	} catch (e) {
+		console.info(`Example: Node.js example script #5 failed.`, e);
+	} finally {
+		if (portfolioGateway !== null) {
+			console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+
+			portfolioGateway.dispose();
+		}
+
+		console.info(`Example: Node.js example script #5 terminating.`);
 	}
+}
 
-	console.info(`Example: Node.js example script #5 terminating.`);
-});
+main();

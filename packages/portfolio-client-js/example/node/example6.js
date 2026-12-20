@@ -1,7 +1,7 @@
-const process = require('process');
+import process from 'node:process';
 
-const PortfolioGateway = require('./../../lib/gateway/PortfolioGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import PortfolioGateway from '../../lib/gateway/PortfolioGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
 console.info(`Example: Starting Node.js example script #6 (query transactions)`);
 
@@ -40,48 +40,44 @@ if (typeof(contextId) !== 'string' || contextId.length === 0) {
 
 console.info(`Example: Initializing PortfolioGateway and connecting to test environment as [ ${userId}@${contextId} ].`);
 
-PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId)).then((pg) => {
-	portfolioGateway = pg;
+async function main() {
+	try {
+		portfolioGateway = await PortfolioGateway.forTest(JwtProvider.forTest(userId, contextId));
 
-	console.info(`Example: Querying all positions, regardless of portfolio, for user [ ${userId}@${contextId} ].`);
+		console.info(`Example: Querying all positions, regardless of portfolio, for user [ ${userId}@${contextId} ].`);
 
-	return portfolioGateway.readPositions()
-		.then((positions) => {
-			console.info(`Example: Successfully queried [ ${positions.length} ] position(s).`);
+		const positions = await portfolioGateway.readPositions();
 
-			if (positions.length !== 0) {
-				return positions[0];
-			} else {
-				return null;
-			}
-		}).then((position) => {
-			if (position === null) {
-				console.warn(`Example: User [ ${userId}@${contextId} ] has no positions, unable to query transactions.`);
+		console.info(`Example: Successfully queried [ ${positions.length} ] position(s).`);
 
-				return;
-			}
+		if (positions.length === 0) {
+			console.warn(`Example: User [ ${userId}@${contextId} ] has no positions, unable to query transactions.`);
+		} else {
+			const position = positions[0];
 
 			console.info(`Example: Reading transactions for position [ ${position.position} ] in portfolio [ ${position.portfolio} ].`);
 
-			return portfolioGateway.readTransactions(position.portfolio, position.position)
-				.then((transactions) => {
-					console.info(`Example: Reads transactions. Position [ ${position.position} ] for [ ${position.instrument.symbol.barchart} ] has [ ${transactions.length} ] transactions, as follows:`);
+			const transactions = await portfolioGateway.readTransactions(position.portfolio, position.position);
 
-					transactions.forEach((t) => {
-						console.log(`Example: Transaction sequence [ #${t.sequence} ] executed on [ ${t.date.format()} ]: [ ${t.type.description} ].`);
-					});
-				});
-		});
-}).then(() => {
-	console.info(`Example: Node.js example script #6 completing normally.`);
-}).catch((e) => {
-	console.info(`Example: Node.js example script #6 failed.`, e);
-}).then(() => {
-	if (portfolioGateway !== null) {
-		console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+			console.info(`Example: Reads transactions. Position [ ${position.position} ] for [ ${position.instrument.symbol.barchart} ] has [ ${transactions.length} ] transactions, as follows:`);
 
-		portfolioGateway.dispose();
+			transactions.forEach((t) => {
+				console.log(`Example: Transaction sequence [ #${t.sequence} ] executed on [ ${t.date.format()} ]: [ ${t.type.description} ].`);
+			});
+		}
+
+		console.info(`Example: Node.js example script #6 completing normally.`);
+	} catch (e) {
+		console.info(`Example: Node.js example script #6 failed.`, e);
+	} finally {
+		if (portfolioGateway !== null) {
+			console.info(`Example: Disposing [ PortfolioGateway ] instance.`);
+
+			portfolioGateway.dispose();
+		}
+
+		console.info(`Example: Node.js example script #6 terminating.`);
 	}
+}
 
-	console.info(`Example: Node.js example script #6 terminating.`);
-});
+main();
