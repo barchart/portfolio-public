@@ -1,17 +1,17 @@
-const Currency = require('@barchart/common-js/lang/Currency'),
-	CurrencyTranslator = require('@barchart/common-js/lang/CurrencyTranslator'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
-const Day = require('@barchart/common-js/lang/Day');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import CurrencyTranslator from '@barchart/common-js/lang/CurrencyTranslator.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
+import Day from '@barchart/common-js/lang/Day.js';
 
-const FilterMode = require('./../../../lib/data/FilterMode'),
-	PositionSummaryFrame = require('./../../../lib/data/PositionSummaryFrame');
+import FilterMode from '../../../lib/data/FilterMode.js';
+import PositionSummaryFrame from '../../../lib/data/PositionSummaryFrame.js';
 
-const PositionGroup = require('./../../../lib/processing/PositionGroup'),
-	PositionItem = require('./../../../lib/processing/PositionItem'),
-	PositionLevelDefinition = require('./../../../lib/processing/definitions/PositionLevelDefinition'),
-	PositionLevelType = require('./../../../lib/processing/definitions/PositionLevelType');
+import PositionGroup from '../../../lib/processing/PositionGroup.js';
+import PositionItem from '../../../lib/processing/PositionItem.js';
+import PositionLevelDefinition from '../../../lib/processing/definitions/PositionLevelDefinition.js';
+import PositionLevelType from '../../../lib/processing/definitions/PositionLevelType.js';
 
-const positionTestFactory = require('../../utils/processing/PositionTestFactory');
+import * as positionTestFactory from '../../utils/processing/PositionTestFactory.js';
 
 describe('When a position group is used', () => {
 	'use strict';

@@ -1,6 +1,6 @@
-const Gateway = require('@barchart/common-js/api/http/Gateway');
+import Gateway from '@barchart/common-js/api/http/Gateway.js';
 
-const InstrumentProvider = require('./../../../lib/providers/InstrumentProvider');
+import InstrumentProvider from '../../../lib/providers/InstrumentProvider.js';
 
 describe('After the InstrumentProvider utility is initialized', () => {
 	'use strict';
@@ -12,12 +12,12 @@ describe('After the InstrumentProvider utility is initialized', () => {
 		beforeEach(async () => {
 			provider = new InstrumentProvider();
 
-			spyOn(Gateway, 'invoke').and.returnValue(Promise.resolve({
+			spyOn(Gateway, 'invoke').and.resolveTo({
 				instrument: {
 					name: 'Bitcoin - USD',
 					symbolType: 18
 				}
-			}));
+			});
 
 			result = await provider.getInstrument('XDTE');
 		});
@@ -53,7 +53,7 @@ describe('After the InstrumentProvider utility is initialized', () => {
 		beforeEach(async () => {
 			provider = new InstrumentProvider();
 
-			spyOn(Gateway, 'invoke').and.returnValue(Promise.resolve({
+			spyOn(Gateway, 'invoke').and.resolveTo({
 				instruments: [
 					{
 						name: 'Bitcoin - USD',
@@ -64,7 +64,7 @@ describe('After the InstrumentProvider utility is initialized', () => {
 						symbolType: 1
 					}
 				]
-			}));
+			});
 
 			result = await provider.getInstruments([ 'XDTE', 'TSLA', 'OIY00' ]);
 		});
@@ -96,5 +96,29 @@ describe('After the InstrumentProvider utility is initialized', () => {
 				}
 			]);
 		});
+	});
+
+	it('rejects with the original message when a single instrument is missing', async () => {
+		spyOn(Gateway, 'invoke').and.resolveTo({ instrument: null });
+
+		await expectAsync(new InstrumentProvider().getInstrument('MISSING')).toBeRejectedWith('Instrument lookup for [ MISSING ] failed, the instrument does not exist');
+	});
+
+	it('rejects with the original message when a batch response has no instruments', async () => {
+		spyOn(Gateway, 'invoke').and.resolveTo({ instruments: null });
+
+		await expectAsync(new InstrumentProvider().getInstruments([ 'AAPL', 'TSLA' ])).toBeRejectedWith('Instrument lookup for [ AAPL,TSLA ] failed, no instruments were returned');
+	});
+
+	it('maps a timeout rejection to the existing timeout message', async () => {
+		spyOn(Gateway, 'invoke').and.rejectWith('timeout');
+
+		await expectAsync(new InstrumentProvider().getInstrument('AAPL')).toBeRejectedWith('Instrument lookup for [ AAPL ] failed due to timed out');
+	});
+
+	it('maps a batch lookup failure to the existing error message', async () => {
+		spyOn(Gateway, 'invoke').and.rejectWith(new Error('Transport failure'));
+
+		await expectAsync(new InstrumentProvider().getInstruments([ 'AAPL', 'TSLA' ])).toBeRejectedWith('Instrument lookup for [ AAPL,TSLA ] failed due to an unspecified error');
 	});
 });

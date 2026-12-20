@@ -1,14 +1,14 @@
-const Currency = require('@barchart/common-js/lang/Currency');
+import Currency from '@barchart/common-js/lang/Currency.js';
 
-const InstrumentType = require('./../../../lib/data/InstrumentType'),
-	PositionSummaryFrame = require('./../../../lib/data/PositionSummaryFrame');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
+import PositionSummaryFrame from '../../../lib/data/PositionSummaryFrame.js';
 
-const PositionContainer = require('./../../../lib/processing/PositionContainer'),
-	PositionLevelDefinition = require('./../../../lib/processing/definitions/PositionLevelDefinition'),
-	PositionLevelType = require('./../../../lib/processing/definitions/PositionLevelType'),
-	PositionTreeDefinition = require('./../../../lib/processing/definitions/PositionTreeDefinition');
+import PositionContainer from '../../../lib/processing/PositionContainer.js';
+import PositionLevelDefinition from '../../../lib/processing/definitions/PositionLevelDefinition.js';
+import PositionLevelType from '../../../lib/processing/definitions/PositionLevelType.js';
+import PositionTreeDefinition from '../../../lib/processing/definitions/PositionTreeDefinition.js';
 
-const positionTestFactory = require('../../utils/processing/PositionTestFactory');
+import * as positionTestFactory from '../../utils/processing/PositionTestFactory.js';
 
 describe('When a position container data is gathered', () => {
 	'use strict';

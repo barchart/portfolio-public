@@ -1,8 +1,8 @@
-const Currency = require('@barchart/common-js/lang/Currency'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const InstrumentType = require('../../../lib/data/InstrumentType'),
-	PositionDirection = require('../../../lib/data/PositionDirection');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
+import PositionDirection from '../../../lib/data/PositionDirection.js';
 
 let positionCounter = 0;
 
@@ -72,7 +72,7 @@ function createSummaries(position, frame, count) {
 	});
 }
 
-module.exports = {
+export {
 	createPortfolio,
 	createPosition,
 	createSummaries,

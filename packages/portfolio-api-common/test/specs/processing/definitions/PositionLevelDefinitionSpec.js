@@ -1,7 +1,7 @@
-const Currency = require('@barchart/common-js/lang/Currency');
+import Currency from '@barchart/common-js/lang/Currency.js';
 
-const PositionLevelDefinition = require('./../../../../lib/processing/definitions/PositionLevelDefinition'),
-	PositionLevelType = require('./../../../../lib/processing/definitions/PositionLevelType');
+import PositionLevelDefinition from '../../../../lib/processing/definitions/PositionLevelDefinition.js';
+import PositionLevelType from '../../../../lib/processing/definitions/PositionLevelType.js';
 
 describe('When a position level definition is created', () => {
 	'use strict';

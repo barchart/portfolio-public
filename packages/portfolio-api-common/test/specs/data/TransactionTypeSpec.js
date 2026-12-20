@@ -1,4 +1,4 @@
-const TransactionType = require('./../../../lib/data/TransactionType');
+import TransactionType from '../../../lib/data/TransactionType.js';
 
 describe('When transaction types identify dividend income', () => {
 	'use strict';

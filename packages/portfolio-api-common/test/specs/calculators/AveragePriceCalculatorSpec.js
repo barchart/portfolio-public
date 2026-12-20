@@ -1,9 +1,9 @@
-const Decimal = require('@barchart/common-js/lang/Decimal');
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const InstrumentType = require('./../../../lib/data/InstrumentType'),
-	AveragePriceCalculator = require('./../../../lib/calculators/AveragePriceCalculator');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
+import AveragePriceCalculator from '../../../lib/calculators/AveragePriceCalculator.js';
 
-describe('When calculating the value of a cash', () => {
+describe('When calculating the average price of cash', () => {
 	'use strict';
 
 	let instrument;
@@ -25,7 +25,7 @@ describe('When calculating the value of a cash', () => {
 	});
 });
 
-describe('When calculating the value of an equity', () => {
+describe('When calculating the average price of an equity', () => {
 	'use strict';
 
 	let instrument;
@@ -47,7 +47,7 @@ describe('When calculating the value of an equity', () => {
 	});
 });
 
-describe('When calculating the value of an equity option (with a multiplier of 100)', () => {
+describe('When calculating the average price of an equity option (with a multiplier of 100)', () => {
 	let instrument;
 
 	beforeEach(() => {
@@ -67,7 +67,7 @@ describe('When calculating the value of an equity option (with a multiplier of 1
 	});
 });
 
-describe('When calculating the value of a fund', () => {
+describe('When calculating the average price of a fund', () => {
 	'use strict';
 
 	let instrument;
@@ -85,7 +85,7 @@ describe('When calculating the value of a fund', () => {
 	});
 });
 
-describe('When calculating the value of a future (with a minimum tick of 0.25 tick, and each tick valued at $12.50 each)', () => {
+describe('When calculating the average price of a future (with a minimum tick of 0.25 tick, and each tick valued at $12.50 each)', () => {
 	let instrument;
 
 	beforeEach(() => {
@@ -105,7 +105,7 @@ describe('When calculating the value of a future (with a minimum tick of 0.25 ti
 	});
 });
 
-describe('When calculating the value of a futures option (with a minimum tick of 0.125 tick, and each tick valued at $6.25 each)', () => {
+describe('When calculating the average price of a futures option (with a minimum tick of 0.125 tick, and each tick valued at $6.25 each)', () => {
 	let instrument;
 
 	beforeEach(() => {
@@ -125,7 +125,7 @@ describe('When calculating the value of a futures option (with a minimum tick of
 	});
 });
 
-describe('When calculating the value of an "other" item"', () => {
+describe('When calculating the average price of an "other" item', () => {
 	let instrument;
 
 	beforeEach(() => {

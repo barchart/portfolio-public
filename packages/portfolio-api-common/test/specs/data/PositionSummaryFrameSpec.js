@@ -1,8 +1,8 @@
-const Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const PositionSummaryFrame = require('./../../../lib/data/PositionSummaryFrame'),
-	TransactionType = require('./../../../lib/data/TransactionType');
+import PositionSummaryFrame from '../../../lib/data/PositionSummaryFrame.js';
+import TransactionType from '../../../lib/data/TransactionType.js';
 
 describe('After the PositionSummaryFrame enumeration is initialized', () => {
 	'use strict';

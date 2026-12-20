@@ -1,13 +1,13 @@
-const Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const InstrumentType = require('./../../../lib/data/InstrumentType'),
-	PositionDirection = require('./../../../lib/data/PositionDirection'),
-	PositionSummaryFrame = require('./../../../lib/data/PositionSummaryFrame');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
+import PositionDirection from '../../../lib/data/PositionDirection.js';
+import PositionSummaryFrame from '../../../lib/data/PositionSummaryFrame.js';
 
-const PositionItem = require('./../../../lib/processing/PositionItem');
+import PositionItem from '../../../lib/processing/PositionItem.js';
 
-const positionTestFactory = require('../../utils/processing/PositionTestFactory');
+import * as positionTestFactory from '../../utils/processing/PositionTestFactory.js';
 
 describe('When a position item is used', () => {
 	'use strict';

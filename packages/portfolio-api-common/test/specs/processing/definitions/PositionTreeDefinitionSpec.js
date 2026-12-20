@@ -1,8 +1,8 @@
-const Currency = require('@barchart/common-js/lang/Currency');
+import Currency from '@barchart/common-js/lang/Currency.js';
 
-const PositionLevelDefinition = require('./../../../../lib/processing/definitions/PositionLevelDefinition'),
-	PositionLevelType = require('./../../../../lib/processing/definitions/PositionLevelType'),
-	PositionTreeDefinition = require('./../../../../lib/processing/definitions/PositionTreeDefinition');
+import PositionLevelDefinition from '../../../../lib/processing/definitions/PositionLevelDefinition.js';
+import PositionLevelType from '../../../../lib/processing/definitions/PositionLevelType.js';
+import PositionTreeDefinition from '../../../../lib/processing/definitions/PositionTreeDefinition.js';
 
 describe('When a position tree definition is created', () => {
 	'use strict';

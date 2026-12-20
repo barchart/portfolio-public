@@ -1,4 +1,4 @@
-const BindingTree = require('./../../../../lib/processing/binding/BindingTree');
+import BindingTree from '../../../../lib/processing/binding/BindingTree.js';
 
 describe('When a binding tree is used', () => {
 	'use strict';

@@ -1,7 +1,7 @@
-const Decimal = require('@barchart/common-js/lang/Decimal');
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const InstrumentType = require('./../../../lib/data/InstrumentType'),
-	ValuationCalculator = require('./../../../lib/calculators/ValuationCalculator');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
+import ValuationCalculator from '../../../lib/calculators/ValuationCalculator.js';
 
 describe('When calculating the value of a cash', () => {
 	'use strict';

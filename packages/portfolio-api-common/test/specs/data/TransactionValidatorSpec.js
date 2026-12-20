@@ -1,10 +1,10 @@
-const Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const TransactionType = require('./../../../lib/data/TransactionType'),
-	TransactionValidator = require('./../../../lib/data/TransactionValidator');
+import TransactionType from '../../../lib/data/TransactionType.js';
+import TransactionValidator from '../../../lib/data/TransactionValidator.js';
 
-const InstrumentType = require('./../../../lib/data/InstrumentType');
+import InstrumentType from '../../../lib/data/InstrumentType.js';
 
 describe('When validating transaction order', () => {
 	'use strict';
@@ -333,7 +333,7 @@ describe('When validating position violations', () => {
         });
     });
 
-    describe('Where the transaction list attempts to SELL too many shares', () => {
+    describe('Where the transaction list attempts to BUY_SHORT too many shares', () => {
         let position;
         let transactions;
 

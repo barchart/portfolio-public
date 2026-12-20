@@ -1,9 +1,9 @@
-const Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const TransactionType = require('./../../../lib/data/TransactionType');
+import TransactionType from '../../../lib/data/TransactionType.js';
 
-const TransactionSchema = require('./../../../lib/serialization/TransactionSchema');
+import TransactionSchema from '../../../lib/serialization/TransactionSchema.js';
 
 describe('When transactions are serialized', () => {
 	'use strict';

@@ -1,7 +1,8 @@
-const Day = require('@barchart/common-js/lang/Day');
+import Day from '@barchart/common-js/lang/Day.js';
+import UnitCode from '@barchart/common-market-js/data/UnitCode.js';
 
-const PositionSchema = require('./../../../lib/serialization/PositionSchema');
-const InstrumentType = require('./../../../lib/data/InstrumentType');
+import PositionSchema from '../../../lib/serialization/PositionSchema.js';
+import InstrumentType from '../../../lib/data/InstrumentType.js';
 
 describe('When positions are serialized', () => {
 	'use strict';
@@ -58,6 +59,32 @@ describe('When positions are serialized', () => {
 		});
 
 		[ PositionSchema.COMPLETE, PositionSchema.CLIENT ].forEach((schema) => {
+			it(`should expose the market data unit code type through the ${schema.code} schema`, () => {
+				const field = schema.schema.fields.find(field => field.name === 'instrument.code');
+
+				expect(field.dataType.enumerationType).toBe(UnitCode);
+			});
+
+			it(`should restore a market data unit code through the ${schema.code} schema`, () => {
+				const { currency, ...instrument } = position.instrument;
+				const futurePosition = { ...position, instrument: { ...instrument, type: 'FUTURE', code: '2', currency } };
+				const restored = JSON.parse(JSON.stringify(futurePosition), schema.schema.getReviver());
+				const formatted = schema.schema.format(futurePosition);
+
+				const expected = UnitCode.parse('2');
+
+				expect(expected).toBeInstanceOf(UnitCode);
+				expect(restored.instrument.code).toBe(expected);
+				expect(formatted.instrument.code).toBe(expected);
+			});
+
+			it(`should serialize a market data unit code as a string through the ${schema.code} schema`, () => {
+				const futurePosition = { ...position, instrument: { ...position.instrument, type: InstrumentType.FUTURE, code: UnitCode.parse('2') } };
+				const serialized = JSON.stringify(schema.schema.format(futurePosition));
+
+				expect(JSON.parse(serialized).instrument.code).toBe('2');
+			});
+
 			it(`should preserve the option underlying through the ${schema.code} schema`, () => {
 				const optionPosition = JSON.parse(serialized, PositionSchema.CLIENT.schema.getReviver());
 

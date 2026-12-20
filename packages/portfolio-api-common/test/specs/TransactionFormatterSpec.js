@@ -1,11 +1,11 @@
-const Currency = require('@barchart/common-js/lang/Currency'),
-	Day = require('@barchart/common-js/lang/Day'),
-	Decimal = require('@barchart/common-js/lang/Decimal');
+import Currency from '@barchart/common-js/lang/Currency.js';
+import Day from '@barchart/common-js/lang/Day.js';
+import Decimal from '@barchart/common-js/lang/Decimal.js';
 
-const InstrumentType = require('./../../lib/data/InstrumentType'),
-	TransactionType = require('./../../lib/data/TransactionType');
+import InstrumentType from '../../lib/data/InstrumentType.js';
+import TransactionType from '../../lib/data/TransactionType.js';
 
-const TransactionFormatter = require('./../../lib/formatters/TransactionFormatter');
+import TransactionFormatter from '../../lib/formatters/TransactionFormatter.js';
 
 describe('When transactions are formatted', () => {
 	'use strict';
