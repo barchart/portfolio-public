@@ -245,8 +245,7 @@ export default class PortfolioGateway extends Disposable {
 					.withVariableParameter('position', 'position', 'position', false);
 			})
 			.withQueryBuilder((qb) => {
-				qb.withVariableParameter('open', 'open', 'open', true)
-					.withVariableParameter('symbol', 'symbol', 'symbol', true)
+				qb.withVariableParameter('symbol', 'symbol', 'symbol', true);
 			})
 			.withRequestInterceptor(requestInterceptor)
 			.withRequestInterceptor(RequestInterceptor.PLAIN_TEXT_RESPONSE)
@@ -951,15 +950,12 @@ export default class PortfolioGateway extends Disposable {
 	 * @async
 	 * @ignore
 	 * @param {String} symbol
-	 * @param {Boolean=} open
-	 * @param {PositionSchema=} schema
 	 * @returns {Promise<Schema.Position[]>}
 	 */
-	async queryPositionsForSymbol(symbol, open, schema) {
+	async queryPositionsForSymbol(symbol) {
 		this.#checkStart();
 
 		assert.argumentIsRequired(symbol, 'symbol', String);
-		assert.argumentIsOptional(open, 'open', Boolean);
 
 		const payload = { };
 
@@ -967,10 +963,6 @@ export default class PortfolioGateway extends Disposable {
 		payload.position = '*';
 
 		payload.symbol = symbol;
-
-		if (open) {
-			payload.open = open;
-		}
 
 		return Gateway.invoke(this.#readPositionsEndpoint, payload);
 	}
@@ -996,7 +988,6 @@ export default class PortfolioGateway extends Disposable {
 					let positions;
 
 					try {
-						positions = await Gateway.invoke(this.#readPositionsEndpoint, { portfolio: portfolio, position: position, includePreviousPrice: false });
 					} catch (e) {
 						scheduleCheck(delay + 5000);
 
