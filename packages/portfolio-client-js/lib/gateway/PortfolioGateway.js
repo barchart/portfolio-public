@@ -247,7 +247,6 @@ export default class PortfolioGateway extends Disposable {
 			.withQueryBuilder((qb) => {
 				qb.withVariableParameter('open', 'open', 'open', true)
 					.withVariableParameter('symbol', 'symbol', 'symbol', true)
-					.withVariableParameter('includePreviousPrice', 'includePreviousPrice', 'includePreviousPrice', true);
 			})
 			.withRequestInterceptor(requestInterceptor)
 			.withRequestInterceptor(RequestInterceptor.PLAIN_TEXT_RESPONSE)
@@ -934,17 +933,15 @@ export default class PortfolioGateway extends Disposable {
 	 * @async
 	 * @param {String=} portfolio - The identifier of the portfolio containing the desired positions. If omitted, all positions for the current user, regardless of portfolio, will be returned.
 	 * @param {String=} position - The identifier of the specific position to read. If included, the "portfolio" parameter must be specified.
-	 * @param {Boolean=} includePreviousPrice
 	 * @returns {Promise<Schema.Position[]>}
 	 */
-	async readPositions(portfolio, position, includePreviousPrice) {
+	async readPositions(portfolio, position) {
 		this.#checkStart();
 
 		assert.argumentIsOptional(portfolio, 'portfolio', String);
 		assert.argumentIsOptional(position, 'position', String);
-		assert.argumentIsOptional(includePreviousPrice, 'includePreviousPrice', Boolean);
 
-		return Gateway.invoke(this.#readPositionsEndpoint, { portfolio: portfolio || '*', position: position || '*', includePreviousPrice: includePreviousPrice || false });
+		return Gateway.invoke(this.#readPositionsEndpoint, { portfolio: portfolio || '*', position: position || '*' });
 	}
 
 	/**
