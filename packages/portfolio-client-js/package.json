@@ -35,7 +35,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "publish:npm": "yarn publish --non-interactive --no-git-tag-version --registry https://registry.npmjs.org",
-    "test": "node --test 'test/specs/**/*Spec.js'"
+    "test": "node --test 'test/specs/**/*Spec.js'",
+    "version": "node tools/embed-version.js && git add lib/index.js"
   },
   "repository": {
     "type": "git",
