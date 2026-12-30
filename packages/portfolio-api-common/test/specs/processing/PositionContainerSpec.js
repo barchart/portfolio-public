@@ -281,6 +281,39 @@ describe('When an aggregation tree is replaced', () => {
 	});
 });
 
+describe('When positions change while calculations are suspended', () => {
+	'use strict';
+
+	const treeName = 'positions';
+
+	it('should refresh market percentages after resuming without queued quotes', () => {
+		positionTestFactory.resetPositionCounter();
+
+		const portfolio = positionTestFactory.createPortfolio('portfolio', 'Portfolio');
+
+		const removed = positionTestFactory.createPosition(portfolio.portfolio, 'AAPL', Currency.USD);
+		const retained = positionTestFactory.createPosition(portfolio.portfolio, 'TSLA', Currency.USD);
+		const added = positionTestFactory.createPosition(portfolio.portfolio, 'MSFT', Currency.USD);
+
+		const definition = new PositionTreeDefinition(treeName, [
+			new PositionLevelDefinition('Portfolio', PositionLevelType.PORTFOLIO, x => x.portfolio.portfolio, x => x.portfolio.name, x => Currency.USD),
+			new PositionLevelDefinition('Position', PositionLevelType.POSITION, x => x.position.position, x => x.position.instrument.symbol.barchart, x => x.position.instrument.currency)
+		]);
+
+		const container = new PositionContainer([ definition ], [ portfolio ], [ removed, retained ], [ ]);
+		const suspension = container.suspendCalculations();
+
+		container.updatePosition(added, [ ]);
+		container.removePosition(removed);
+
+		suspension.dispose();
+
+		const groups = container.getGroups(treeName, [ portfolio.portfolio ]);
+
+		expect(groups.map(group => group.formatted.marketPercent)).toEqual([ '50.00%', '50.00%' ]);
+	});
+});
+
 describe('When a position container uses currencies outside its default currency list', () => {
 	'use strict';
 
