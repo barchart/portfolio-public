@@ -310,6 +310,7 @@ export default class PositionContainer {
 				});
 
 				this.setQuotes(positionQuotes, forexQuotes);
+				this.#recalculatePercentages();
 			}
 		});
 
